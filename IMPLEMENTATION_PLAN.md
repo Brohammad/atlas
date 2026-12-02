@@ -63,11 +63,12 @@ Atlas has a **shippable regression learning path** (line â†’ gradient descent â†
 
 **Goal:** Close regression track per `TRADITIONAL_ML_TRACK.md`.
 
-| ID | Unit | Route (proposed) | Lib pattern | Priority | Complexity |
-|---|---|---|---|---|---|
-| C-03 | Mean baseline vs line on holdout | `/classical/baseline` (new) | New `lib/baseline.ts` + test | P1 | M |
-| C-04 | One leak column | `/classical/leak` (new) | New `lib/leak.ts` + test | P1 | M |
-| C-05 | Closed-form as check (one station) | Extend regression or short `/classical/closed` | Extend `classical.ts` or new module | P2 | M |
+| ID | Unit | Route | Lib pattern | Priority | Complexity | Status |
+|---|---|---|---|---|---|---|
+| C-03 | Mean baseline vs line on holdout | `/classical/baseline` | `lib/baseline.ts` + test | P1 | M | **Done** |
+| C-04 | One leak column | `/classical/leak` | `lib/leak.ts` + test | P1 | M | **Done** |
+| C-07 | Feature scale on two columns | `/classical/scale` | `lib/scale.ts` + test | P1 | M | **Done** |
+| C-05 | Closed-form as check (one station) | `/classical/closed` | `lib/closed.ts` + test | P2 | M | **Done** |
 
 Each unit follows the **definition of done** in `EXECUTION_ROADMAP.md`: locked tests, map card, previous unit link, 390px pass, deploy.
 
