@@ -267,8 +267,8 @@ Against `TRADITIONAL_ML_TRACK.md` “Not built” and `EXECUTION_ROADMAP.md` lat
 
 | Capability | Status | Notes |
 |---|---|---|
-| Mean baseline unit | **Missing** | Specified in track doc |
-| Train/test leak unit | **Missing** | Specified after baseline |
+| Mean baseline unit | **Implemented** | `lib/baseline.ts`, `/classical/baseline` |
+| Train/test leak unit | **Implemented** | `lib/leak.ts`, `/classical/leak` |
 | Closed-form normal equations check | **Missing** | Named as future regression content |
 | Feature scaling station | **Missing** | Named for two-input follow-up |
 | Classification and modules 3–12 | **Missing** | `classicalModules` `later` |
