@@ -10,6 +10,8 @@ export const REGRESSION_PATH_STEPS: RegressionPathStep[] = [
   { href: "/classical/rate", label: "Learning rate on the line" },
   { href: "/classical/baseline", label: "Mean baseline" },
   { href: "/classical/leak", label: "Target leakage" },
+  { href: "/classical/scale", label: "Feature scale" },
+  { href: "/classical/closed", label: "Closed form" },
 ];
 
 export const REGRESSION_PATH_HREFS = REGRESSION_PATH_STEPS.map((step) => step.href);
