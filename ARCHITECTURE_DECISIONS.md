@@ -194,7 +194,7 @@
 |---|---|
 | **Status** | **Accepted (in code)** — ahead of stale roadmap |
 | **Decision** | Unit at `/classical/rate` after residuals; mixes MCQ with experiment stations (`lines`, `unseen`). |
-| **Consequences** | Milestone 3 in roadmap should be marked complete; next curriculum commit is **baseline** (C-03), not rate. |
+| **Consequences** | Milestone 3 in roadmap should be marked complete; the open regression track on `main` is closed through C-08. |
 
 ---
 
