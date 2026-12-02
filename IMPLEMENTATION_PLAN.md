@@ -8,9 +8,9 @@
 
 ## Executive summary
 
-Atlas has a **shippable regression learning path** (line → gradient descent → four classical units, including learning rate). The blocking gap for a 20-person pilot is **evidence and narrative consistency**, not another lesson: finalize the ask-back protocol, close doc/code drift, harden analytics tests, and complete “one path” UX without removing routes.
+Atlas has a **shippable regression learning path** (line → gradient descent → eight classical units through closed form). The blocking gap for a 20-person pilot is **evidence and narrative consistency**, not another lesson: finalize the ask-back protocol, close remaining doc drift, harden analytics tests, and complete “one path” UX without removing routes.
 
-**Do not** open baseline, leak, classification, or platform infrastructure until **G1–G3** signal from pasted replies (per `PRODUCT_METRICS.md`).
+**Do not** open classification, or platform infrastructure until **G1–G3** signal from pasted replies (per `PRODUCT_METRICS.md`).
 
 ---
 
