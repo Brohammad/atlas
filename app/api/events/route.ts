@@ -34,6 +34,10 @@ export const ALLOWED_EVENT_NAMES = [
   "baseline_answer",
   "leak_started",
   "leak_answer",
+  "scale_started",
+  "scale_answer",
+  "closed_started",
+  "closed_answer",
 ] as const;
 
 const NAMES = new Set<string>(ALLOWED_EVENT_NAMES);
