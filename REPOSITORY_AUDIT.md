@@ -70,11 +70,15 @@ data/          events.jsonl (local only, gitignored)
 | `/classical/two` | … | `TwoLab` | Two features, partial attribution |
 | `/classical/residuals` | … | `ResidLab` | Residuals vs loss |
 | `/classical/rate` | … | `RateLab` | Learning rate on line loss |
+| `/classical/baseline` | … | `BaselineLab` | Mean vs line on holdout |
+| `/classical/leak` | … | `LeakLab` | Feature copies the label |
+| `/classical/scale` | … | `ScaleLab` | Column magnitudes and rate |
+| `/classical/closed` | … | `ClosedLab` | Normal equations vs one step |
 | `/design` | `app/design/page.tsx` | `DesignBoard` | Internal design mock (**unlinked** per PRD) |
-| `/review` | `app/review/page.tsx` | `PilotTable` | Local pilot log (GD-focused aggregation) |
+| `/review` | `app/review/page.tsx` | `PilotTable` | Local pilot log (GD + ML via `review-log`) |
 | `POST /api/events` | `app/api/events/route.ts` | — | Anonymous event append |
 
-**Build output:** 14 app routes; `/review` is Partial Prerender; `/api/events` is dynamic.
+**Build output:** 19 app routes; `/review` is Partial Prerender; `/api/events` is dynamic.
 
 ### Intended learner path (documented)
 
