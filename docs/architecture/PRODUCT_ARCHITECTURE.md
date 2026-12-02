@@ -1,8 +1,8 @@
 # Architecture
 
-Inspected from the repo through the leakage unit (November 2026). Stack actually in `package.json`: Next.js 16.4.6, React 19.3, TypeScript, Tailwind 4.3. The brief's FastAPI, Postgres, NumPy, scikit-learn, Plotly, and Pyodide are not installed. Do not add them to look like the brief.
+Inspected from the repo through the closed-form unit (November 2026). Stack actually in `package.json`: Next.js 16.4.6, React 19.3, TypeScript, Tailwind 4.3. The brief's FastAPI, Postgres, NumPy, scikit-learn, Plotly, and Pyodide are not installed. Do not add them to look like the brief.
 
-**Verification baseline (19 November 2026):** `npm test` — 54 passing tests. CI runs that suite on Node 22 (`.github/workflows/ci.yml`).
+**Verification baseline (22 November 2026):** `npm test` — 67 passing tests. CI runs that suite on Node 22 (`.github/workflows/ci.yml`).
 
 ## Shape
 
@@ -23,7 +23,7 @@ There is one deployable service: this app on Vercel, alias `atlas.brohammad.tech
 |---|---|
 | Bowl, step, stability | `lib/descent.ts` |
 | Restricted Python step | `lib/step-expr.ts` evaluates a subset in the browser. There is no Python process |
-| Line, bias, two inputs, residuals, learning rate, baseline, leak | `lib/line.ts`, `lib/classical.ts`, `lib/two.ts`, `lib/resid.ts`, `lib/rate.ts`, `lib/baseline.ts`, `lib/leak.ts` |
+| Line, bias, two inputs, residuals, learning rate, baseline, leak, scale, closed form | `lib/line.ts`, `lib/classical.ts`, `lib/two.ts`, `lib/resid.ts`, `lib/rate.ts`, `lib/baseline.ts`, `lib/leak.ts`, `lib/scale.ts`, `lib/closed.ts` |
 | Recommended order | `lib/regression-path.ts` |
 | Module inventory | `classicalModules` in `lib/classical.ts`. `status: "open"` is only `regression`. `lessons` counts are inventory metadata. The map does not render them |
 | Progress | `sessionStorage` keys listed in `USER_JOURNEYS.md` |
@@ -41,7 +41,7 @@ Tests are `node --experimental-strip-types --test` on the `lib/*.test.ts` files.
 
 ## Defects that are architectural
 
-1. **Production log.** The allowlist includes gradient-descent names (`session_started`, `pre_answer`, …, `lesson_completed`) and ML sitting names (`line_*`, `regression_*`, `two_*`, `resid_*`, `rate_*`). The `catch` around `appendFile` is deliberate. Serverless disks do not keep the file. Any metric that cites production events is invented.
+1. **Production log.** The allowlist includes gradient-descent names (`session_started`, `pre_answer`, …, `lesson_completed`) and ML sitting names (`line_*`, `regression_*`, `two_*`, `resid_*`, `rate_*`, `baseline_*`, `leak_*`, `scale_*`, `closed_*`). The `catch` around `appendFile` is deliberate. Serverless disks do not keep the file. Any metric that cites production events is invented. Local `/review` groups the ML prefixes in `lib/review-log.ts`.
 2. **Retention is off the run.** `retentionDue` and `retentionBowl` remain in `lib/descent.ts` and are tested. The lab has no navigable retention stage: a stored `retention` stage loads as `results`. `retention_run` is on the API allowlist for a future station; **no client emits it today** (`sendEvent` call sites in `components/`).
 3. **No enforced prerequisite.** Routes are independent. A cleared bias unit links to two inputs, and a cleared two-input unit links to residuals. Nothing stops a learner from opening them in another order.
 
