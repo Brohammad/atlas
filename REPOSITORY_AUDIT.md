@@ -269,8 +269,8 @@ Against `TRADITIONAL_ML_TRACK.md` “Not built” and `EXECUTION_ROADMAP.md` lat
 |---|---|---|
 | Mean baseline unit | **Implemented** | `lib/baseline.ts`, `/classical/baseline` |
 | Train/test leak unit | **Implemented** | `lib/leak.ts`, `/classical/leak` |
-| Closed-form normal equations check | **Missing** | Named as future regression content |
-| Feature scaling station | **Missing** | Named for two-input follow-up |
+| Closed-form normal equations check | **Implemented** | `lib/closed.ts`, `/classical/closed` |
+| Feature scaling station | **Implemented** | `lib/scale.ts`, `/classical/scale` |
 | Classification and modules 3–12 | **Missing** | `classicalModules` `later` |
 | House-price / tabular project | **Missing** | PRD explicitly out |
 | Pyodide / NumPy runtime | **Missing** | Not required for current units |
