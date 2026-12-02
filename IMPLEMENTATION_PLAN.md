@@ -20,7 +20,7 @@ Atlas has a **shippable regression learning path** (line → gradient descent �
 
 | ID | Work | Priority | Complexity | Acceptance |
 |---|---|---|---|---|
-| D-00 | Update `PRODUCT_ARCHITECTURE.md`, `PRODUCT_METRICS.md`, `EXECUTION_ROADMAP.md`, PRD gradient-descent row for: ML events allowlist, rate unit shipped, test count 41, retention off-run | P0 | S | No contradictory “rejects ML events” / “rate not built” / “seven-day bowl on run” |
+| D-00 | Update `PRODUCT_ARCHITECTURE.md`, `PRODUCT_METRICS.md`, `EXECUTION_ROADMAP.md`, PRD gradient-descent row for: ML events allowlist, full regression track shipped, test count 67, retention off-run | P0 | S | No contradictory “rejects ML events” / “rate not built” / “seven-day bowl on run” |
 | D-01 | Add `docs/pilot/PILOT_ASK.md` from roadmap P-01 (URL, reply sentence, one miss question) | P0 | S | File exists; linked from roadmap |
 | T-00 | Extend `lib/events.test.ts` to assert **all** names in `route.ts` `NAMES` (GD + ML), one rejection | P0 | S | Test fails if allowlist drifts |
 | T-01 | Optional: parametrized tests for `parse*` / `*Cleared` on one module, replicate pattern | P1 | S | Prevents scoring regressions |
