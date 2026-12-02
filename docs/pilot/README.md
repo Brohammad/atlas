@@ -10,4 +10,4 @@
 | [PILOT_001_LAUNCH_CHECKLIST.md](./PILOT_001_LAUNCH_CHECKLIST.md) | Pre-flight before P01 |
 
 Production entry for Pilot 001: https://atlas.brohammad.tech/beginner  
-Expected end of path: `/classical/leak`
+Expected end of the facilitated path: `/classical/leak`. Steps 9 and 10 (feature scale, closed form) exist after that script.
