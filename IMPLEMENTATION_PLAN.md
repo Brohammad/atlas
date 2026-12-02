@@ -36,8 +36,8 @@ Atlas has a **shippable regression learning path** (line → gradient descent �
 | ID | Work | Priority | Depends | Complexity | Acceptance |
 |---|---|---|---|---|---|
 | P-01 | Ship pilot ask (`PILOT_ASK.md`) and send to first five engineers | P0 | D-01 | S | Five replies filed |
-| F-02 | **One path UX** without removing deep links: home copy + primary CTA favors line → lab → track; secondary links labeled “skip to …” | P1 | None | M | Fresh session can walk all six surfaces via endings; home defaults to line |
-| A-02 | `/review` or a sibling **ML session summary** (read same JSONL, group `regression_*`, `line_*`, etc.) | P2 | T-00 | M | Local dev shows ML session rows |
+| F-02 | **One path UX** without removing deep links: home copy + primary CTA favors line → lab → track; secondary links labeled “skip to …” | P1 | None | M | Fresh session can walk all ten regression steps via endings; home defaults to line (**Done**) |
+| A-02 | `/review` or a sibling **ML session summary** (read same JSONL, group `regression_*`, `line_*`, etc.) | P2 | T-00 | M | Local dev shows ML session rows (**Done** — `lib/review-log.ts`) |
 | Q-01 | Lock `lesson.ts` answer keys in `lesson.test.ts` (mirror other units) | P1 | None | S | All GD MCQ answers covered |
 
 **Explicit non-work:** Postgres, auth, new units, Flutter.
