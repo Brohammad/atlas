@@ -291,8 +291,8 @@ Against `TRADITIONAL_ML_TRACK.md` “Not built” and `EXECUTION_ROADMAP.md` lat
 | A-01 ML events allowlist | To do | **Implemented** |
 | F-01 unit → next links | To do | **Implemented** |
 | P-01 pilot ask script | To do | **Partial** (roadmap note only) |
-| T-01 tests green | To do | **Implemented** (41 passing) |
-| F-02 one path from home | To do | **Partial** |
+| T-01 tests green | To do | **Implemented** (67 passing) |
+| F-02 one path from home | To do | **Implemented** (ten-step path + forward links) |
 | D-01 retention off run | To do | **Implemented** (UI); PRD table **stale** |
 | C-02 / F-03 / T-02 rate unit | Future M3 | **Implemented** (ahead of roadmap) |
 | C-03 baseline | Future | **Missing** |
