@@ -204,7 +204,7 @@
 |---|---|
 | **Status** | **Accepted (in code)** |
 | **Decision** | From `PRODUCT_ARCHITECTURE.md`: new `lib` module + test locking all answers + client sitting + route + map card; extend shared runners if needed, don't fork formulas. |
-| **Applies to** | Baseline, leak, any future regression extension. |
+| **Applies to** | Baseline through closed form; classification stays gated on G4. |
 
 ---
 
