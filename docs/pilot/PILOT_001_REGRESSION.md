@@ -80,6 +80,8 @@ Give the participant the starting URL:
 
 `/beginner` → `/lab` → `/classical/regression` → `/classical/two` → `/classical/residuals` → `/classical/rate` → `/classical/baseline` → `/classical/leak`
 
+Steps 9 and 10, `/classical/scale` and `/classical/closed`, exist after this script. The facilitated path still ends at `/classical/leak`.
+
 **Instructions to participant:**
 
 - Work through the experience independently.
