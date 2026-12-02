@@ -9,8 +9,10 @@ import { clearedCount, STORAGE_KEY, type Progress } from "@/components/lab-app";
 import { runDescent } from "@/lib/descent";
 import { REG_KEY, parseReg, regCleared, regressionStations, type RegRun } from "@/lib/classical";
 import { BASELINE_KEY, parseBaseline } from "@/lib/baseline";
+import { CLOSED_KEY, parseClosed } from "@/lib/closed";
 import { LINE_KEY, lineCleared, lineQuestions, parseLine, type LineRun } from "@/lib/line";
 import { LEAK_KEY, parseLeak } from "@/lib/leak";
+import { SCALE_KEY, parseScale } from "@/lib/scale";
 import { RATE_KEY, parseRate } from "@/lib/rate";
 import { RESID_KEY, parseResid } from "@/lib/resid";
 import { TWO_KEY, parseTwo } from "@/lib/two";
@@ -50,6 +52,8 @@ export function WebPage() {
           readCompleted(RATE_KEY, parseRate),
           readCompleted(BASELINE_KEY, parseBaseline),
           readCompleted(LEAK_KEY, parseLeak),
+          readCompleted(SCALE_KEY, parseScale),
+          readCompleted(CLOSED_KEY, parseClosed),
         ]
       : REGRESSION_PATH_STEPS.map(() => false);
   const next = firstOpenStep(finished);
@@ -210,7 +214,7 @@ function TrackDoor({
       <p className="mt-3 max-w-lg text-sm leading-6 text-muted">
         {open && run
           ? `${regCleared(run)} of ${regressionStations.length} cleared. This unit is the line with a bias, the partial, and the step you write.`
-          : "After the line and the search: bias, two inputs, residuals, learning rate, a mean baseline, then a column that copies the label."}
+          : "After the line and the search: bias, two inputs, residuals, learning rate, a mean baseline, a leaked column, feature scale, then the closed form."}
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
         <button className={cta} type="button" onClick={onOpen}>
