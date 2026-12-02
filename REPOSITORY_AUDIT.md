@@ -295,7 +295,11 @@ Against `TRADITIONAL_ML_TRACK.md` “Not built” and `EXECUTION_ROADMAP.md` lat
 | F-02 one path from home | To do | **Implemented** (ten-step path + forward links) |
 | D-01 retention off run | To do | **Implemented** (UI); PRD table **stale** |
 | C-02 / F-03 / T-02 rate unit | Future M3 | **Implemented** (ahead of roadmap) |
-| C-03 baseline | Future | **Missing** |
+| C-03 baseline | Future | **Implemented** |
+| C-04 leak | Future | **Implemented** |
+| C-07 feature scale | Future | **Implemented** |
+| C-08 closed form | Future | **Implemented** |
+| A-02 ML review log | Future | **Implemented** |
 | B-01 durable events | P2 | **Missing** |
 
 ---
