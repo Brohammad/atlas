@@ -6,6 +6,8 @@
 
 **Launch smoke (19 Nov 2026, app `2bf5ba9`):** home recommended path lists eight steps through target leakage. Cleared result screens link forward: beginner → lab → regression → two → residuals → rate → baseline → leak. Leak result copy: end of the open regression track. Map lists six classical units. No learner-facing defect. CI on that sha failed on Node 20; Node 22 (`ccb0048`) is green. Cohort not started.
 
+Steps 9 and 10 (feature scale, closed form) exist after that script. Leak now links to feature scale. The facilitated path still ends at `/classical/leak`.
+
 ## Participation
 
 | ID | Complete path (through leak) | Min | Post /12 | Baseline /12 | Leak Q5 ≥1 | Intervention | Continue |
