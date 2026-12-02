@@ -309,11 +309,11 @@ Against `TRADITIONAL_ML_TRACK.md` “Not built” and `EXECUTION_ROADMAP.md` lat
 | Area | Overall |
 |---|---|
 | Architecture | **Implemented** (intentionally minimal) |
-| Playable regression path (6 surfaces) | **Implemented** |
+| Playable regression path (10 steps) | **Implemented** |
 | Gradient descent lab (core stations) | **Implemented**; retention **Partial** |
 | Content/schema discipline | **Implemented** with test gaps on `lesson.ts` |
 | Analytics / evidence for cohort | **Partial** |
-| Full Traditional ML track | **Missing** (4 of 12 modules’ first units only; 2 spec units not built) |
+| Full Traditional ML track | **Partial** (open regression track complete; modules 3–12 not built) |
 | Docs vs code | **Partial** (architecture, metrics, roadmap, PRD retention row) |
 
 ---
