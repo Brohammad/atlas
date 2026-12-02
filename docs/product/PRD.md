@@ -23,13 +23,15 @@ Shipped and deployed:
 | Front door | `/` | Enters the gradient-descent sitting or the Traditional ML track |
 | Gradient descent | `/lab` | Pre-check, predict, experiment on two bowls, debug a diverging step and an uphill step, write a restricted `step`, then post-check. The seven-day retention bowl is not on the run (math stays in `lib/descent.ts`). |
 | Fit a line | `/beginner` | Six questions, no bias, sum of squared errors, which point owns the loss, discrete search, why search has to follow the loss |
-| Track map | `/classical` | Six open units under Regression (bias, two inputs, residuals, learning rate, mean baseline, target leakage). Other modules are titles and one-line objectives |
+| Track map | `/classical` | Eight open units under Regression (bias, two inputs, residuals, learning rate, mean baseline, target leakage, feature scale, closed form). Other modules are titles and one-line objectives |
 | Line with bias | `/classical/regression` | Predict, square, sum, partial, descent step, wrong sign, holdout, handwritten step |
 | Two inputs | `/classical/two` | A partial that only the non-zero feature can move |
 | Residuals | `/classical/residuals` | Sign, which point owns the loss, cancellation, raising a bias that sits under every label |
 | Learning rate | `/classical/rate` | Rate on shallow vs steep line loss, diagnosis, unseen line — bowl lesson transferred to the regression loss |
 | Mean baseline | `/classical/baseline` | Mean of y versus a line that fits training and loses on a holdout |
 | Target leakage | `/classical/leak` | A column that copies y. Training loss 0 is not a feature you can use at serve time |
+| Feature scale | `/classical/scale` | Two columns of different magnitude. A rate that is safe for the small column throws the large one |
+| Closed form | `/classical/closed` | Normal equations versus one gradient step on the same points, then an unseen line |
 
 Design mock at `/design` is unlinked. Pilot table at `/review` reads a local file and tells the truth on Vercel: the server does not keep the log.
 
@@ -40,7 +42,7 @@ The MVP is this regression path, made measurable, and then extended by one unit 
 In:
 
 - The sittings above, with misconception feedback and a tested answer key.
-- Eight regression sittings on one linked path (line, gradient descent, six classical units through target leakage). Order is `lib/regression-path.ts`. Do not add a unit until Pilot 001 names a repeated miss.
+- Ten regression sittings on one linked path (line, gradient descent, eight classical units through the closed form). Order is `lib/regression-path.ts`. Pilot 001 still scores the first eight steps, through target leakage.
 - An event contract that accepts the events the labs already send (`ALLOWED_EVENT_NAMES` in `app/api/events/route.ts`).
 - A pilot protocol for 20 engineers that does not require accounts. Script: `docs/pilot/PILOT_ASK.md`. The sittings produce a result sentence; the pilot asks for that sentence back.
 - Phone layout of the same pages. The site is the app.
@@ -71,7 +73,7 @@ These change the product. Defaults are in force until a pilot result overturns t
 
 1. **Identity.** Default: anonymous `sessionStorage` per sitting. A login is justified only after we watch people lose a finished unit by closing the tab and caring.
 2. **Seven-day retention.** The station is off the run. The rule stays in `lib/descent.ts`. Put the screen back only when progress survives a week.
-3. **One path.** Default order: line, gradient descent, bias, two inputs, residuals, learning rate, mean baseline, target leakage. Endings link forward. Home lists that order and still keeps the line and track doors.
+3. **One path.** Default order: line, gradient descent, bias, two inputs, residuals, learning rate, mean baseline, target leakage, feature scale, closed form. Endings link forward. Home lists that order and still keeps the line and track doors. Pilot 001 stops its script at target leakage.
 4. **Durable analytics.** Default for the first 20: pasted result sentences plus a fixed event allowlist so local `/review` is not lying. A hosted table waits until paste-back fails as an operation.
 5. **Price.** Default: free. The first price test is a single track, after the metric gates pass, offered to people who finished. No enterprise motion before one stranger has paid or explicitly refused.
 
