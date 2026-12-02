@@ -78,7 +78,7 @@ data/          events.jsonl (local only, gitignored)
 
 ### Intended learner path (documented)
 
-`USER_JOURNEYS.md`: line → gradient descent → bias → two inputs → residuals → learning rate → (baseline, leak — not built).
+`USER_JOURNEYS.md`: line → gradient descent → bias → two inputs → residuals → learning rate → mean baseline → target leakage → feature scale → closed form.
 
 ### Chain links (implemented in result screens)
 
