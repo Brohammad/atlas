@@ -33,6 +33,10 @@ Per audit README: AUD-012, AUD-013, AUD-016, AUD-030, AUD-044–047, AUD-049–0
 
 `proposed_patches/patch_validation_results.json` — all 39 patches applied cleanly to **copies** and passed schema checks at audit time. That result is **not** re-run in this import.
 
+## Shipped equivalents on `main` (Dec 2026)
+
+Baseline, leak, feature scale, and closed-form sittings live in `lib/baseline.ts`, `lib/leak.ts`, `lib/scale.ts`, and `lib/closed.ts`. They are not produced by these JSON patches.
+
 ## If patches are applied elsewhere
 
 After merging into a repo that contains `traditional_ml/`, bump item `version`, `change_log`, and set `review_state` per `review_protocol.json` — the audit explicitly did not do this.
