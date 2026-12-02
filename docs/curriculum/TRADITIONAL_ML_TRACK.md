@@ -66,8 +66,8 @@ Missing from regression, and more important than any of those modules:
 
 - A **mean baseline**, so a loss has a comparator.
 - The **learning rate on this sum of squares**, so the bowl lesson is not stranded at `/lab`.
-- **Feature scale**, one station, when two inputs have different magnitudes. Unit 2 uses small integers and correctly does not pretend to teach scaling.
-- **Closed form as a check**, once, after the step is understood. The normal equations define the least-squares solution. Gradient descent is a way to reach it. Teaching the formula first invites memorizing it. Teaching it never leaves the learner unable to see that iteration is not the definition.
+- **Feature scale** is `/classical/scale`. Unit 2 uses small integers and correctly does not pretend to teach scaling.
+- **Closed form as a check** is `/classical/closed`. The normal equations define the least-squares solution. Gradient descent is a way to reach it. Teaching the formula first invites memorizing it. Teaching it never leaves the learner unable to see that iteration is not the definition.
 - **Train and test as a procedure** on more than one held-out point, including a column that leaks.
 
 Not missing, and not worth a lesson yet: logistic regression, trees, SVM, PCA, boosting, MLOps. Each is a later track decision.
@@ -95,6 +95,20 @@ Outcome: the learner scores the mean, compares holdout loss, and refuses a line 
 Three rows with x, y, and cheat where cheat = y. ŷ = cheat gives training loss 0. ŷ = 2 x + 3 uses only x and has training loss 5. At serve time only x is available; holdout (4, 13) scores the honest line at squared error 4.
 
 Outcome: the learner names target leakage and refuses a feature that is the label.
+
+## Feature scale — `/classical/scale` — `lib/scale.ts`
+
+ŷ = w1 x1 + w2 x2, no bias. Rows (1, 10, 3) and (2, 20, 6). Least-squares weights are w1 = 1 and w2 = 0.2. At the origin, ∂L/∂w1 = −30 and ∂L/∂w2 = −300. Loss is 45. Rate 0.02 steps w1 to 0.6 and w2 to 6, and the loss rises to 16588.8. Dividing x2 by 10 makes both partials −30. The same rate then moves each weight by 0.6 and the loss falls to 16.2.
+
+Outcome: the learner divides the large column before reusing a rate that was safe for the small one.
+
+## Closed form — `/classical/closed` — `lib/closed.ts`
+
+Same points as the bias unit, (1, 3), (2, 5), (4, 7), model ŷ = w x + b. The normal equations give w = 9/7 and b = 2. Loss there is 2/7. The worked weights w = 1, b = 2 have loss 2. One descent step from those weights at rate 0.05 lands on 1.6, which is not 9/7.
+
+Unseen, no bias: (1, 3) and (2, 5). Σ x y / Σ x² = 13/5. One step from 0 at rate 0.05 lands on 1.3.
+
+Outcome: the learner treats the normal equations as the least-squares point and refuses to call one gradient step that point.
 
 Then stop the track and run the cohort. Classification is the module after a passed G4, not the reward for finishing a document.
 
