@@ -40,7 +40,7 @@ Atlas has a **shippable regression learning path** (line → gradient descent �
 | A-02 | `/review` or a sibling **ML session summary** (read same JSONL, group `regression_*`, `line_*`, etc.) | P2 | T-00 | M | Local dev shows ML session rows (**Done** — `lib/review-log.ts`) |
 | Q-01 | Lock `lesson.ts` answer keys in `lesson.test.ts` (mirror other units) | P1 | None | S | All GD MCQ answers covered |
 
-**Explicit non-work:** Postgres, auth, new units, Flutter.
+**Explicit non-work:** Postgres, auth, new regression units, Flutter.
 
 ---
 
