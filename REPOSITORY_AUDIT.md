@@ -89,7 +89,11 @@ data/          events.jsonl (local only, gitignored)
 | `/classical/regression` | Cleared | `/classical/two` |
 | `/classical/two` | Cleared | `/classical/residuals` |
 | `/classical/residuals` | Cleared | `/classical/rate` |
-| `/classical/rate` | Cleared | `/classical` only (end of open track) |
+| `/classical/rate` | Cleared | `/classical/baseline` |
+| `/classical/baseline` | Cleared | `/classical/leak` |
+| `/classical/leak` | Cleared | `/classical/scale` |
+| `/classical/scale` | Cleared | `/classical/closed` |
+| `/classical/closed` | Cleared | `/classical` (end of open track) |
 
 ### Path enforcement (missing)
 
