@@ -166,6 +166,12 @@ Sum one-point log losses on training rows (1, 0), (2, 0), (4, 1), (5, 1) with p 
 
 Prerequisite we want: chapter 8. Outcome: the learner totals the classification objective on the full training table.
 
+## Classification — chapter 10 — `/classical/log-step` — `lib/log-step.ts`
+
+Model P(1 | x) = σ(w(x − 3)). Per-row ∂L/∂w = (p − y)(x − 3). At (4, 1) and w = 1: about −0.27. Training sum about −1.01. One step w ← w − 0.1∂L/∂w from w = 1 lands near 1.10 and lowers the chapter 9 loss sum.
+
+Prerequisite we want: chapter 9. Outcome: the learner takes one descent step on w using the log-loss gradient.
+
 ## Per-lesson templates for unbuilt modules
 
 Not written. A full objective, misconception list, and activity for 130 lessons we will not teach this year would be fiction, and fiction in the curriculum is how the map grew fake lesson counts. When a module is allowed to open, its first unit gets a section of the same shape as "Next unit" before any component is created.
