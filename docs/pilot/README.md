@@ -13,3 +13,5 @@ Production entry for Pilot 001: https://atlas.brohammad.tech/beginner
 Expected end of the facilitated path: `/classical/leak`. Steps 9 and 10 (feature scale, closed form) exist after that script.
 
 G4 transfer (after the sitting, not in the client): [`G4_TRANSFER.md`](./G4_TRANSFER.md) and `GET /api/transfer`.
+
+Pasted-reply scoring (G1–G3 batches): [`PILOT_SCORING.md`](./PILOT_SCORING.md).
