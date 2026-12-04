@@ -71,6 +71,13 @@ import {
 import { SIGMOID_KEY, parseSigmoid, sigmoidCleared, sigmoidStations, type SigmoidRun } from "@/lib/sigmoid";
 import { UNSEEN_KEY, parseUnseen, unseenCleared, unseenStations, type UnseenRun } from "@/lib/unseen";
 import {
+  UNSEENLOGLOSS_KEY,
+  parseUnseenLogLoss,
+  unseenLogLossCleared,
+  unseenLogLossStations,
+  type UnseenLogLossRun,
+} from "@/lib/unseen-logloss";
+import {
   THRESHOLD_KEY,
   parseThreshold,
   thresholdCleared,
@@ -153,6 +160,10 @@ export function ClassicalMap() {
   const logAfterOpen =
     logAfter !== null &&
     (logAfter.answers.length > 0 || logAfter.choice !== null || logAfter.completedAt != null);
+  const unseenLogLoss = pathname === "/classical" ? readUnseenLogLoss() : null;
+  const unseenLogLossOpen =
+    unseenLogLoss !== null &&
+    (unseenLogLoss.answers.length > 0 || unseenLogLoss.choice !== null || unseenLogLoss.completedAt != null);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -166,7 +177,7 @@ export function ClassicalMap() {
         Implement the model. Do not call fit.
       </h1>
       <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted">
-        Regression has eight units. Eleven classification chapters are open below. Other modules are named, not built.
+        Regression has eight units. Twelve classification chapters are open below. Other modules are named, not built.
       </p>
       <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
         Fit a line and the gradient descent lab come first. They are not on this list. The eight units
@@ -550,6 +561,25 @@ export function ClassicalMap() {
               : undefined
           }
         />
+        <UnitCard
+          kicker="Chapter 12"
+          title="Unseen log loss"
+          body={
+            unseenLogLossOpen && unseenLogLoss
+              ? `${unseenLogLossCleared(unseenLogLoss)} of ${unseenLogLossStations.length} cleared.`
+              : "Chapter 5 unseen rows at w = 1.10; total 1.03 vs training 0.78."
+          }
+          action={unseenLogLossOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/unseen-logloss")}
+          onReset={
+            unseenLogLossOpen
+              ? () => {
+                  sessionStorage.removeItem(UNSEENLOGLOSS_KEY);
+                  router.push("/classical/unseen-logloss");
+                }
+              : undefined
+          }
+        />
       </div>
       <h2 className="mt-12 text-xs font-semibold tracking-[0.14em] text-muted uppercase">Not open</h2>
       <ul className="mt-4 divide-y divide-line border-y border-line">
@@ -675,6 +705,14 @@ function readLogStep(): LogStepRun | null {
 function readLogAfter(): LogAfterRun | null {
   try {
     return parseLogAfter(sessionStorage.getItem(LOGAFTER_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readUnseenLogLoss(): UnseenLogLossRun | null {
+  try {
+    return parseUnseenLogLoss(sessionStorage.getItem(UNSEENLOGLOSS_KEY));
   } catch {
     return null;
   }
