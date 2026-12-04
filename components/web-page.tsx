@@ -18,6 +18,12 @@ import { CLOSED_KEY, parseClosed } from "@/lib/closed";
 import { LINE_KEY, lineCleared, lineQuestions, parseLine, type LineRun } from "@/lib/line";
 import { LEAK_KEY, parseLeak } from "@/lib/leak";
 import { SCALE_KEY, parseScale } from "@/lib/scale";
+import { THRESHOLD_KEY, parseThreshold } from "@/lib/threshold";
+import {
+  CLASSIFICATION_PATH_STEPS,
+  classificationContinueHref,
+  firstClassificationStep,
+} from "@/lib/classification-path";
 import { RATE_KEY, parseRate } from "@/lib/rate";
 import { RESID_KEY, parseResid } from "@/lib/resid";
 import { TWO_KEY, parseTwo } from "@/lib/two";
@@ -63,15 +69,31 @@ export function WebPage() {
       : REGRESSION_PATH_STEPS.map(() => false);
   const next = firstOpenStep(finished);
   const nextHref = continueHref(finished);
+  const regressionDone = next >= REGRESSION_PATH_STEPS.length;
+  const classificationFinished =
+    pathname === "/" ? [readCompleted(THRESHOLD_KEY, parseThreshold)] : [false];
+  const classNext = firstClassificationStep(classificationFinished);
+  const classHref = classificationContinueHref(classificationFinished);
   const lineOpen = line !== null && (line.answers.length > 0 || line.choice !== null || line.completedAt != null);
   const regOpen =
     regression !== null &&
     (regression.answers.length > 0 || regression.choice !== null || regression.completedAt != null);
   const open = sitting !== null;
   const done = labFinished(sitting);
-  const beginLabel = next === 0 && !lineOpen ? "Begin" : next >= REGRESSION_PATH_STEPS.length ? "Review" : "Continue";
+  const beginLabel =
+    next === 0 && !lineOpen
+      ? "Begin"
+      : regressionDone && classNext < CLASSIFICATION_PATH_STEPS.length
+        ? "Continue"
+        : regressionDone
+          ? "Review"
+          : "Continue";
 
   function begin() {
+    if (regressionDone && classNext < CLASSIFICATION_PATH_STEPS.length) {
+      router.push(classHref);
+      return;
+    }
     router.push(nextHref);
   }
 
@@ -170,7 +192,8 @@ export function WebPage() {
           ? `${clearedCount(sitting)} cleared so far. Understand, predict, find a rate, name the fault, then write the update.`
           : "Understand the step, predict the next one, find a rate, name the fault, then write the update yourself."}
       </p>
-      <RecommendedPath next={next} allDone={next >= REGRESSION_PATH_STEPS.length} />
+      <RecommendedPath next={next} allDone={regressionDone} />
+      {regressionDone ? <ClassificationPath next={classNext} /> : null}
       <LineDoor next={next} line={line} onOpen={() => router.push("/beginner")} onReset={resetLine} />
       <LabDoor next={next} sitting={sitting} onOpen={() => router.push("/lab")} onReset={startOver} />
       <TrackDoor
@@ -211,6 +234,27 @@ function RecommendedPath({ next, allDone }: { next: number; allDone: boolean }) 
       <p className="mt-3 text-sm leading-6 text-muted">
         Skip links jump ahead. Each unit&apos;s result still offers the next sitting when you clear it in order.
       </p>
+    </section>
+  );
+}
+
+function ClassificationPath({ next }: { next: number }) {
+  return (
+    <section className="mt-6 rounded-2xl border border-line bg-plate p-5">
+      <p className="text-xs font-semibold tracking-[0.14em] text-copper uppercase">Classification chapters</p>
+      <ol className="mt-3 space-y-2 text-sm leading-6">
+        {CLASSIFICATION_PATH_STEPS.map((step, index) => (
+          <li key={step.href} className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+            <span className="text-muted tabular-nums">{index + 1}.</span>
+            <Link href={step.href} className="font-medium text-ink underline-offset-2 hover:underline">
+              {index > next ? `Skip to ${step.label.toLowerCase()}` : step.label}
+            </Link>
+            {index < next ? <span className="text-muted">Done</span> : null}
+            {index === next ? <span className="font-semibold text-copper">Next</span> : null}
+          </li>
+        ))}
+      </ol>
+      <p className="mt-3 text-sm leading-6 text-muted">New chapters land here one at a time. Regression pilot metrics still stop at leak.</p>
     </section>
   );
 }
