@@ -184,6 +184,12 @@ At w = 1.10, score chapter 5’s unseen table with σ(w(x − 3)). At (3, 1), lo
 
 Prerequisite we want: chapter 11. Outcome: the learner totals log loss on held-out classification rows after a training update.
 
+## Classification — chapter 13 — `/classical/unseen-grad` — `lib/unseen-grad.ts`
+
+Same w = 1.10. Per-row ∂L/∂w = (p − y)(x − 3) on unseen rows. At (3, 1) the partial is 0; at (2, 0) about −0.25; unseen sum about −0.40 vs training about −0.90. The learner sees why the high-loss cutoff row does not move w.
+
+Prerequisite we want: chapter 12. Outcome: the learner sums the log-loss gradient on unseen rows and compares it to training.
+
 ## Per-lesson templates for unbuilt modules
 
 Not written. A full objective, misconception list, and activity for 130 lessons we will not teach this year would be fiction, and fiction in the curriculum is how the map grew fake lesson counts. When a module is allowed to open, its first unit gets a section of the same shape as "Next unit" before any component is created.
