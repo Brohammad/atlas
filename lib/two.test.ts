@@ -72,5 +72,9 @@ describe("two-input regression", () => {
       twoQuestions.map((question) => question.answer),
       ["9", "5", "-8", "3", "1"],
     );
+    for (const question of twoQuestions) {
+      assert.equal(question.options.some((option) => option.id === question.answer), true);
+      assert.equal(new Set(question.options.map((option) => option.id)).size, 4);
+    }
   });
 });
