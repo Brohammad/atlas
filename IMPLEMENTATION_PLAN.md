@@ -38,7 +38,7 @@ Atlas has a **shippable regression learning path** (line → gradient descent �
 | P-01 | Ship pilot ask (`PILOT_ASK.md`) and send to first five engineers | P0 | D-01 | S | Five replies filed |
 | F-02 | **One path UX** without removing deep links: home copy + primary CTA favors line → lab → track; secondary links labeled “skip to …” | P1 | None | M | Fresh session can walk all ten regression steps via endings; home defaults to line (**Done**) |
 | A-02 | `/review` or a sibling **ML session summary** (read same JSONL, group `regression_*`, `line_*`, etc.) | P2 | T-00 | M | Local dev shows ML session rows (**Done** — `lib/review-log.ts`) |
-| Q-01 | Lock `lesson.ts` answer keys in `lesson.test.ts` (mirror other units) | P1 | None | S | All GD MCQ answers covered |
+| Q-01 | Lock `lesson.ts` answer keys in `lesson.test.ts` (mirror other units) | P1 | None | S | All GD MCQ answers covered (**Done**) |
 
 **Explicit non-work:** Postgres, auth, new regression units, Flutter.
 
@@ -48,10 +48,10 @@ Atlas has a **shippable regression learning path** (line → gradient descent �
 
 **Goal:** Run G1–G5 honestly; change sittings before adding content.
 
-| ID | Work | Priority | Trigger | Complexity |
-|---|---|---|---|---|
-| P-02 | Score G1–G3 from pasted `*Reply()` strings after each batch of five | P0 | Phase 1 invites | M |
-| P-03 | **G4 transfer item:** one unseen regression MCQ **not** in client bundle — deliver via email/form after sitting | P0 | ≥6 unit-1 finishers | M |
+| ID | Work | Priority | Trigger | Complexity | Status |
+|---|---|---|---|---|---|
+| P-02 | Score G1–G3 from pasted `*Reply()` strings after each batch of five | P0 | Phase 1 invites | M | |
+| P-03 | **G4 transfer item:** one unseen regression MCQ **not** in client bundle — deliver via email/form after sitting | P0 | ≥6 unit-1 finishers | M | **Done** — `GET /api/transfer` |
 | P-04 | G5: ask-back only until storage survives 7 days | P1 | Optional B-02 | S |
 | C-fix | If same distractor wins in replies, rewrite that question in `lib/*` + tests | P0 | Batch review | S–M |
 

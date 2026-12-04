@@ -2,7 +2,7 @@
 
 Milestone 0 is done. Milestone 1 analytics and linking are in the tree. Facilitated Pilot 001 is in `docs/pilot/PILOT_001_REGRESSION.md`. The open regression path ends at target leakage. The next product step is the cohort, not another unit. Dates are deliberately absent. The cohort gates in `PRODUCT_METRICS.md` are the clock.
 
-**Verification baseline (22 November 2026):** `npm test` — **67** passing tests (thirteen `lib/*.test.ts` files, including full `ALLOWED_EVENT_NAMES` coverage in `lib/events.test.ts`, the ten-step path in `lib/regression-path.test.ts`, and ML session grouping in `lib/review-log.test.ts`). Facilitated protocol: `docs/pilot/PILOT_001_REGRESSION.md` still ends at target leakage.
+**Verification baseline (4 December 2026):** `npm test` — **70** passing tests (thirteen `lib/*.test.ts` files, including full `ALLOWED_EVENT_NAMES` coverage in `lib/events.test.ts`, the ten-step path in `lib/regression-path.test.ts`, and ML session grouping in `lib/review-log.test.ts`). Facilitated protocol: `docs/pilot/PILOT_001_REGRESSION.md` still ends at target leakage.
 
 Complexity is S (a sitting or less), M (a few sittings), L (a new subsystem). Priority P0 blocks the cohort. P1 is the next learning gain. P2 waits on a gate.
 
