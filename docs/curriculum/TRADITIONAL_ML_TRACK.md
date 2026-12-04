@@ -154,6 +154,12 @@ Soft model P(1 | x) = σ(x − 3) with the same center as chapter 1. σ(0) = 0.5
 
 Prerequisite we want: chapter 6. Outcome: the learner reads a probability before rounding to a class.
 
+## Classification — chapter 8 — `/classical/log-loss` — `lib/log-loss.ts`
+
+Binary log loss on one point. With y = 1 and p = 0.73, loss ≈ 0.31. With y = 1 and p = 0.27, loss ≈ 1.31. The y = 1 term is −log p. Log loss penalizes confident wrong probabilities more than squared error on p.
+
+Prerequisite we want: chapter 7. Outcome: the learner scores one soft prediction with log loss.
+
 ## Per-lesson templates for unbuilt modules
 
 Not written. A full objective, misconception list, and activity for 130 lessons we will not teach this year would be fiction, and fiction in the curriculum is how the map grew fake lesson counts. When a module is allowed to open, its first unit gets a section of the same shape as "Next unit" before any component is created.
