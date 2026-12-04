@@ -30,6 +30,7 @@ export const ML_PREFIXES = [
   "f1",
   "sigmoid",
   "logloss",
+  "trainlogloss",
 ] as const;
 
 export type MlPrefix = (typeof ML_PREFIXES)[number];
