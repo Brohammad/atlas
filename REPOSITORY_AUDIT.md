@@ -160,9 +160,9 @@ type Question = {
 
 | Gap | Status |
 |---|---|
-| `lesson.ts` pre/post/predict/understand answers not locked in dedicated tests | **Partial** (`descent.test.ts` covers debug + predict trajectories only) |
-| `two.test.ts` does not assert four unique options per question | **Partial** (other unit tests do) |
-| G4 “unseen item outside bundle” for cohort | **Missing** (no delivery mechanism) |
+`lesson.ts` answers locked in `lib/lesson.test.ts` | **Implemented** | (`descent.test.ts` covers debug + predict trajectories only) |
+| `two.test.ts` does not assert four unique options per question | **Implemented** (parity with other unit tests) |
+| G4 “unseen item outside bundle” for cohort | **Implemented** — `GET /api/transfer`, `docs/pilot/G4_TRANSFER.md` |
 | Distractor selection analytics (rule 7 in design standard) | **Missing** (no cohort data) |
 
 ---
