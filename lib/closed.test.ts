@@ -6,7 +6,11 @@ import {
   WORKED_W,
   closedLoss,
   closedQuestions,
+  closedReply,
   closedStep,
+  freshClosed,
+  parseClosed,
+  closedCleared,
   leastSquaresB,
   leastSquaresBText,
   leastSquaresLossText,
@@ -54,5 +58,19 @@ describe("closed-form unit", () => {
       closedQuestions.map((question) => question.answer),
       ["9/7", "2", "9/7", "2/7", "13/5"],
     );
+    for (const question of closedQuestions) {
+      assert.equal(question.options.some((option) => option.id === question.answer), true);
+      assert.equal(new Set(question.options.map((option) => option.id)).size, 4);
+    }
+  });
+
+  it("round-trips storage and clears a perfect run reply", () => {
+    const run = freshClosed();
+    run.answers = closedQuestions.map((question) => question.answer);
+    run.completedAt = Date.now();
+    const parsed = parseClosed(JSON.stringify(run));
+    assert.ok(parsed);
+    assert.equal(closedCleared(parsed!), closedQuestions.length);
+    assert.match(closedReply(parsed!), /cleared it/);
   });
 });
