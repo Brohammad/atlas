@@ -18,8 +18,10 @@ export function probabilityAtWeight(x: number, weight: number, center: number = 
 
 /** ∂L/∂w for one row: (p − y)(x − T). */
 export function partialLogLossW(point: ThresholdPoint, weight: number): number {
+  const factor = point.x - WORKED_THRESHOLD;
+  if (factor === 0) return 0;
   const p = probabilityAtWeight(point.x, weight);
-  return (p - point.label) * (point.x - WORKED_THRESHOLD);
+  return (p - point.label) * factor;
 }
 
 export function taughtPartial(point: ThresholdPoint, weight: number): number {
