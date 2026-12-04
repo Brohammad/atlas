@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  freshLeak,
   holdoutRow,
   holdoutSquaredHonest,
   leakQuestions,
+  leakReply,
+  parseLeak,
   sumSquaredCheat,
   sumSquaredHonest,
   trainRows,
@@ -38,5 +41,14 @@ describe("leak column unit", () => {
       assert.equal(question.options.some((option) => option.id === question.answer), true);
       assert.equal(new Set(question.options.map((option) => option.id)).size, 4);
     }
+  });
+
+  it("round-trips leak progress for facilitator paste", () => {
+    const run = freshLeak();
+    run.answers = leakQuestions.map((question) => question.answer);
+    run.completedAt = Date.now();
+    const parsed = parseLeak(JSON.stringify(run));
+    assert.ok(parsed);
+    assert.match(leakReply(parsed!), /cleared it/);
   });
 });
