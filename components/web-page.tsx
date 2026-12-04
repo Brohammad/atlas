@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { continueHref, firstOpenStep, REGRESSION_PATH_STEPS } from "@/lib/regression-path";
+import {
+  REGRESSION_PATH_REVIEW_HREF,
+  continueHref,
+  firstOpenStep,
+  REGRESSION_PATH_STEPS,
+} from "@/lib/regression-path";
 import { useEffect, useState } from "react";
 import { LossChart } from "@/components/curve";
 import { clearedCount, STORAGE_KEY, type Progress } from "@/components/lab-app";
@@ -165,7 +170,7 @@ export function WebPage() {
           ? `${clearedCount(sitting)} cleared so far. Understand, predict, find a rate, name the fault, then write the update.`
           : "Understand the step, predict the next one, find a rate, name the fault, then write the update yourself."}
       </p>
-      <RecommendedPath next={next} />
+      <RecommendedPath next={next} allDone={next >= REGRESSION_PATH_STEPS.length} />
       <LineDoor next={next} line={line} onOpen={() => router.push("/beginner")} onReset={resetLine} />
       <LabDoor next={next} sitting={sitting} onOpen={() => router.push("/lab")} onReset={startOver} />
       <TrackDoor
@@ -178,10 +183,19 @@ export function WebPage() {
   );
 }
 
-function RecommendedPath({ next }: { next: number }) {
+function RecommendedPath({ next, allDone }: { next: number; allDone: boolean }) {
   return (
     <section className="mt-10 rounded-2xl border border-line bg-plate p-5">
       <p className="text-xs font-semibold tracking-[0.14em] text-copper uppercase">Recommended path</p>
+      {allDone ? (
+        <p className="mt-2 text-sm leading-6 text-muted">
+          You cleared every step on this browser. Continue opens the{" "}
+          <Link href={REGRESSION_PATH_REVIEW_HREF} className="font-medium text-ink underline-offset-2 hover:underline">
+            local pilot log
+          </Link>{" "}
+          when you run Atlas from the repo.
+        </p>
+      ) : null}
       <ol className="mt-3 space-y-2 text-sm leading-6">
         {REGRESSION_PATH_STEPS.map((step, index) => (
           <li key={step.href} className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
