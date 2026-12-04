@@ -38,6 +38,8 @@ export const ALLOWED_EVENT_NAMES = [
   "scale_answer",
   "closed_started",
   "closed_answer",
+  "threshold_started",
+  "threshold_answer",
 ] as const;
 
 const NAMES = new Set<string>(ALLOWED_EVENT_NAMES);
