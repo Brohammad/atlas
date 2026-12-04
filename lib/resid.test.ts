@@ -3,8 +3,11 @@ import { describe, it } from "node:test";
 import {
   lowPoints,
   predictLine,
+  freshResid,
+  parseResid,
   residPoints,
   residQuestions,
+  residReply,
   residual,
   squared,
   sumResiduals,
@@ -58,5 +61,14 @@ describe("residuals", () => {
       assert.equal(question.options.some((option) => option.id === question.answer), true);
       assert.equal(new Set(question.options.map((option) => option.id)).size, 4);
     }
+  });
+
+  it("round-trips residuals progress for facilitator paste", () => {
+    const run = freshResid();
+    run.answers = residQuestions.map((question) => question.answer);
+    run.completedAt = Date.now();
+    const parsed = parseResid(JSON.stringify(run));
+    assert.ok(parsed);
+    assert.match(residReply(parsed!), /cleared it/);
   });
 });
