@@ -77,6 +77,7 @@ data/          events.jsonl (local only, gitignored)
 | `/design` | `app/design/page.tsx` | `DesignBoard` | Internal design mock (**unlinked** per PRD) |
 | `/review` | `app/review/page.tsx` | `PilotTable` | Local pilot log (GD + ML via `review-log`) |
 | `POST /api/events` | `app/api/events/route.ts` | — | Anonymous event append |
+| `GET /api/transfer` | `app/api/transfer/route.ts` | — | G4 facilitator item (no answer in JSON) |
 
 **Build output:** 19 app routes; `/review` is Partial Prerender; `/api/events` is dynamic.
 
@@ -102,7 +103,7 @@ data/          events.jsonl (local only, gitignored)
 ### Path enforcement (missing)
 
 - **Partial:** Endings link forward when a unit clears; **no guard** blocks opening later URLs first (`USER_JOURNEYS.md`, `PRODUCT_ARCHITECTURE.md`).
-- **Partial:** Home (`WebPage`) still exposes multiple doors (line, lab, classical/regression) — not a single forced sequence (`PRD` open decision #3).
+- **Partial:** Home (`WebPage`) exposes skip links and multiple doors — not a forced sequence (`PRD` open decision #3); primary CTA follows `lib/regression-path.ts`.
 
 ### Retention station (partial vs contract)
 
@@ -160,7 +161,7 @@ type Question = {
 
 | Gap | Status |
 |---|---|
-`lesson.ts` answers locked in `lib/lesson.test.ts` | **Implemented** | (`descent.test.ts` covers debug + predict trajectories only) |
+| `lesson.ts` pre/post/predict/understand answers not locked in dedicated tests | **Implemented** — `lib/lesson.test.ts` |
 | `two.test.ts` does not assert four unique options per question | **Implemented** (parity with other unit tests) |
 | G4 “unseen item outside bundle” for cohort | **Implemented** — `GET /api/transfer`, `docs/pilot/G4_TRANSFER.md` |
 | Distractor selection analytics (rule 7 in design standard) | **Missing** (no cohort data) |
@@ -223,19 +224,19 @@ Restricted expression language; `checkStepSource` (behavior) + numeric check aga
 
 - **Client:** `lib/browser-log.ts` — fire-and-forget POST.
 - **Server:** UUID session, name allowlist (~27 names), append JSONL; write failures swallowed on Vercel.
-- **Tests:** ML names accepted; unknown rejected — **gradient-descent names unverified** in `events.test.ts`.
-- **`/review`:** Aggregates GD events (`lesson_completed`, `pre_answer`, etc.) only — **partial** for ML pilot.
+- **Tests:** Full `ALLOWED_EVENT_NAMES` list in `lib/events.test.ts` — **Implemented**.
+- **`/review`:** GD sessions plus ML unit grouping via `lib/review-log.ts` — **Implemented** locally.
 
 ### Cohort metrics (`PRODUCT_METRICS.md`)
 
 - Primary: pasted reply strings (`*Reply()` in each `lib` module) — **implemented**.
 - Production finish rate from events — **missing** (ephemeral FS).
-- G4 transfer item — **missing**.
+- G4 transfer item — **Implemented** (facilitator-delivered; not in client bundle).
 - G5 return within 7 days — **missing** (storage + product).
 
 ### Doc drift
 
-`PRODUCT_METRICS.md` line 37 still says ML events “the route currently rejects” — **stale**; route accepts them.
+`PRODUCT_METRICS.md` documents ML event prefixes the route accepts. `REPOSITORY_AUDIT.md` and `IMPLEMENTATION_PLAN.md` should stay aligned with `npm test` count on `main`.
 
 ---
 
@@ -251,9 +252,17 @@ Restricted expression language; `checkStepSource` (behavior) + numeric check aga
 | `two.test.ts` | Two-feature math, locked answers |
 | `resid.test.ts` | Residual math, locked answers |
 | `rate.test.ts` | Bowl–line equivalence, trajectories, locked answers |
-| `events.test.ts` | API allowlist (ML subset) |
+| `events.test.ts` | API allowlist (GD + ML) |
+| `lesson.test.ts` | GD lab MCQ locks |
+| `baseline.test.ts` | Mean baseline locks + parse |
+| `leak.test.ts` | Leak column locks |
+| `scale.test.ts` | Feature scale locks + parse |
+| `closed.test.ts` | Closed form locks + parse |
+| `g4-transfer.test.ts` | G4 public payload |
+| `review-log.test.ts` | ML session grouping |
+| `regression-path.test.ts` | Ten-step path + review continue |
 
-**Count:** 41 tests (roadmap “33 tests” is stale).
+**Count:** 74 tests (December 2026 baseline).
 
 ### Missing / unverified
 
@@ -262,9 +271,9 @@ Restricted expression language; `checkStepSource` (behavior) + numeric check aga
 | Browser / E2E (Playwright, etc.) | **Missing** |
 | Component tests | **Missing** |
 | `browser-log` payload tests | **Missing** |
-| Run helpers (`parse*`, `*Cleared`, `*Misses`, `*Reply`) | **Missing** (except indirect use) |
-| Full event allowlist regression test | **Partial** |
-| CI configuration in repo | **Unverified** (no `.github/workflows` in tree) |
+| Run helpers (`parse*`, `*Reply`) | **Partial** (line, baseline, scale, closed covered in tests) |
+| Full event allowlist regression test | **Implemented** |
+| CI configuration in repo | **Implemented** — `.github/workflows/ci.yml` |
 | Accessibility audit (390px) | **Unverified** (docs claim; not measured in this audit) |
 
 ---
