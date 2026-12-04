@@ -1,5 +1,5 @@
 import type { Question } from "./lesson";
-import { trainPoints, predictThreshold, type ThresholdPoint } from "./threshold";
+import { trainPoints, predictThreshold, type ThresholdPoint } from "./threshold.ts";
 
 export const ACCURACY_KEY = "atlas.accuracy.v1";
 

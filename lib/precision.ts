@@ -1,5 +1,5 @@
 import type { Question } from "./lesson";
-import { confusionCounts, type ConfusionCounts } from "./confusion";
+import { confusionCounts, type ConfusionCounts } from "./confusion.ts";
 
 export const PRECISION_KEY = "atlas.precision.v1";
 

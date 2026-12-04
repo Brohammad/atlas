@@ -1,5 +1,5 @@
 import type { Question } from "./lesson";
-import { holdoutPoint, predictThreshold, trainPoints, type ThresholdPoint } from "./threshold";
+import { holdoutPoint, predictThreshold, trainPoints, type ThresholdPoint } from "./threshold.ts";
 
 export const CONFUSION_KEY = "atlas.confusion.v1";
 

@@ -1,6 +1,6 @@
 import type { Question } from "./lesson";
-import { confusionCounts } from "./confusion";
-import type { ThresholdPoint } from "./threshold";
+import { confusionCounts } from "./confusion.ts";
+import type { ThresholdPoint } from "./threshold.ts";
 
 export const UNSEEN_KEY = "atlas.unseen.v1";
 
