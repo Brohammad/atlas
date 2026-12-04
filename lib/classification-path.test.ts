@@ -7,15 +7,15 @@ import {
 } from "./classification-path.ts";
 
 describe("classification path", () => {
-  it("walks twelve classification chapters", () => {
-    assert.equal(CLASSIFICATION_PATH_STEPS.length, 12);
-    const open = Array.from({ length: 12 }, () => false);
+  it("walks thirteen classification chapters", () => {
+    assert.equal(CLASSIFICATION_PATH_STEPS.length, 13);
+    const open = Array.from({ length: 13 }, () => false);
     assert.equal(firstClassificationStep(open), 0);
     assert.equal(classificationContinueHref(open), "/classical/threshold");
     assert.equal(
-      classificationContinueHref(Array.from({ length: 11 }, () => true).concat(false)),
-      "/classical/unseen-logloss",
+      classificationContinueHref(Array.from({ length: 12 }, () => true).concat(false)),
+      "/classical/unseen-grad",
     );
-    assert.equal(classificationContinueHref(Array.from({ length: 12 }, () => true)), "/classical");
+    assert.equal(classificationContinueHref(Array.from({ length: 13 }, () => true)), "/classical");
   });
 });
