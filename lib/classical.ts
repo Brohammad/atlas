@@ -276,7 +276,7 @@ export const classicalModules: ClassicalModule[] = [
     id: "regression",
     title: "Regression",
     objective: "Predict a number. Compute the loss, the partial, and the update yourself.",
-    project: "House prices, with an error analysis. Four units are open.",
+    project: "House prices, with an error analysis. Eight units are open.",
     lessons: 12,
     status: "open",
   },
