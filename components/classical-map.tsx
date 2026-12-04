@@ -19,6 +19,13 @@ import { RATE_KEY, parseRate, rateCleared, rateStations, type RateRun } from "@/
 import { RESID_KEY, parseResid, residCleared, residStations, type ResidRun } from "@/lib/resid";
 import { TWO_KEY, parseTwo, twoCleared, twoStations, type TwoRun } from "@/lib/two";
 import {
+  CONFUSION_KEY,
+  confusionCleared,
+  confusionStations,
+  parseConfusion,
+  type ConfusionRun,
+} from "@/lib/confusion";
+import {
   THRESHOLD_KEY,
   parseThreshold,
   thresholdCleared,
@@ -67,6 +74,10 @@ export function ClassicalMap() {
   const thresholdOpen =
     threshold !== null &&
     (threshold.answers.length > 0 || threshold.choice !== null || threshold.completedAt != null);
+  const confusion = pathname === "/classical" ? readConfusion() : null;
+  const confusionOpen =
+    confusion !== null &&
+    (confusion.answers.length > 0 || confusion.choice !== null || confusion.completedAt != null);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -253,7 +264,7 @@ export function ClassicalMap() {
         />
       </div>
       <h2 className="mt-12 text-xs font-semibold tracking-[0.14em] text-copper uppercase">Classification</h2>
-      <p className="mt-2 max-w-xl text-sm leading-6 text-muted">Chapter 1 only. More chapters ship one at a time after this sitting is stable.</p>
+      <p className="mt-2 max-w-xl text-sm leading-6 text-muted">Chapters ship one at a time. Two are playable.</p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <UnitCard
           kicker="Chapter 1"
@@ -270,6 +281,25 @@ export function ClassicalMap() {
               ? () => {
                   sessionStorage.removeItem(THRESHOLD_KEY);
                   router.push("/classical/threshold");
+                }
+              : undefined
+          }
+        />
+        <UnitCard
+          kicker="Chapter 2"
+          title="Confusion matrix"
+          body={
+            confusionOpen && confusion
+              ? `${confusionCleared(confusion)} of ${confusionStations.length} cleared.`
+              : "Count true and false positives and negatives on the same threshold rule."
+          }
+          action={confusionOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/confusion")}
+          onReset={
+            confusionOpen
+              ? () => {
+                  sessionStorage.removeItem(CONFUSION_KEY);
+                  router.push("/classical/confusion");
                 }
               : undefined
           }
@@ -322,6 +352,14 @@ function UnitCard({
       </div>
     </section>
   );
+}
+
+function readConfusion(): ConfusionRun | null {
+  try {
+    return parseConfusion(sessionStorage.getItem(CONFUSION_KEY));
+  } catch {
+    return null;
+  }
 }
 
 function readThreshold(): ThresholdRun | null {
