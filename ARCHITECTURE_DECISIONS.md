@@ -194,7 +194,7 @@
 |---|---|
 | **Status** | **Accepted (in code)** — ahead of stale roadmap |
 | **Decision** | Unit at `/classical/rate` after residuals; mixes MCQ with experiment stations (`lines`, `unseen`). |
-| **Consequences** | Milestone 3 in roadmap should be marked complete; next curriculum commit is **baseline** (C-03), not rate. |
+| **Consequences** | Milestone 3 in roadmap should be marked complete; the open regression track on `main` is closed through C-08. |
 
 ---
 
@@ -204,7 +204,7 @@
 |---|---|
 | **Status** | **Accepted (in code)** |
 | **Decision** | From `PRODUCT_ARCHITECTURE.md`: new `lib` module + test locking all answers + client sitting + route + map card; extend shared runners if needed, don't fork formulas. |
-| **Applies to** | Baseline, leak, any future regression extension. |
+| **Applies to** | Baseline through closed form; classification stays gated on G4. |
 
 ---
 

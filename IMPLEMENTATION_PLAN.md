@@ -8,9 +8,9 @@
 
 ## Executive summary
 
-Atlas has a **shippable regression learning path** (line → gradient descent → four classical units, including learning rate). The blocking gap for a 20-person pilot is **evidence and narrative consistency**, not another lesson: finalize the ask-back protocol, close doc/code drift, harden analytics tests, and complete “one path” UX without removing routes.
+Atlas has a **shippable regression learning path** (line → gradient descent → eight classical units through closed form). The blocking gap for a 20-person pilot is **evidence and narrative consistency**, not another lesson: finalize the ask-back protocol, close remaining doc drift, harden analytics tests, and complete “one path” UX without removing routes.
 
-**Do not** open baseline, leak, classification, or platform infrastructure until **G1–G3** signal from pasted replies (per `PRODUCT_METRICS.md`).
+**Do not** open classification, or platform infrastructure until **G1–G3** signal from pasted replies (per `PRODUCT_METRICS.md`).
 
 ---
 
@@ -18,12 +18,12 @@ Atlas has a **shippable regression learning path** (line → gradient descent �
 
 **Goal:** Single source of truth matches deployment.
 
-| ID | Work | Priority | Complexity | Acceptance |
-|---|---|---|---|---|
-| D-00 | Update `PRODUCT_ARCHITECTURE.md`, `PRODUCT_METRICS.md`, `EXECUTION_ROADMAP.md`, PRD gradient-descent row for: ML events allowlist, rate unit shipped, test count 41, retention off-run | P0 | S | No contradictory “rejects ML events” / “rate not built” / “seven-day bowl on run” |
-| D-01 | Add `docs/pilot/PILOT_ASK.md` from roadmap P-01 (URL, reply sentence, one miss question) | P0 | S | File exists; linked from roadmap |
-| T-00 | Extend `lib/events.test.ts` to assert **all** names in `route.ts` `NAMES` (GD + ML), one rejection | P0 | S | Test fails if allowlist drifts |
-| T-01 | Optional: parametrized tests for `parse*` / `*Cleared` on one module, replicate pattern | P1 | S | Prevents scoring regressions |
+| ID | Work | Priority | Complexity | Acceptance | Status |
+|---|---|---|---|---|---|
+| D-00 | Update `PRODUCT_ARCHITECTURE.md`, `PRODUCT_METRICS.md`, `EXECUTION_ROADMAP.md`, PRD gradient-descent row for: ML events allowlist, full regression track shipped, test count 80, retention off-run | P0 | S | No contradictory “rejects ML events” / “rate not built” / “seven-day bowl on run” | **Done** |
+| D-01 | Add `docs/pilot/PILOT_ASK.md` from roadmap P-01 (URL, reply sentence, one miss question) | P0 | S | File exists; linked from roadmap | **Done** |
+| T-00 | Extend `lib/events.test.ts` to assert **all** names in `route.ts` `NAMES` (GD + ML), one rejection | P0 | S | Test fails if allowlist drifts | **Done** |
+| T-01 | Optional: parametrized tests for `parse*` / `*Cleared` on one module, replicate pattern | P1 | S | Prevents scoring regressions | **Done** (all units) |
 
 **Application code:** documentation and tests only — no route deletion.
 
@@ -35,12 +35,12 @@ Atlas has a **shippable regression learning path** (line → gradient descent �
 
 | ID | Work | Priority | Depends | Complexity | Acceptance |
 |---|---|---|---|---|---|
-| P-01 | Ship pilot ask (`PILOT_ASK.md`) and send to first five engineers | P0 | D-01 | S | Five replies filed |
-| F-02 | **One path UX** without removing deep links: home copy + primary CTA favors line → lab → track; secondary links labeled “skip to …” | P1 | None | M | Fresh session can walk all six surfaces via endings; home defaults to line |
-| A-02 | `/review` or a sibling **ML session summary** (read same JSONL, group `regression_*`, `line_*`, etc.) | P2 | T-00 | M | Local dev shows ML session rows |
-| Q-01 | Lock `lesson.ts` answer keys in `lesson.test.ts` (mirror other units) | P1 | None | S | All GD MCQ answers covered |
+| P-01 | Ship pilot ask (`PILOT_ASK.md`) and send to first five engineers | P0 | D-01 | S | Five replies filed in `PILOT_BATCH_LOG.md` (**Ready** — script + checklist) |
+| F-02 | **One path UX** without removing deep links: home copy + primary CTA favors line → lab → track; secondary links labeled “skip to …” | P1 | None | M | Fresh session can walk all ten regression steps via endings; home defaults to line (**Done**) |
+| A-02 | `/review` or a sibling **ML session summary** (read same JSONL, group `regression_*`, `line_*`, etc.) | P2 | T-00 | M | Local dev shows ML session rows (**Done** — `lib/review-log.ts`) |
+| Q-01 | Lock `lesson.ts` answer keys in `lesson.test.ts` (mirror other units) | P1 | None | S | All GD MCQ answers covered (**Done**) |
 
-**Explicit non-work:** Postgres, auth, new units, Flutter.
+**Explicit non-work:** Postgres, auth, new regression units, Flutter.
 
 ---
 
@@ -48,10 +48,10 @@ Atlas has a **shippable regression learning path** (line → gradient descent �
 
 **Goal:** Run G1–G5 honestly; change sittings before adding content.
 
-| ID | Work | Priority | Trigger | Complexity |
-|---|---|---|---|---|
-| P-02 | Score G1–G3 from pasted `*Reply()` strings after each batch of five | P0 | Phase 1 invites | M |
-| P-03 | **G4 transfer item:** one unseen regression MCQ **not** in client bundle — deliver via email/form after sitting | P0 | ≥6 unit-1 finishers | M |
+| ID | Work | Priority | Trigger | Complexity | Status |
+|---|---|---|---|---|---|
+| P-02 | Score G1–G3 from pasted `*Reply()` strings after each batch of five | P0 | Phase 1 invites | M | **Done** — `docs/pilot/PILOT_SCORING.md` |
+| P-03 | **G4 transfer item:** one unseen regression MCQ **not** in client bundle — deliver via email/form after sitting | P0 | ≥6 unit-1 finishers | M | **Done** — `GET /api/transfer` |
 | P-04 | G5: ask-back only until storage survives 7 days | P1 | Optional B-02 | S |
 | C-fix | If same distractor wins in replies, rewrite that question in `lib/*` + tests | P0 | Batch review | S–M |
 
@@ -63,11 +63,12 @@ Atlas has a **shippable regression learning path** (line → gradient descent �
 
 **Goal:** Close regression track per `TRADITIONAL_ML_TRACK.md`.
 
-| ID | Unit | Route (proposed) | Lib pattern | Priority | Complexity |
-|---|---|---|---|---|---|
-| C-03 | Mean baseline vs line on holdout | `/classical/baseline` (new) | New `lib/baseline.ts` + test | P1 | M |
-| C-04 | One leak column | `/classical/leak` (new) | New `lib/leak.ts` + test | P1 | M |
-| C-05 | Closed-form as check (one station) | Extend regression or short `/classical/closed` | Extend `classical.ts` or new module | P2 | M |
+| ID | Unit | Route | Lib pattern | Priority | Complexity | Status |
+|---|---|---|---|---|---|---|
+| C-03 | Mean baseline vs line on holdout | `/classical/baseline` | `lib/baseline.ts` + test | P1 | M | **Done** |
+| C-04 | One leak column | `/classical/leak` | `lib/leak.ts` + test | P1 | M | **Done** |
+| C-07 | Feature scale on two columns | `/classical/scale` | `lib/scale.ts` + test | P1 | M | **Done** |
+| C-05 | Closed-form as check (one station) | `/classical/closed` | `lib/closed.ts` + test | P2 | M | **Done** |
 
 Each unit follows the **definition of done** in `EXECUTION_ROADMAP.md`: locked tests, map card, previous unit link, 390px pass, deploy.
 
@@ -90,11 +91,11 @@ Each unit follows the **definition of done** in `EXECUTION_ROADMAP.md`: locked t
 
 ## Suggested execution order (next commits)
 
-1. **D-00 + T-00** — zero learner-facing risk, stops false operational beliefs.  
-2. **D-01 + P-01** — unblocks cohort clock.  
-3. **F-02 + Q-01** — path clarity and GD content test parity.  
-4. **P-02 / batch review** — decide whether C-03 is warranted.  
-5. **C-03** baseline — first new `lib` module after gates.
+1. **P-01 sends** — ship five asks; file replies using `PILOT_SCORING.md`.  
+2. **Pilot 001 cohort** — facilitated path through `/classical/leak`; optional steps 9–10 on home.  
+3. **G4 batch** — send `G4_TRANSFER.md` after sittings; score transfer separately.  
+4. **C-fix only** — rewrite a station when the same distractor wins twice.  
+5. **Classification** — gated on G4 pass; no new regression units as compensation.
 
 ---
 

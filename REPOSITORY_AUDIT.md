@@ -70,15 +70,20 @@ data/          events.jsonl (local only, gitignored)
 | `/classical/two` | … | `TwoLab` | Two features, partial attribution |
 | `/classical/residuals` | … | `ResidLab` | Residuals vs loss |
 | `/classical/rate` | … | `RateLab` | Learning rate on line loss |
+| `/classical/baseline` | … | `BaselineLab` | Mean vs line on holdout |
+| `/classical/leak` | … | `LeakLab` | Feature copies the label |
+| `/classical/scale` | … | `ScaleLab` | Column magnitudes and rate |
+| `/classical/closed` | … | `ClosedLab` | Normal equations vs one step |
 | `/design` | `app/design/page.tsx` | `DesignBoard` | Internal design mock (**unlinked** per PRD) |
-| `/review` | `app/review/page.tsx` | `PilotTable` | Local pilot log (GD-focused aggregation) |
+| `/review` | `app/review/page.tsx` | `PilotTable` | Local pilot log (GD + ML via `review-log`) |
 | `POST /api/events` | `app/api/events/route.ts` | — | Anonymous event append |
+| `GET /api/transfer` | `app/api/transfer/route.ts` | — | G4 facilitator item (no answer in JSON) |
 
-**Build output:** 14 app routes; `/review` is Partial Prerender; `/api/events` is dynamic.
+**Build output:** 20 app routes (`/api/transfer` dynamic); `/review` is Partial Prerender; `/api/events` is dynamic.
 
 ### Intended learner path (documented)
 
-`USER_JOURNEYS.md`: line → gradient descent → bias → two inputs → residuals → learning rate → (baseline, leak — not built).
+`USER_JOURNEYS.md`: line → gradient descent → bias → two inputs → residuals → learning rate → mean baseline → target leakage → feature scale → closed form.
 
 ### Chain links (implemented in result screens)
 
@@ -89,12 +94,16 @@ data/          events.jsonl (local only, gitignored)
 | `/classical/regression` | Cleared | `/classical/two` |
 | `/classical/two` | Cleared | `/classical/residuals` |
 | `/classical/residuals` | Cleared | `/classical/rate` |
-| `/classical/rate` | Cleared | `/classical` only (end of open track) |
+| `/classical/rate` | Cleared | `/classical/baseline` |
+| `/classical/baseline` | Cleared | `/classical/leak` |
+| `/classical/leak` | Cleared | `/classical/scale` |
+| `/classical/scale` | Cleared | `/classical/closed` |
+| `/classical/closed` | Cleared | `/classical` (end of open track) |
 
 ### Path enforcement (missing)
 
 - **Partial:** Endings link forward when a unit clears; **no guard** blocks opening later URLs first (`USER_JOURNEYS.md`, `PRODUCT_ARCHITECTURE.md`).
-- **Partial:** Home (`WebPage`) still exposes multiple doors (line, lab, classical/regression) — not a single forced sequence (`PRD` open decision #3).
+- **Partial:** Home (`WebPage`) exposes skip links and multiple doors — not a forced sequence (`PRD` open decision #3); primary CTA follows `lib/regression-path.ts`.
 
 ### Retention station (partial vs contract)
 
@@ -104,7 +113,7 @@ data/          events.jsonl (local only, gitignored)
 
 ### Roadmap vs reality: learning-rate unit
 
-`EXECUTION_ROADMAP.md` Milestone 3 describes the rate unit as future work. **`/classical/rate` + `lib/rate.ts` + `RateLab` are implemented** on `main`. Curriculum doc `TRADITIONAL_ML_TRACK.md` documents the unit. Roadmap is **stale** for M3 F-03 / C-02 / T-02.
+Milestone 3 rate work (`/classical/rate`, `lib/rate.ts`, `RateLab`) is **Implemented** on `main`. `EXECUTION_ROADMAP.md` marks F-03 / C-02 / T-02 **Done**.
 
 ---
 
@@ -138,19 +147,23 @@ type Question = {
 | Two inputs | `two.ts` | 5 | 5 | — |
 | Residuals | `resid.ts` | 5 | 5 | — |
 | Learning rate | `rate.ts` | 5 | 3 | `lines`, `unseen` → `"pass"` / numeric runs |
+| Mean baseline | `baseline.ts` | 5 | 5 | Holdout vs mean |
+| Target leakage | `leak.ts` | 5 | 5 | Cheat vs honest column |
+| Feature scale | `scale.ts` | 5 | 5 | Raw vs scaled partials |
+| Closed form | `closed.ts` | 5 | 5 | Normal equations vs one step |
 
 ### Module inventory (partial)
 
 - `classicalModules` — 12 modules, **only `regression` status `open`**; `lessons: 12` counts are metadata, not rendered lesson bodies (`LESSON_DESIGN_STANDARD.md` rule 9).
-- Map shows 4 regression units; does not surface 140-lesson fiction — **implemented**.
+- Map shows eight regression units; does not surface 140-lesson fiction — **implemented**.
 
 ### Gaps vs question standard
 
 | Gap | Status |
 |---|---|
-| `lesson.ts` pre/post/predict/understand answers not locked in dedicated tests | **Partial** (`descent.test.ts` covers debug + predict trajectories only) |
-| `two.test.ts` does not assert four unique options per question | **Partial** (other unit tests do) |
-| G4 “unseen item outside bundle” for cohort | **Missing** (no delivery mechanism) |
+| `lesson.ts` pre/post/predict/understand answers not locked in dedicated tests | **Implemented** — `lib/lesson.test.ts` |
+| `two.test.ts` does not assert four unique options per question | **Implemented** (parity with other unit tests) |
+| G4 “unseen item outside bundle” for cohort | **Implemented** — `GET /api/transfer`, `docs/pilot/G4_TRANSFER.md` |
 | Distractor selection analytics (rule 7 in design standard) | **Missing** (no cohort data) |
 
 ---
@@ -211,19 +224,19 @@ Restricted expression language; `checkStepSource` (behavior) + numeric check aga
 
 - **Client:** `lib/browser-log.ts` — fire-and-forget POST.
 - **Server:** UUID session, name allowlist (~27 names), append JSONL; write failures swallowed on Vercel.
-- **Tests:** ML names accepted; unknown rejected — **gradient-descent names unverified** in `events.test.ts`.
-- **`/review`:** Aggregates GD events (`lesson_completed`, `pre_answer`, etc.) only — **partial** for ML pilot.
+- **Tests:** Full `ALLOWED_EVENT_NAMES` list in `lib/events.test.ts` — **Implemented**.
+- **`/review`:** GD sessions plus ML unit grouping via `lib/review-log.ts` — **Implemented** locally.
 
 ### Cohort metrics (`PRODUCT_METRICS.md`)
 
 - Primary: pasted reply strings (`*Reply()` in each `lib` module) — **implemented**.
 - Production finish rate from events — **missing** (ephemeral FS).
-- G4 transfer item — **missing**.
+- G4 transfer item — **Implemented** (facilitator-delivered; not in client bundle).
 - G5 return within 7 days — **missing** (storage + product).
 
 ### Doc drift
 
-`PRODUCT_METRICS.md` line 37 still says ML events “the route currently rejects” — **stale**; route accepts them.
+`PRODUCT_METRICS.md` documents ML event prefixes the route accepts. `REPOSITORY_AUDIT.md` and `IMPLEMENTATION_PLAN.md` should stay aligned with `npm test` count on `main`.
 
 ---
 
@@ -239,9 +252,19 @@ Restricted expression language; `checkStepSource` (behavior) + numeric check aga
 | `two.test.ts` | Two-feature math, locked answers |
 | `resid.test.ts` | Residual math, locked answers |
 | `rate.test.ts` | Bowl–line equivalence, trajectories, locked answers |
-| `events.test.ts` | API allowlist (ML subset) |
+| `events.test.ts` | API allowlist (GD + ML) |
+| `lesson.test.ts` | GD lab MCQ locks |
+| `baseline.test.ts` | Mean baseline locks + parse |
+| `leak.test.ts` | Leak column locks |
+| `scale.test.ts` | Feature scale locks + parse |
+| `closed.test.ts` | Closed form locks + parse |
+| `g4-transfer.test.ts` | G4 public payload |
+| `review-log.test.ts` | ML session grouping |
+| `regression-path.test.ts` | Ten-step path + review continue |
 
-**Count:** 41 tests (roadmap “33 tests” is stale).
+| `browser-log.test.ts` | Client event POST shape |
+
+**Count:** 80 tests (December 2026 baseline).
 
 ### Missing / unverified
 
@@ -249,10 +272,10 @@ Restricted expression language; `checkStepSource` (behavior) + numeric check aga
 |---|---|
 | Browser / E2E (Playwright, etc.) | **Missing** |
 | Component tests | **Missing** |
-| `browser-log` payload tests | **Missing** |
-| Run helpers (`parse*`, `*Cleared`, `*Misses`, `*Reply`) | **Missing** (except indirect use) |
-| Full event allowlist regression test | **Partial** |
-| CI configuration in repo | **Unverified** (no `.github/workflows` in tree) |
+| `browser-log` payload tests | **Implemented** — `lib/browser-log.test.ts` |
+| Run helpers (`parse*`, `*Reply`) | **Implemented** (all regression `lib` suites) |
+| Full event allowlist regression test | **Implemented** |
+| CI configuration in repo | **Implemented** — `.github/workflows/ci.yml` |
 | Accessibility audit (390px) | **Unverified** (docs claim; not measured in this audit) |
 
 ---
@@ -263,10 +286,10 @@ Against `TRADITIONAL_ML_TRACK.md` “Not built” and `EXECUTION_ROADMAP.md` lat
 
 | Capability | Status | Notes |
 |---|---|---|
-| Mean baseline unit | **Missing** | Specified in track doc |
-| Train/test leak unit | **Missing** | Specified after baseline |
-| Closed-form normal equations check | **Missing** | Named as future regression content |
-| Feature scaling station | **Missing** | Named for two-input follow-up |
+| Mean baseline unit | **Implemented** | `lib/baseline.ts`, `/classical/baseline` |
+| Train/test leak unit | **Implemented** | `lib/leak.ts`, `/classical/leak` |
+| Closed-form normal equations check | **Implemented** | `lib/closed.ts`, `/classical/closed` |
+| Feature scaling station | **Implemented** | `lib/scale.ts`, `/classical/scale` |
 | Classification and modules 3–12 | **Missing** | `classicalModules` `later` |
 | House-price / tabular project | **Missing** | PRD explicitly out |
 | Pyodide / NumPy runtime | **Missing** | Not required for current units |
@@ -274,8 +297,8 @@ Against `TRADITIONAL_ML_TRACK.md` “Not built” and `EXECUTION_ROADMAP.md` lat
 | Auth + server progress (B-02) | **Missing** | G5 / multi-device |
 | Lesson content engine / CMS | **Missing** | Hand-built `lib` modules by design |
 | Mastery model beyond per-unit clear | **Missing** | Design standard acknowledges limit |
-| G4 delivery channel (unpublished item) | **Missing** | Product gate |
-| Pilot script artifact (P-01) | **Partial** | Pilot paragraph in roadmap, not a separate script file |
+| G4 delivery channel (unpublished item) | **Implemented** | `GET /api/transfer` + `G4_TRANSFER.md` |
+| Pilot script artifact (P-01) | **Implemented** | `PILOT_ASK.md`, send checklist, batch log |
 | Enforced prerequisites / single front door (F-02) | **Partial** | Links exist; guards and home merge incomplete |
 
 ---
@@ -286,12 +309,16 @@ Against `TRADITIONAL_ML_TRACK.md` “Not built” and `EXECUTION_ROADMAP.md` lat
 |---|---|---|
 | A-01 ML events allowlist | To do | **Implemented** |
 | F-01 unit → next links | To do | **Implemented** |
-| P-01 pilot ask script | To do | **Partial** (roadmap note only) |
-| T-01 tests green | To do | **Implemented** (41 passing) |
-| F-02 one path from home | To do | **Partial** |
+| P-01 pilot ask script | To do | **Implemented** — `PILOT_ASK.md` + send checklist |
+| T-01 tests green | To do | **Implemented** (67 passing) |
+| F-02 one path from home | To do | **Implemented** (ten-step path + forward links) |
 | D-01 retention off run | To do | **Implemented** (UI); PRD table **stale** |
 | C-02 / F-03 / T-02 rate unit | Future M3 | **Implemented** (ahead of roadmap) |
-| C-03 baseline | Future | **Missing** |
+| C-03 baseline | Future | **Implemented** |
+| C-04 leak | Future | **Implemented** |
+| C-07 feature scale | Future | **Implemented** |
+| C-08 closed form | Future | **Implemented** |
+| A-02 ML review log | Future | **Implemented** |
 | B-01 durable events | P2 | **Missing** |
 
 ---
@@ -301,11 +328,11 @@ Against `TRADITIONAL_ML_TRACK.md` “Not built” and `EXECUTION_ROADMAP.md` lat
 | Area | Overall |
 |---|---|
 | Architecture | **Implemented** (intentionally minimal) |
-| Playable regression path (6 surfaces) | **Implemented** |
+| Playable regression path (10 steps) | **Implemented** |
 | Gradient descent lab (core stations) | **Implemented**; retention **Partial** |
 | Content/schema discipline | **Implemented** with test gaps on `lesson.ts` |
 | Analytics / evidence for cohort | **Partial** |
-| Full Traditional ML track | **Missing** (4 of 12 modules’ first units only; 2 spec units not built) |
+| Full Traditional ML track | **Partial** (open regression track complete; modules 3–12 not built) |
 | Docs vs code | **Partial** (architecture, metrics, roadmap, PRD retention row) |
 
 ---

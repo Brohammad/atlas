@@ -28,6 +28,8 @@ After you receive their paste, ask exactly one question:
 
 Record yes / no / partly in your notes. This is the G3 gate in `docs/product/PRODUCT_METRICS.md`. It is not a survey product.
 
+Optional steps 9–10 (feature scale, closed form) exist on the home path after the facilitated eight-step script ends at leak.
+
 ## What we are not asking in this pilot
 
 - Time on page, streaks, or “did you enjoy it”

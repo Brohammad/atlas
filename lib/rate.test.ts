@@ -6,7 +6,10 @@ import {
   RATE_STEPS,
   bowlMatchesPoints,
   lineCleared,
+  freshRate,
+  parseRate,
   rateQuestions,
+  rateReply,
   shallowLine,
   steepLine,
   sumSquared,
@@ -65,5 +68,20 @@ describe("learning rate on the line", () => {
       assert.equal(question.options.some((option) => option.id === question.answer), true);
       assert.equal(new Set(question.options.map((option) => option.id)).size, 4);
     }
+  });
+
+  it("round-trips learning-rate progress for facilitator paste", () => {
+    const run = freshRate();
+    run.answers = [
+      rateQuestions[0]!.answer,
+      rateQuestions[1]!.answer,
+      "pass",
+      rateQuestions[2]!.answer,
+      "pass",
+    ];
+    run.completedAt = Date.now();
+    const parsed = parseRate(JSON.stringify(run));
+    assert.ok(parsed);
+    assert.match(rateReply(parsed!), /cleared it/);
   });
 });

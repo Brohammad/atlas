@@ -12,7 +12,9 @@ import {
   type RegRun,
 } from "@/lib/classical";
 import { BASELINE_KEY, baselineCleared, baselineStations, parseBaseline, type BaselineRun } from "@/lib/baseline";
+import { CLOSED_KEY, closedCleared, closedStations, parseClosed, type ClosedRun } from "@/lib/closed";
 import { LEAK_KEY, leakCleared, leakStations, parseLeak, type LeakRun } from "@/lib/leak";
+import { SCALE_KEY, parseScale, scaleCleared, scaleStations, type ScaleRun } from "@/lib/scale";
 import { RATE_KEY, parseRate, rateCleared, rateStations, type RateRun } from "@/lib/rate";
 import { RESID_KEY, parseResid, residCleared, residStations, type ResidRun } from "@/lib/resid";
 import { TWO_KEY, parseTwo, twoCleared, twoStations, type TwoRun } from "@/lib/two";
@@ -49,6 +51,11 @@ export function ClassicalMap() {
     baseline !== null && (baseline.answers.length > 0 || baseline.choice !== null || baseline.completedAt != null);
   const leak = pathname === "/classical" ? readLeak() : null;
   const leakOpen = leak !== null && (leak.answers.length > 0 || leak.choice !== null || leak.completedAt != null);
+  const scale = pathname === "/classical" ? readScale() : null;
+  const scaleOpen = scale !== null && (scale.answers.length > 0 || scale.choice !== null || scale.completedAt != null);
+  const closed = pathname === "/classical" ? readClosed() : null;
+  const closedOpen =
+    closed !== null && (closed.answers.length > 0 || closed.choice !== null || closed.completedAt != null);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -62,11 +69,11 @@ export function ClassicalMap() {
         Implement the model. Do not call fit.
       </h1>
       <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted">
-        Regression is the open module. Six units. The rest of the track is named below and has no
+        Regression is the open module. Eight units. The rest of the track is named below and has no
         lessons yet.
       </p>
       <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
-        Fit a line and the gradient descent lab come first. They are not on this list. The six units
+        Fit a line and the gradient descent lab come first. They are not on this list. The eight units
         below assume you have done both.
       </p>
       <div className="mt-3 flex flex-wrap gap-3">
@@ -196,6 +203,44 @@ export function ClassicalMap() {
               : undefined
           }
         />
+        <UnitCard
+          kicker="Unit 7"
+          title="Feature scale"
+          body={
+            scaleOpen && scale
+              ? `${scaleCleared(scale)} of ${scaleStations.length} cleared.`
+              : "A rate that moves a small column throws a much larger column past its weight."
+          }
+          action={scaleOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/scale")}
+          onReset={
+            scaleOpen
+              ? () => {
+                  sessionStorage.removeItem(SCALE_KEY);
+                  router.push("/classical/scale");
+                }
+              : undefined
+          }
+        />
+        <UnitCard
+          kicker="Unit 8"
+          title="Closed form"
+          body={
+            closedOpen && closed
+              ? `${closedCleared(closed)} of ${closedStations.length} cleared.`
+              : "The normal equations are the least-squares weights. One gradient step is not that point."
+          }
+          action={closedOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/closed")}
+          onReset={
+            closedOpen
+              ? () => {
+                  sessionStorage.removeItem(CLOSED_KEY);
+                  router.push("/classical/closed");
+                }
+              : undefined
+          }
+        />
       </div>
       <h2 className="mt-12 text-xs font-semibold tracking-[0.14em] text-muted uppercase">Not open</h2>
       <ul className="mt-4 divide-y divide-line border-y border-line">
@@ -244,6 +289,22 @@ function UnitCard({
       </div>
     </section>
   );
+}
+
+function readClosed(): ClosedRun | null {
+  try {
+    return parseClosed(sessionStorage.getItem(CLOSED_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readScale(): ScaleRun | null {
+  try {
+    return parseScale(sessionStorage.getItem(SCALE_KEY));
+  } catch {
+    return null;
+  }
 }
 
 function readLeak(): LeakRun | null {

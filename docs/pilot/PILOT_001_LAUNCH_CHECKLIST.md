@@ -5,8 +5,8 @@ Run this **once** on the build you will use for all five sessions. File issues; 
 ## Build
 
 - [ ] `main` deployed to https://atlas.brohammad.tech (note git sha in results template)
-- [ ] `npm test` passes on that sha (54 tests)
-- [ ] Fresh browser: home **Recommended path** shows eight steps through `/classical/leak`
+- [ ] `npm test` passes on that sha (67 tests)
+- [ ] Fresh browser: home **Recommended path** shows ten steps through `/classical/closed`. The facilitated script still ends at `/classical/leak`.
 
 ## Facilitator packet
 
@@ -21,7 +21,9 @@ Clear site data, then walk:
 
 `/beginner` → `/lab` → `/classical/regression` → `/classical/two` → `/classical/residuals` → `/classical/rate` → `/classical/baseline` → `/classical/leak`
 
-- [ ] Each unit result shows **Next** (or ends on leak with track-complete copy)
+Steps 9 and 10, feature scale and closed form, exist after this script.
+
+- [ ] Each unit result shows the next sitting (leak links to feature scale)
 - [ ] Post-assessment Q5 (leak at serve time) does not reuse lesson numbers
 
 ## During cohort

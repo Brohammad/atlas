@@ -10,4 +10,10 @@
 | [PILOT_001_LAUNCH_CHECKLIST.md](./PILOT_001_LAUNCH_CHECKLIST.md) | Pre-flight before P01 |
 
 Production entry for Pilot 001: https://atlas.brohammad.tech/beginner  
-Expected end of path: `/classical/leak`
+Expected end of the facilitated path: `/classical/leak`. Steps 9 and 10 (feature scale, closed form) exist after that script.
+
+G4 transfer (after the sitting, not in the client): [`G4_TRANSFER.md`](./G4_TRANSFER.md) and `GET /api/transfer`.
+
+Pasted-reply scoring (G1–G3 batches): [`PILOT_SCORING.md`](./PILOT_SCORING.md).
+
+Before the first send: [`PILOT_SEND_CHECKLIST.md`](./PILOT_SEND_CHECKLIST.md). File each batch in [`PILOT_BATCH_LOG.md`](./PILOT_BATCH_LOG.md).

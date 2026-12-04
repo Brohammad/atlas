@@ -23,7 +23,7 @@ Scratch scripts from the zip are **not** imported (reproducible from auditor env
 |---|---|
 | M01-L002, M02-L006, M06-L008 question banks | Hand-built units in `lib/line.ts`, `lib/descent.ts`, `lib/rate.ts`, … |
 | `labs/gradient_descent_lab.contract.json` | **`docs/audit/gradient_descent_lab.SOURCE_OF_TRUTH.md`** (source files, not build chunks) |
-| Phase 3.5 validators / 1,134 checks | `npm test` (41 tests, 14 Nov 2026 baseline) |
+| Phase 3.5 validators / 1,134 checks | `npm test` (67 tests, Dec 2026 baseline) |
 
 ## Next owner actions (from audit)
 

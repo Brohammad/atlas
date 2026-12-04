@@ -1,14 +1,9 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
-
-type LabEvent = {
-  sessionId: string;
-  name: string;
-  at: string;
-  data?: { correct?: boolean; pre?: number; post?: number; hints?: number; ms?: number };
-};
+import { groupGradientSessions, groupMlSessions, type LabEvent } from "@/lib/review-log";
 
 export default function ReviewPage() {
   return (
@@ -31,14 +26,23 @@ export default function ReviewPage() {
 
 async function PilotTable() {
   await connection();
-  const sessions = group(await readEvents());
+  const events = await readEvents();
+  const sessions = groupGradientSessions(events);
+  const mlSessions = groupMlSessions(events);
   return (
     <>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
         Local record of anonymous lab events. Do not put this page on a public server without a
-        lock. {sessions.length} session{sessions.length === 1 ? "" : "s"}.
+        lock. {sessions.length} session{sessions.length === 1 ? "" : "s"}. Production does not keep
+        this         file. Score pasted replies with <code className="text-xs">docs/pilot/PILOT_SCORING.md</code>. G4
+        transfer lives at{" "}
+        <Link href="/api/transfer" className="text-ink underline-offset-2 hover:underline">
+          /api/transfer
+        </Link>{" "}
+        and in <code className="text-xs">docs/pilot/G4_TRANSFER.md</code>.
       </p>
-      <div className="mt-6 overflow-x-auto border border-line">
+      <h2 className="mt-8 text-xs font-semibold tracking-[0.14em] text-copper uppercase">Gradient descent</h2>
+      <div className="mt-3 overflow-x-auto border border-line">
         <table className="w-full min-w-[44rem] border-collapse text-left text-sm">
           <thead className="bg-plate text-muted">
             <tr>
@@ -62,6 +66,36 @@ async function PilotTable() {
           </tbody>
         </table>
       </div>
+      <h2 className="mt-10 text-xs font-semibold tracking-[0.14em] text-copper uppercase">ML sittings</h2>
+      <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
+        One row per unit in a session. Miss indexes are the stations marked wrong.
+      </p>
+      <div className="mt-3 overflow-x-auto border border-line">
+        <table className="w-full min-w-[44rem] border-collapse text-left text-sm">
+          <thead className="bg-plate text-muted">
+            <tr>
+              {["Session", "Started", "Unit", "Opened", "Correct", "Received", "Miss indexes"].map((label) => (
+                <th key={label} className="px-3 py-2 font-normal">{label}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {mlSessions.flatMap((session) =>
+              session.units.map((unit) => (
+                <tr key={`${session.id}-${unit.prefix}`} className="border-t border-line">
+                  <td className="px-3 py-2 font-mono text-xs">{session.id.slice(0, 8)}</td>
+                  <td className="px-3 py-2">{session.started.slice(0, 16).replace("T", " ")}</td>
+                  <td className="px-3 py-2">{unit.prefix}</td>
+                  <td className="px-3 py-2">{unit.started ? "yes" : "no"}</td>
+                  <td className="px-3 py-2">{unit.correct}</td>
+                  <td className="px-3 py-2">{unit.received}</td>
+                  <td className="px-3 py-2">{unit.missIndexes.length > 0 ? unit.missIndexes.join(", ") : "—"}</td>
+                </tr>
+              )),
+            )}
+          </tbody>
+        </table>
+      </div>
     </>
   );
 }
@@ -82,29 +116,4 @@ async function readEvents(): Promise<LabEvent[]> {
   } catch {
     return [];
   }
-}
-
-function group(events: LabEvent[]) {
-  const map = new Map<string, LabEvent[]>();
-  for (const event of events) {
-    const list = map.get(event.sessionId) ?? [];
-    list.push(event);
-    map.set(event.sessionId, list);
-  }
-  return [...map.entries()].map(([id, list]) => {
-    const started = list[0]?.at ?? "";
-    const done = [...list].reverse().find((event) => event.name === "lesson_completed");
-    const preRight = list.filter((event) => event.name === "pre_answer" && event.data?.correct).length;
-    const postRight = list.filter((event) => event.name === "post_answer" && event.data?.correct).length;
-    const hintEvents = list.filter((event) => event.name === "hint").length;
-    return {
-      id,
-      started,
-      minutes: typeof done?.data?.ms === "number" ? Math.max(1, Math.round(done.data.ms / 60000)) : "—",
-      pre: preRight || "—",
-      post: typeof done?.data?.post === "number" ? done.data.post : postRight || "—",
-      hints: typeof done?.data?.hints === "number" ? done.data.hints : hintEvents,
-      count: list.length,
-    };
-  });
 }

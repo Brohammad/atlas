@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  freshLine,
   linePoints,
   lineQuestions,
+  lineReply,
+  parseLine,
   predict,
   squaredError,
   totalSquaredError,
@@ -69,5 +72,15 @@ describe("beginner line", () => {
       assert.equal(question.options.some((option) => option.id === question.answer), true);
       assert.equal(new Set(question.options.map((option) => option.id)).size, 4);
     }
+  });
+
+  it("round-trips line progress in session storage", () => {
+    const run = freshLine();
+    run.answers = lineQuestions.map((question) => question.answer);
+    run.completedAt = Date.now();
+    const parsed = parseLine(JSON.stringify(run));
+    assert.ok(parsed);
+    assert.match(lineReply(parsed!), /cleared/);
+    assert.equal(parseLine("not-json"), null);
   });
 });

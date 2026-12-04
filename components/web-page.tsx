@@ -2,15 +2,22 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { continueHref, firstOpenStep, REGRESSION_PATH_STEPS } from "@/lib/regression-path";
+import {
+  REGRESSION_PATH_REVIEW_HREF,
+  continueHref,
+  firstOpenStep,
+  REGRESSION_PATH_STEPS,
+} from "@/lib/regression-path";
 import { useEffect, useState } from "react";
 import { LossChart } from "@/components/curve";
 import { clearedCount, STORAGE_KEY, type Progress } from "@/components/lab-app";
 import { runDescent } from "@/lib/descent";
 import { REG_KEY, parseReg, regCleared, regressionStations, type RegRun } from "@/lib/classical";
 import { BASELINE_KEY, parseBaseline } from "@/lib/baseline";
+import { CLOSED_KEY, parseClosed } from "@/lib/closed";
 import { LINE_KEY, lineCleared, lineQuestions, parseLine, type LineRun } from "@/lib/line";
 import { LEAK_KEY, parseLeak } from "@/lib/leak";
+import { SCALE_KEY, parseScale } from "@/lib/scale";
 import { RATE_KEY, parseRate } from "@/lib/rate";
 import { RESID_KEY, parseResid } from "@/lib/resid";
 import { TWO_KEY, parseTwo } from "@/lib/two";
@@ -50,6 +57,8 @@ export function WebPage() {
           readCompleted(RATE_KEY, parseRate),
           readCompleted(BASELINE_KEY, parseBaseline),
           readCompleted(LEAK_KEY, parseLeak),
+          readCompleted(SCALE_KEY, parseScale),
+          readCompleted(CLOSED_KEY, parseClosed),
         ]
       : REGRESSION_PATH_STEPS.map(() => false);
   const next = firstOpenStep(finished);
@@ -85,9 +94,14 @@ export function WebPage() {
     <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       <header className="flex items-center justify-between gap-3">
         <p className="text-xs font-semibold tracking-[0.22em] text-copper">ATLAS</p>
-        <button className={cta} type="button" onClick={begin}>
-          {beginLabel}
-        </button>
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <Link href="/review" className={`${quiet} !min-h-9 px-4 text-xs`}>
+            Pilot log
+          </Link>
+          <button className={cta} type="button" onClick={begin}>
+            {beginLabel}
+          </button>
+        </div>
       </header>
 
       <div className="mt-12 grid items-start gap-10 lg:mt-16 lg:grid-cols-[1.1fr_0.9fr]">
@@ -156,9 +170,11 @@ export function WebPage() {
           ? `${clearedCount(sitting)} cleared so far. Understand, predict, find a rate, name the fault, then write the update.`
           : "Understand the step, predict the next one, find a rate, name the fault, then write the update yourself."}
       </p>
-      <RecommendedPath next={next} />
-      <LineDoor line={line} onOpen={() => router.push("/beginner")} onReset={resetLine} />
+      <RecommendedPath next={next} allDone={next >= REGRESSION_PATH_STEPS.length} />
+      <LineDoor next={next} line={line} onOpen={() => router.push("/beginner")} onReset={resetLine} />
+      <LabDoor next={next} sitting={sitting} onOpen={() => router.push("/lab")} onReset={startOver} />
       <TrackDoor
+        next={next}
         run={regression}
         onOpen={() => router.push(regOpen ? "/classical/regression" : "/classical")}
         onReset={resetReg}
@@ -167,16 +183,25 @@ export function WebPage() {
   );
 }
 
-function RecommendedPath({ next }: { next: number }) {
+function RecommendedPath({ next, allDone }: { next: number; allDone: boolean }) {
   return (
     <section className="mt-10 rounded-2xl border border-line bg-plate p-5">
       <p className="text-xs font-semibold tracking-[0.14em] text-copper uppercase">Recommended path</p>
+      {allDone ? (
+        <p className="mt-2 text-sm leading-6 text-muted">
+          You cleared every step on this browser. Continue opens the{" "}
+          <Link href={REGRESSION_PATH_REVIEW_HREF} className="font-medium text-ink underline-offset-2 hover:underline">
+            local pilot log
+          </Link>{" "}
+          when you run Atlas from the repo.
+        </p>
+      ) : null}
       <ol className="mt-3 space-y-2 text-sm leading-6">
         {REGRESSION_PATH_STEPS.map((step, index) => (
-          <li key={step.href} className="flex gap-2">
+          <li key={step.href} className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
             <span className="text-muted tabular-nums">{index + 1}.</span>
             <Link href={step.href} className="font-medium text-ink underline-offset-2 hover:underline">
-              {step.label}
+              {index > next ? `Skip to ${step.label.toLowerCase()}` : step.label}
             </Link>
             {index < next ? <span className="text-muted">Done</span> : null}
             {index === next ? <span className="font-semibold text-copper">Next</span> : null}
@@ -184,17 +209,57 @@ function RecommendedPath({ next }: { next: number }) {
         ))}
       </ol>
       <p className="mt-3 text-sm leading-6 text-muted">
-        Deep links still work out of order. Each unit&apos;s result also offers the next sitting when you are ready.
+        Skip links jump ahead. Each unit&apos;s result still offers the next sitting when you clear it in order.
       </p>
     </section>
   );
 }
 
+function LabDoor({
+  next,
+  sitting,
+  onOpen,
+  onReset,
+}: {
+  next: number;
+  sitting: Progress | null;
+  onOpen: () => void;
+  onReset: () => void;
+}) {
+  const open = sitting !== null;
+  const done = labFinished(sitting);
+  if (next <= 1 && !open) return null;
+  return (
+    <section className="mt-4 rounded-2xl border border-line bg-plate p-5">
+      <p className="text-xs font-semibold tracking-[0.14em] text-copper uppercase">Gradient descent</p>
+      <p className="mt-2 max-w-lg text-sm leading-6 text-muted">
+        {done
+          ? "Your lab result is still on this browser."
+          : open
+            ? "Your lab sitting is still open."
+            : "Fifteen minutes after the line: predict, experiment, debug, write the update."}
+      </p>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <button className={cta} type="button" onClick={onOpen}>
+          {open ? "Continue the lab" : next > 1 ? "Skip to the lab" : "Open the lab"}
+        </button>
+        {open ? (
+          <button className={quiet} type="button" onClick={onReset}>
+            Start over
+          </button>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
 function TrackDoor({
+  next,
   run,
   onOpen,
   onReset,
 }: {
+  next: number;
   run: RegRun | null;
   onOpen: () => void;
   onReset: () => void;
@@ -210,11 +275,11 @@ function TrackDoor({
       <p className="mt-3 max-w-lg text-sm leading-6 text-muted">
         {open && run
           ? `${regCleared(run)} of ${regressionStations.length} cleared. This unit is the line with a bias, the partial, and the step you write.`
-          : "After the line and the search: bias, two inputs, residuals, learning rate, a mean baseline, then a column that copies the label."}
+          : "After the line and the search: bias, two inputs, residuals, learning rate, a mean baseline, a leaked column, feature scale, then the closed form."}
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
         <button className={cta} type="button" onClick={onOpen}>
-          {open ? "Continue regression" : "Open the track"}
+          {open ? "Continue regression" : next > 2 ? "Skip to the track" : "Open the track"}
         </button>
         {open ? (
           <button className={quiet} type="button" onClick={onReset}>
@@ -227,10 +292,12 @@ function TrackDoor({
 }
 
 function LineDoor({
+  next,
   line,
   onOpen,
   onReset,
 }: {
+  next: number;
   line: LineRun | null;
   onOpen: () => void;
   onReset: () => void;
@@ -250,7 +317,7 @@ function LineDoor({
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
         <button className={cta} type="button" onClick={onOpen}>
-          {open ? "Continue the line" : "Begin the line"}
+          {open ? "Continue the line" : next > 0 ? "Skip to the line" : "Begin the line"}
         </button>
         {open ? (
           <button className={quiet} type="button" onClick={onReset}>

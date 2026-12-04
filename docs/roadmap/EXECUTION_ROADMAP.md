@@ -2,7 +2,7 @@
 
 Milestone 0 is done. Milestone 1 analytics and linking are in the tree. Facilitated Pilot 001 is in `docs/pilot/PILOT_001_REGRESSION.md`. The open regression path ends at target leakage. The next product step is the cohort, not another unit. Dates are deliberately absent. The cohort gates in `PRODUCT_METRICS.md` are the clock.
 
-**Verification baseline (19 November 2026):** `npm test` — **54** passing tests (ten `lib/*.test.ts` files, including full `ALLOWED_EVENT_NAMES` coverage in `lib/events.test.ts` and the eight-step path in `lib/regression-path.test.ts`). P0 regression remediation and a production smoke of the eight-step path are on `main`. Facilitated protocol: `docs/pilot/PILOT_001_REGRESSION.md`.
+**Verification baseline (4 December 2026):** `npm test` — **80** passing tests (thirteen `lib/*.test.ts` files, including full `ALLOWED_EVENT_NAMES` coverage in `lib/events.test.ts`, the ten-step path in `lib/regression-path.test.ts`, and ML session grouping in `lib/review-log.test.ts`). Facilitated protocol: `docs/pilot/PILOT_001_REGRESSION.md` still ends at target leakage.
 
 Complexity is S (a sitting or less), M (a few sittings), L (a new subsystem). Priority P0 blocks the cohort. P1 is the next learning gain. P2 waits on a gate.
 
@@ -17,8 +17,9 @@ Playable line, gradient-descent lab, bias unit with a graded step, two-input uni
 | A-01 | Analytics | ML and GD event names on the allowlist in `app/api/events/route.ts` | A miss during a local pilot is visible | P0 | None | S | `resid_answer` and GD names return 204; unknown returns 400 | **Done** — `ALLOWED_EVENT_NAMES`; `lib/events.test.ts` covers full allowlist |
 | F-01 | Frontend | Unit endings link to the next unit | Someone who finishes is not told to stop | P0 | None | S | Copy names the next route | **Done** |
 | P-01 | Product | Pilot ask script | The cohort has a script | P0 | None | S | `docs/pilot/PILOT_ASK.md` | **Done** |
+| P-02 | Product | Score G1–G3 from pasted replies | Batch review is repeatable | P0 | P-01 | M | `docs/pilot/PILOT_SCORING.md` | **Done** |
 | T-00 | Testing | Event allowlist regression | Allowlist cannot drift from tests | P0 | A-01 | S | Every `ALLOWED_EVENT_NAMES` entry returns 204 | **Done** |
-| T-01 | Testing | Answer locks green for all unit `lib` suites | A copy change cannot drift the math | P0 | A-01 | S | `npm test` passes | **Done** (54 tests) |
+| T-01 | Testing | Answer locks green for all unit `lib` suites | A copy change cannot drift the math | P0 | A-01 | S | `npm test` passes | **Done** (80 tests) |
 | T-03 | Testing | GitHub Action on `main` | Regressions are caught before deploy | P1 | T-01 | S | `ci.yml` runs test, lint, build | **Done** |
 
 Production still does not persist `data/events.jsonl` on Vercel. P-01 script is ready to send; **the pilot has not been run or validated in this repo.**
@@ -43,7 +44,7 @@ F-02 is a navigation change. It is not a rewrite of the labs.
 | F-03 | Frontend | Unit at `/classical/rate` | Bowl lesson on regression loss | P1 | C-02 | M | Unseen case, line experiments | **Done** |
 | T-02 | Testing | Lock rate answers | Key cannot drift | P1 | F-03 | S | `lib/rate.test.ts` in `npm test` | **Done** |
 
-**Next lesson to build:** cohort gate only — no new regression units until Pilot 001 signal. Classification opens after G4, not as compensation.
+**Next lesson to build:** none on the regression track. It ends at the closed form. The next product step is the cohort. Classification opens after G4, not as compensation.
 
 ## Milestone 4 — baseline, then the cohort gate
 
@@ -51,6 +52,9 @@ F-02 is a navigation change. It is not a rewrite of the labs.
 |---|---|---|---|---|---|---|---|---|
 | C-03 | Curriculum | Mean baseline versus the line, on a holdout | "I fitted something" stops counting as success | P1 | M3 reviewed | M | Mean loss in test; worse line rejected | **Done** — `lib/baseline.ts`, `/classical/baseline` |
 | C-04 | Curriculum | One leak column that copies y | Training loss 0 is not shippable when the feature is the label | P1 | C-03 | M | Cheat loss 0; honest loss locked; serve-time rule | **Done** — `lib/leak.ts`, `/classical/leak` |
+| C-07 | Curriculum | Feature scale on two columns | A safe rate for a small column can throw a large one | P1 | C-04 | M | Partials −30 and −300; scaled step lowers the loss | **Done** — `lib/scale.ts`, `/classical/scale` |
+| C-08 | Curriculum | Closed form as a check on one step | The normal equations are the least-squares point | P1 | C-07 | M | w = 9/7; one step is 1.6; unseen w = 13/5 | **Done** — `lib/closed.ts`, `/classical/closed` |
+| A-02 | Analytics | Local `/review` summarizes ML sittings | A miss index is visible without reading JSONL | P2 | T-00 | M | `lib/review-log.ts` groups `*_answer` | **Done** |
 | P-02 | Product | Run G1–G5 | We learn whether to continue | P0 | M1 | M | Twenty invites, results filed | **Ready** — `docs/pilot/PILOT_001_LAUNCH_CHECKLIST.md`; cohort not run |
 | B-01 | Backend | Durable event store | Only if paste-back fails | P2 | P-02 | L | Events readable next day | Not started |
 

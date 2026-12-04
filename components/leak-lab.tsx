@@ -232,7 +232,7 @@ function Result({ run, onAgain }: { run: LeakRun; onAgain: () => void }) {
       </h1>
       <p className="mt-3 text-sm leading-6 text-muted">
         {misses.length === 0
-          ? "Training loss 0 can mean target leakage, not a model you can ship. You reached the end of the open regression track."
+          ? "Training loss 0 can mean target leakage, not a model you can ship. Next: two columns with different magnitudes, and a rate that only one of them can survive."
           : `Still open: ${misses.join(", ")}.`}
       </p>
       <section className="mt-6 rounded-2xl border border-line bg-plate p-4">
@@ -243,7 +243,10 @@ function Result({ run, onAgain }: { run: LeakRun; onAgain: () => void }) {
         </button>
       </section>
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/classical" className={primary}>
+        <Link href="/classical/scale" className={misses.length === 0 ? primary : ghost}>
+          Feature scale
+        </Link>
+        <Link href="/classical" className={misses.length === 0 ? ghost : primary}>
           Back to the track
         </Link>
         <button className={ghost} type="button" onClick={onAgain}>
