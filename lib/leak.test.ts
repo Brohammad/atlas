@@ -34,5 +34,9 @@ describe("leak column unit", () => {
       leakQuestions.map((question) => question.answer),
       ["copy", "0", "5", "no", "leak"],
     );
+    for (const question of leakQuestions) {
+      assert.equal(question.options.some((option) => option.id === question.answer), true);
+      assert.equal(new Set(question.options.map((option) => option.id)).size, 4);
+    }
   });
 });
