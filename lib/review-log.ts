@@ -28,6 +28,7 @@ export const ML_PREFIXES = [
   "precision",
   "unseen",
   "f1",
+  "sigmoid",
 ] as const;
 
 export type MlPrefix = (typeof ML_PREFIXES)[number];

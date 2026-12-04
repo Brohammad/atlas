@@ -50,6 +50,8 @@ export const ALLOWED_EVENT_NAMES = [
   "unseen_answer",
   "f1_started",
   "f1_answer",
+  "sigmoid_started",
+  "sigmoid_answer",
 ] as const;
 
 const NAMES = new Set<string>(ALLOWED_EVENT_NAMES);
