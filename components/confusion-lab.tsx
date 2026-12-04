@@ -220,7 +220,7 @@ function Result({ run, onAgain }: { run: ConfusionRun; onAgain: () => void }) {
       </h1>
       <p className="mt-3 text-sm leading-6 text-muted">
         {misses.length === 0
-          ? "The four counts name every kind of mistake a threshold can make. Chapter 3 is not built yet."
+          ? "The four counts name every kind of mistake a threshold can make."
           : `Still open: ${misses.join(", ")}.`}
       </p>
       <section className="mt-6 rounded-2xl border border-line bg-plate p-4">
@@ -231,7 +231,12 @@ function Result({ run, onAgain }: { run: ConfusionRun; onAgain: () => void }) {
         </button>
       </section>
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/classical" className={primary}>
+        {misses.length === 0 ? (
+          <Link href="/classical/accuracy" className={primary}>
+            Accuracy vs cost
+          </Link>
+        ) : null}
+        <Link href="/classical" className={misses.length === 0 ? ghost : primary}>
           Back to the track
         </Link>
         <button className={ghost} type="button" onClick={onAgain}>
