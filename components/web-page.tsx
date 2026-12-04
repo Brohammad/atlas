@@ -24,6 +24,7 @@ import { PRECISION_KEY, parsePrecision } from "@/lib/precision";
 import { THRESHOLD_KEY, parseThreshold } from "@/lib/threshold";
 import { F1_KEY, parseF1 } from "@/lib/f1";
 import { LOGLOSS_KEY, parseLogLoss } from "@/lib/log-loss";
+import { LOGAFTER_KEY, parseLogAfter } from "@/lib/log-after";
 import { LOGSTEP_KEY, parseLogStep } from "@/lib/log-step";
 import { TRAINLOGLOSS_KEY, parseTrainLogLoss } from "@/lib/train-logloss";
 import { SIGMOID_KEY, parseSigmoid } from "@/lib/sigmoid";
@@ -92,6 +93,7 @@ export function WebPage() {
           readCompleted(LOGLOSS_KEY, parseLogLoss),
           readCompleted(TRAINLOGLOSS_KEY, parseTrainLogLoss),
           readCompleted(LOGSTEP_KEY, parseLogStep),
+          readCompleted(LOGAFTER_KEY, parseLogAfter),
         ]
       : CLASSIFICATION_PATH_STEPS.map(() => false);
   const classNext = firstClassificationStep(classificationFinished);

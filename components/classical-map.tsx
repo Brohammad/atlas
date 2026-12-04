@@ -48,6 +48,13 @@ import {
   type LogLossRun,
 } from "@/lib/log-loss";
 import {
+  LOGAFTER_KEY,
+  logAfterCleared,
+  logAfterStations,
+  parseLogAfter,
+  type LogAfterRun,
+} from "@/lib/log-after";
+import {
   LOGSTEP_KEY,
   logStepCleared,
   logStepStations,
@@ -142,6 +149,10 @@ export function ClassicalMap() {
   const logStep = pathname === "/classical" ? readLogStep() : null;
   const logStepOpen =
     logStep !== null && (logStep.answers.length > 0 || logStep.choice !== null || logStep.completedAt != null);
+  const logAfter = pathname === "/classical" ? readLogAfter() : null;
+  const logAfterOpen =
+    logAfter !== null &&
+    (logAfter.answers.length > 0 || logAfter.choice !== null || logAfter.completedAt != null);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -155,7 +166,7 @@ export function ClassicalMap() {
         Implement the model. Do not call fit.
       </h1>
       <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted">
-        Regression has eight units. Ten classification chapters are open below. Other modules are named, not built.
+        Regression has eight units. Eleven classification chapters are open below. Other modules are named, not built.
       </p>
       <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
         Fit a line and the gradient descent lab come first. They are not on this list. The eight units
@@ -520,6 +531,25 @@ export function ClassicalMap() {
               : undefined
           }
         />
+        <UnitCard
+          kicker="Chapter 11"
+          title="Loss after step"
+          body={
+            logAfterOpen && logAfter
+              ? `${logAfterCleared(logAfter)} of ${logAfterStations.length} cleared.`
+              : "Re-sum training log loss at w = 1.10; 0.88 falls to 0.78."
+          }
+          action={logAfterOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/log-after")}
+          onReset={
+            logAfterOpen
+              ? () => {
+                  sessionStorage.removeItem(LOGAFTER_KEY);
+                  router.push("/classical/log-after");
+                }
+              : undefined
+          }
+        />
       </div>
       <h2 className="mt-12 text-xs font-semibold tracking-[0.14em] text-muted uppercase">Not open</h2>
       <ul className="mt-4 divide-y divide-line border-y border-line">
@@ -637,6 +667,14 @@ function readTrainLogLoss(): TrainLogLossRun | null {
 function readLogStep(): LogStepRun | null {
   try {
     return parseLogStep(sessionStorage.getItem(LOGSTEP_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readLogAfter(): LogAfterRun | null {
+  try {
+    return parseLogAfter(sessionStorage.getItem(LOGAFTER_KEY));
   } catch {
     return null;
   }
