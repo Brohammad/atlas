@@ -257,3 +257,10 @@ Initial hypotheses, not claims of statistical significance:
 - Reconsider the learning experience.
 
 **Rule:** Do not expand the curriculum based solely on positive feedback. Evidence of independent learning comes first.
+
+## Related pilot docs
+
+- Async ask (unit 1 only): [`PILOT_ASK.md`](./PILOT_ASK.md)
+- Batch scoring (G1–G3): [`PILOT_SCORING.md`](./PILOT_SCORING.md)
+- Send checklist: [`PILOT_SEND_CHECKLIST.md`](./PILOT_SEND_CHECKLIST.md)
+- G4 transfer (after sitting): [`G4_TRANSFER.md`](./G4_TRANSFER.md)
