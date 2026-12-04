@@ -142,6 +142,12 @@ Unseen scoring table (2, 0), (3, 1), (6, 1), (7, 1). Mistakes at T = 3: 0. At T 
 
 Prerequisite we want: chapter 4. Outcome: the learner picks a cutoff on a table that was not the training set.
 
+## Classification — chapter 6 — `/classical/f1` — `lib/f1.ts`
+
+F1 = 2 × precision × recall ÷ (precision + recall) on training. At T = 2: F1 = 4/5. At T = 5: F1 = 2/3. T = 3 reaches F1 = 1. Zero recall forces F1 to 0 even when precision is perfect.
+
+Prerequisite we want: chapter 5. Outcome: the learner prefers F1 over a plain average when both precision and recall must hold.
+
 ## Per-lesson templates for unbuilt modules
 
 Not written. A full objective, misconception list, and activity for 130 lessons we will not teach this year would be fiction, and fiction in the curriculum is how the map grew fake lesson counts. When a module is allowed to open, its first unit gets a section of the same shape as "Next unit" before any component is created.
