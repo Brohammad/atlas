@@ -78,6 +78,13 @@ import {
   type UnseenLogLossRun,
 } from "@/lib/unseen-logloss";
 import {
+  UNSEENGRAD_KEY,
+  parseUnseenGrad,
+  unseenGradCleared,
+  unseenGradStations,
+  type UnseenGradRun,
+} from "@/lib/unseen-grad";
+import {
   THRESHOLD_KEY,
   parseThreshold,
   thresholdCleared,
@@ -164,6 +171,10 @@ export function ClassicalMap() {
   const unseenLogLossOpen =
     unseenLogLoss !== null &&
     (unseenLogLoss.answers.length > 0 || unseenLogLoss.choice !== null || unseenLogLoss.completedAt != null);
+  const unseenGrad = pathname === "/classical" ? readUnseenGrad() : null;
+  const unseenGradOpen =
+    unseenGrad !== null &&
+    (unseenGrad.answers.length > 0 || unseenGrad.choice !== null || unseenGrad.completedAt != null);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -177,7 +188,7 @@ export function ClassicalMap() {
         Implement the model. Do not call fit.
       </h1>
       <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted">
-        Regression has eight units. Twelve classification chapters are open below. Other modules are named, not built.
+        Regression has eight units. Thirteen classification chapters are open below. Other modules are named, not built.
       </p>
       <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
         Fit a line and the gradient descent lab come first. They are not on this list. The eight units
@@ -580,6 +591,25 @@ export function ClassicalMap() {
               : undefined
           }
         />
+        <UnitCard
+          kicker="Chapter 13"
+          title="Unseen gradient"
+          body={
+            unseenGradOpen && unseenGrad
+              ? `${unseenGradCleared(unseenGrad)} of ${unseenGradStations.length} cleared.`
+              : "∂L/∂w on unseen at w = 1.10; (3, 1) is 0, sum about −0.40 vs training −0.90."
+          }
+          action={unseenGradOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/unseen-grad")}
+          onReset={
+            unseenGradOpen
+              ? () => {
+                  sessionStorage.removeItem(UNSEENGRAD_KEY);
+                  router.push("/classical/unseen-grad");
+                }
+              : undefined
+          }
+        />
       </div>
       <h2 className="mt-12 text-xs font-semibold tracking-[0.14em] text-muted uppercase">Not open</h2>
       <ul className="mt-4 divide-y divide-line border-y border-line">
@@ -713,6 +743,14 @@ function readLogAfter(): LogAfterRun | null {
 function readUnseenLogLoss(): UnseenLogLossRun | null {
   try {
     return parseUnseenLogLoss(sessionStorage.getItem(UNSEENLOGLOSS_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readUnseenGrad(): UnseenGradRun | null {
+  try {
+    return parseUnseenGrad(sessionStorage.getItem(UNSEENGRAD_KEY));
   } catch {
     return null;
   }

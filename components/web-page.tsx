@@ -30,6 +30,7 @@ import { TRAINLOGLOSS_KEY, parseTrainLogLoss } from "@/lib/train-logloss";
 import { SIGMOID_KEY, parseSigmoid } from "@/lib/sigmoid";
 import { UNSEEN_KEY, parseUnseen } from "@/lib/unseen";
 import { UNSEENLOGLOSS_KEY, parseUnseenLogLoss } from "@/lib/unseen-logloss";
+import { UNSEENGRAD_KEY, parseUnseenGrad } from "@/lib/unseen-grad";
 import {
   CLASSIFICATION_PATH_STEPS,
   classificationContinueHref,
@@ -96,6 +97,7 @@ export function WebPage() {
           readCompleted(LOGSTEP_KEY, parseLogStep),
           readCompleted(LOGAFTER_KEY, parseLogAfter),
           readCompleted(UNSEENLOGLOSS_KEY, parseUnseenLogLoss),
+          readCompleted(UNSEENGRAD_KEY, parseUnseenGrad),
         ]
       : CLASSIFICATION_PATH_STEPS.map(() => false);
   const classNext = firstClassificationStep(classificationFinished);
