@@ -40,6 +40,13 @@ import {
   type PrecisionRun,
 } from "@/lib/precision";
 import { F1_KEY, f1Cleared, f1Stations, parseF1, type F1Run } from "@/lib/f1";
+import {
+  LOGLOSS_KEY,
+  logLossCleared,
+  logLossStations,
+  parseLogLoss,
+  type LogLossRun,
+} from "@/lib/log-loss";
 import { SIGMOID_KEY, parseSigmoid, sigmoidCleared, sigmoidStations, type SigmoidRun } from "@/lib/sigmoid";
 import { UNSEEN_KEY, parseUnseen, unseenCleared, unseenStations, type UnseenRun } from "@/lib/unseen";
 import {
@@ -111,6 +118,9 @@ export function ClassicalMap() {
   const sigmoid = pathname === "/classical" ? readSigmoid() : null;
   const sigmoidOpen =
     sigmoid !== null && (sigmoid.answers.length > 0 || sigmoid.choice !== null || sigmoid.completedAt != null);
+  const logLoss = pathname === "/classical" ? readLogLoss() : null;
+  const logLossOpen =
+    logLoss !== null && (logLoss.answers.length > 0 || logLoss.choice !== null || logLoss.completedAt != null);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -124,7 +134,7 @@ export function ClassicalMap() {
         Implement the model. Do not call fit.
       </h1>
       <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted">
-        Regression has eight units. Seven classification chapters are open below. Other modules are named, not built.
+        Regression has eight units. Eight classification chapters are open below. Other modules are named, not built.
       </p>
       <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
         Fit a line and the gradient descent lab come first. They are not on this list. The eight units
@@ -297,7 +307,7 @@ export function ClassicalMap() {
         />
       </div>
       <h2 className="mt-12 text-xs font-semibold tracking-[0.14em] text-copper uppercase">Classification</h2>
-      <p className="mt-2 max-w-xl text-sm leading-6 text-muted">Chapters ship one at a time. Seven are playable.</p>
+      <p className="mt-2 max-w-xl text-sm leading-6 text-muted">Chapters ship one at a time. Eight are playable.</p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <UnitCard
           kicker="Chapter 1"
@@ -432,6 +442,25 @@ export function ClassicalMap() {
               : undefined
           }
         />
+        <UnitCard
+          kicker="Chapter 8"
+          title="Log loss"
+          body={
+            logLossOpen && logLoss
+              ? `${logLossCleared(logLoss)} of ${logLossStations.length} cleared.`
+              : "−log p for y = 1 on the chapter 7 soft scores; see confident mistakes cost more."
+          }
+          action={logLossOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/log-loss")}
+          onReset={
+            logLossOpen
+              ? () => {
+                  sessionStorage.removeItem(LOGLOSS_KEY);
+                  router.push("/classical/log-loss");
+                }
+              : undefined
+          }
+        />
       </div>
       <h2 className="mt-12 text-xs font-semibold tracking-[0.14em] text-muted uppercase">Not open</h2>
       <ul className="mt-4 divide-y divide-line border-y border-line">
@@ -525,6 +554,14 @@ function readF1(): F1Run | null {
 function readSigmoid(): SigmoidRun | null {
   try {
     return parseSigmoid(sessionStorage.getItem(SIGMOID_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readLogLoss(): LogLossRun | null {
+  try {
+    return parseLogLoss(sessionStorage.getItem(LOGLOSS_KEY));
   } catch {
     return null;
   }
