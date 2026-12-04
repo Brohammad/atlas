@@ -18,6 +18,7 @@ import { CLOSED_KEY, parseClosed } from "@/lib/closed";
 import { LINE_KEY, lineCleared, lineQuestions, parseLine, type LineRun } from "@/lib/line";
 import { LEAK_KEY, parseLeak } from "@/lib/leak";
 import { SCALE_KEY, parseScale } from "@/lib/scale";
+import { CONFUSION_KEY, parseConfusion } from "@/lib/confusion";
 import { THRESHOLD_KEY, parseThreshold } from "@/lib/threshold";
 import {
   CLASSIFICATION_PATH_STEPS,
@@ -71,7 +72,9 @@ export function WebPage() {
   const nextHref = continueHref(finished);
   const regressionDone = next >= REGRESSION_PATH_STEPS.length;
   const classificationFinished =
-    pathname === "/" ? [readCompleted(THRESHOLD_KEY, parseThreshold)] : [false];
+    pathname === "/"
+      ? [readCompleted(THRESHOLD_KEY, parseThreshold), readCompleted(CONFUSION_KEY, parseConfusion)]
+      : [false, false];
   const classNext = firstClassificationStep(classificationFinished);
   const classHref = classificationContinueHref(classificationFinished);
   const lineOpen = line !== null && (line.answers.length > 0 || line.choice !== null || line.completedAt != null);
