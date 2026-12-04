@@ -22,6 +22,7 @@ export const ML_PREFIXES = [
   "leak",
   "scale",
   "closed",
+  "threshold",
 ] as const;
 
 export type MlPrefix = (typeof ML_PREFIXES)[number];
