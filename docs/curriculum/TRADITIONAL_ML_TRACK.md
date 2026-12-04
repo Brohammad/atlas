@@ -118,7 +118,13 @@ Binary labels on a single feature x. Rule: predict 1 when x ≥ 3, else 0. Train
 
 Prerequisite we want: closed form and the regression cohort gate. Outcome: the learner names a false positive and a false negative when the cutoff moves.
 
-Chapter 2 is not written yet.
+## Classification — chapter 2 — `/classical/confusion` — `lib/confusion.ts`
+
+Same points and threshold rule as chapter 1. At T = 3 on training: TP = 2, TN = 2, FP = 0, FN = 0. At T = 2: FP = 1. At T = 5: FN = 1. Holdout (3, 1) at T = 3 is a true positive.
+
+Prerequisite we want: chapter 1. Outcome: the learner fills the four cells without swapping prediction and label.
+
+Chapter 3 is not written yet.
 
 ## Per-lesson templates for unbuilt modules
 
