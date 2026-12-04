@@ -112,7 +112,7 @@ data/          events.jsonl (local only, gitignored)
 
 ### Roadmap vs reality: learning-rate unit
 
-`EXECUTION_ROADMAP.md` Milestone 3 describes the rate unit as future work. **`/classical/rate` + `lib/rate.ts` + `RateLab` are implemented** on `main`. Curriculum doc `TRADITIONAL_ML_TRACK.md` documents the unit. Roadmap is **stale** for M3 F-03 / C-02 / T-02.
+Milestone 3 rate work (`/classical/rate`, `lib/rate.ts`, `RateLab`) is **Implemented** on `main`. `EXECUTION_ROADMAP.md` marks F-03 / C-02 / T-02 **Done**.
 
 ---
 
@@ -150,7 +150,7 @@ type Question = {
 ### Module inventory (partial)
 
 - `classicalModules` — 12 modules, **only `regression` status `open`**; `lessons: 12` counts are metadata, not rendered lesson bodies (`LESSON_DESIGN_STANDARD.md` rule 9).
-- Map shows 4 regression units; does not surface 140-lesson fiction — **implemented**.
+- Map shows eight regression units; does not surface 140-lesson fiction — **implemented**.
 
 ### Gaps vs question standard
 
