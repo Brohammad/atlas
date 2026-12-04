@@ -17,7 +17,7 @@ Open http://localhost:3000. Progress lives in `sessionStorage` per unit.
 ## Verify
 
 ```bash
-npm test    # locks answers and event allowlist (74 tests)
+npm test    # locks answers and event allowlist (80 tests)
 npm run lint
 npm run build
 ```
