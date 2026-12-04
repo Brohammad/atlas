@@ -13,6 +13,7 @@ export const CLASSIFICATION_PATH_STEPS: ClassificationPathStep[] = [
   { href: "/classical/train-logloss", label: "Training log loss" },
   { href: "/classical/log-step", label: "One log loss step" },
   { href: "/classical/log-after", label: "Loss after step" },
+  { href: "/classical/unseen-logloss", label: "Unseen log loss" },
 ];
 
 export function firstClassificationStep(finished: readonly boolean[]): number {
