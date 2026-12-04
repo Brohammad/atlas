@@ -23,6 +23,7 @@ export const ML_PREFIXES = [
   "scale",
   "closed",
   "threshold",
+  "confusion",
 ] as const;
 
 export type MlPrefix = (typeof ML_PREFIXES)[number];
