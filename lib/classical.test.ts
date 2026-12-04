@@ -6,8 +6,11 @@ import {
   FIT_W,
   classicalModules,
   descend,
+  freshReg,
   partialW,
+  parseReg,
   predictLinear,
+  regReply,
   regressionCodeNote,
   regressionQuestions,
   regressionStepCases,
@@ -110,6 +113,17 @@ describe("linear regression unit", () => {
       assert.equal(question.options.some((option) => option.id === question.answer), true);
       assert.equal(new Set(question.options.map((option) => option.id)).size, 4);
     }
+  });
+
+  it("round-trips regression progress for facilitator paste", () => {
+    const code = "def step(w, grad, lr):\n    return w - lr * grad\n";
+    const run = freshReg(code);
+    run.answers = [...regressionQuestions.map((question) => question.answer), "pass"];
+    run.completedAt = Date.now();
+    const parsed = parseReg(JSON.stringify(run));
+    assert.ok(parsed);
+    assert.match(regReply(parsed!), /cleared it/);
+    assert.equal(parseReg("{"), null);
   });
 
   it("keeps regression as the only open module", () => {
