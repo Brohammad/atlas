@@ -85,6 +85,13 @@ import {
   type UnseenGradRun,
 } from "@/lib/unseen-grad";
 import {
+  LOGSECOND_KEY,
+  logSecondCleared,
+  logSecondStations,
+  parseLogSecond,
+  type LogSecondRun,
+} from "@/lib/log-second";
+import {
   THRESHOLD_KEY,
   parseThreshold,
   thresholdCleared,
@@ -175,6 +182,10 @@ export function ClassicalMap() {
   const unseenGradOpen =
     unseenGrad !== null &&
     (unseenGrad.answers.length > 0 || unseenGrad.choice !== null || unseenGrad.completedAt != null);
+  const logSecond = pathname === "/classical" ? readLogSecond() : null;
+  const logSecondOpen =
+    logSecond !== null &&
+    (logSecond.answers.length > 0 || logSecond.choice !== null || logSecond.completedAt != null);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -188,7 +199,7 @@ export function ClassicalMap() {
         Implement the model. Do not call fit.
       </h1>
       <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted">
-        Regression has eight units. Thirteen classification chapters are open below. Other modules are named, not built.
+        Regression has eight units. Fourteen classification chapters are open below. Other modules are named, not built.
       </p>
       <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
         Fit a line and the gradient descent lab come first. They are not on this list. The eight units
@@ -610,6 +621,25 @@ export function ClassicalMap() {
               : undefined
           }
         />
+        <UnitCard
+          kicker="Chapter 14"
+          title="Second log loss step"
+          body={
+            logSecondOpen && logSecond
+              ? `${logSecondCleared(logSecond)} of ${logSecondStations.length} cleared.`
+              : "Another training step from w = 1.10 → 1.19; training loss 0.71, cutoff still 0.69."
+          }
+          action={logSecondOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/log-second")}
+          onReset={
+            logSecondOpen
+              ? () => {
+                  sessionStorage.removeItem(LOGSECOND_KEY);
+                  router.push("/classical/log-second");
+                }
+              : undefined
+          }
+        />
       </div>
       <h2 className="mt-12 text-xs font-semibold tracking-[0.14em] text-muted uppercase">Not open</h2>
       <ul className="mt-4 divide-y divide-line border-y border-line">
@@ -751,6 +781,14 @@ function readUnseenLogLoss(): UnseenLogLossRun | null {
 function readUnseenGrad(): UnseenGradRun | null {
   try {
     return parseUnseenGrad(sessionStorage.getItem(UNSEENGRAD_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readLogSecond(): LogSecondRun | null {
+  try {
+    return parseLogSecond(sessionStorage.getItem(LOGSECOND_KEY));
   } catch {
     return null;
   }
