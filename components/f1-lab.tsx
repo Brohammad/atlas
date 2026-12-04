@@ -209,7 +209,12 @@ function Result({ run, onAgain }: { run: F1Run; onAgain: () => void }) {
         </button>
       </section>
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/classical" className={primary}>
+        {misses.length === 0 ? (
+          <Link href="/classical/sigmoid" className={primary}>
+            A sigmoid
+          </Link>
+        ) : null}
+        <Link href="/classical" className={misses.length === 0 ? ghost : primary}>
           Back to the track
         </Link>
         <button className={ghost} type="button" onClick={onAgain}>
