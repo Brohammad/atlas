@@ -56,6 +56,8 @@ export const ALLOWED_EVENT_NAMES = [
   "logloss_answer",
   "trainlogloss_started",
   "trainlogloss_answer",
+  "logstep_started",
+  "logstep_answer",
 ] as const;
 
 const NAMES = new Set<string>(ALLOWED_EVENT_NAMES);
