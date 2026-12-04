@@ -18,6 +18,13 @@ import { SCALE_KEY, parseScale, scaleCleared, scaleStations, type ScaleRun } fro
 import { RATE_KEY, parseRate, rateCleared, rateStations, type RateRun } from "@/lib/rate";
 import { RESID_KEY, parseResid, residCleared, residStations, type ResidRun } from "@/lib/resid";
 import { TWO_KEY, parseTwo, twoCleared, twoStations, type TwoRun } from "@/lib/two";
+import {
+  THRESHOLD_KEY,
+  parseThreshold,
+  thresholdCleared,
+  thresholdStations,
+  type ThresholdRun,
+} from "@/lib/threshold";
 
 const cta =
   "inline-flex min-h-11 items-center justify-center rounded-full bg-copper px-5 text-sm font-semibold text-paper";
@@ -56,6 +63,10 @@ export function ClassicalMap() {
   const closed = pathname === "/classical" ? readClosed() : null;
   const closedOpen =
     closed !== null && (closed.answers.length > 0 || closed.choice !== null || closed.completedAt != null);
+  const threshold = pathname === "/classical" ? readThreshold() : null;
+  const thresholdOpen =
+    threshold !== null &&
+    (threshold.answers.length > 0 || threshold.choice !== null || threshold.completedAt != null);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -69,8 +80,7 @@ export function ClassicalMap() {
         Implement the model. Do not call fit.
       </h1>
       <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted">
-        Regression is the open module. Eight units. The rest of the track is named below and has no
-        lessons yet.
+        Regression has eight units. Classification chapter 1, a threshold rule, is open below. Other modules are named, not built.
       </p>
       <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
         Fit a line and the gradient descent lab come first. They are not on this list. The eight units
@@ -242,10 +252,33 @@ export function ClassicalMap() {
           }
         />
       </div>
+      <h2 className="mt-12 text-xs font-semibold tracking-[0.14em] text-copper uppercase">Classification</h2>
+      <p className="mt-2 max-w-xl text-sm leading-6 text-muted">Chapter 1 only. More chapters ship one at a time after this sitting is stable.</p>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <UnitCard
+          kicker="Chapter 1"
+          title="A threshold"
+          body={
+            thresholdOpen && threshold
+              ? `${thresholdCleared(threshold)} of ${thresholdStations.length} cleared.`
+              : "Predict label 1 when x crosses a cutoff. Count false positives and false negatives."
+          }
+          action={thresholdOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/threshold")}
+          onReset={
+            thresholdOpen
+              ? () => {
+                  sessionStorage.removeItem(THRESHOLD_KEY);
+                  router.push("/classical/threshold");
+                }
+              : undefined
+          }
+        />
+      </div>
       <h2 className="mt-12 text-xs font-semibold tracking-[0.14em] text-muted uppercase">Not open</h2>
       <ul className="mt-4 divide-y divide-line border-y border-line">
         {classicalModules
-          .filter((mod) => mod.status !== "open")
+          .filter((mod) => mod.status !== "open" && mod.id !== "classification")
           .map((mod) => (
             <li key={mod.id} className="grid gap-1 py-3 sm:grid-cols-[12rem_1fr] sm:gap-6">
               <p className="text-sm font-semibold">{mod.title}</p>
@@ -289,6 +322,14 @@ function UnitCard({
       </div>
     </section>
   );
+}
+
+function readThreshold(): ThresholdRun | null {
+  try {
+    return parseThreshold(sessionStorage.getItem(THRESHOLD_KEY));
+  } catch {
+    return null;
+  }
 }
 
 function readClosed(): ClosedRun | null {
