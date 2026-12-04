@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --test lib/descent.test.ts lib/lesson.test.ts lib/line.test.ts lib/classical.test.ts lib/two.test.ts lib/resid.test.ts lib/rate.test.ts lib/baseline.test.ts lib/leak.test.ts lib/scale.test.ts lib/closed.test.ts lib/regression-path.test.ts lib/events.test.ts lib/review-log.test.ts lib/g4-transfer.test.ts"
+    "test": "node --experimental-strip-types --test lib/descent.test.ts lib/lesson.test.ts lib/line.test.ts lib/classical.test.ts lib/two.test.ts lib/resid.test.ts lib/rate.test.ts lib/baseline.test.ts lib/leak.test.ts lib/scale.test.ts lib/closed.test.ts lib/regression-path.test.ts lib/events.test.ts lib/review-log.test.ts lib/g4-transfer.test.ts lib/browser-log.test.ts"
   },
   "dependencies": {
     "next": "16.4.6",
