@@ -160,6 +160,12 @@ Binary log loss on one point. With y = 1 and p = 0.73, loss ≈ 0.31. With y = 1
 
 Prerequisite we want: chapter 7. Outcome: the learner scores one soft prediction with log loss.
 
+## Classification — chapter 9 — `/classical/train-logloss` — `lib/train-logloss.ts`
+
+Sum one-point log losses on training rows (1, 0), (2, 0), (4, 1), (5, 1) with p = σ(x − 3). Row losses 0.13, 0.31, 0.31, 0.13; total 0.88. Training minimizes this sum by pushing each p toward its label.
+
+Prerequisite we want: chapter 8. Outcome: the learner totals the classification objective on the full training table.
+
 ## Per-lesson templates for unbuilt modules
 
 Not written. A full objective, misconception list, and activity for 130 lessons we will not teach this year would be fiction, and fiction in the curriculum is how the map grew fake lesson counts. When a module is allowed to open, its first unit gets a section of the same shape as "Next unit" before any component is created.
