@@ -3,6 +3,7 @@ export type ClassificationPathStep = { href: string; label: string };
 
 export const CLASSIFICATION_PATH_STEPS: ClassificationPathStep[] = [
   { href: "/classical/threshold", label: "A threshold" },
+  { href: "/classical/confusion", label: "Confusion matrix" },
 ];
 
 export function firstClassificationStep(finished: readonly boolean[]): number {
