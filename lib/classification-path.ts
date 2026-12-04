@@ -1,0 +1,17 @@
+/** Open classification units after the regression track. */
+export type ClassificationPathStep = { href: string; label: string };
+
+export const CLASSIFICATION_PATH_STEPS: ClassificationPathStep[] = [
+  { href: "/classical/threshold", label: "A threshold" },
+];
+
+export function firstClassificationStep(finished: readonly boolean[]): number {
+  const index = finished.findIndex((step) => !step);
+  return index === -1 ? CLASSIFICATION_PATH_STEPS.length : index;
+}
+
+export function classificationContinueHref(finished: readonly boolean[]): string {
+  const index = firstClassificationStep(finished);
+  if (index >= CLASSIFICATION_PATH_STEPS.length) return "/classical";
+  return CLASSIFICATION_PATH_STEPS[index]?.href ?? "/classical/threshold";
+}
