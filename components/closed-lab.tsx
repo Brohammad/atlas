@@ -223,7 +223,7 @@ function Result({ run, onAgain }: { run: ClosedRun; onAgain: () => void }) {
       </h1>
       <p className="mt-3 text-sm leading-6 text-muted">
         {misses.length === 0
-          ? "The normal equations are the least-squares point. One gradient step is a move toward that point, not the point itself. You reached the end of the regression track."
+          ? "The normal equations are the least-squares point. One gradient step is a move toward that point, not the point itself. Regression ends here. Classification chapter 1 is a threshold rule."
           : `Still open: ${misses.join(", ")}.`}
       </p>
       <section className="mt-6 rounded-2xl border border-line bg-plate p-4">
@@ -234,7 +234,10 @@ function Result({ run, onAgain }: { run: ClosedRun; onAgain: () => void }) {
         </button>
       </section>
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/classical" className={primary}>
+        <Link href={misses.length === 0 ? "/classical/threshold" : "/classical"} className={misses.length === 0 ? primary : ghost}>
+          A threshold
+        </Link>
+        <Link href="/classical" className={misses.length === 0 ? ghost : primary}>
           Back to the track
         </Link>
         <button className={ghost} type="button" onClick={onAgain}>
