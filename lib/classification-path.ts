@@ -8,6 +8,7 @@ export const CLASSIFICATION_PATH_STEPS: ClassificationPathStep[] = [
   { href: "/classical/precision", label: "Precision and recall" },
   { href: "/classical/unseen", label: "Unseen threshold" },
   { href: "/classical/f1", label: "F1 score" },
+  { href: "/classical/sigmoid", label: "A sigmoid" },
 ];
 
 export function firstClassificationStep(finished: readonly boolean[]): number {
