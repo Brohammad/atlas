@@ -161,8 +161,10 @@ export function WebPage() {
           : "Understand the step, predict the next one, find a rate, name the fault, then write the update yourself."}
       </p>
       <RecommendedPath next={next} />
-      <LineDoor line={line} onOpen={() => router.push("/beginner")} onReset={resetLine} />
+      <LineDoor next={next} line={line} onOpen={() => router.push("/beginner")} onReset={resetLine} />
+      <LabDoor next={next} sitting={sitting} onOpen={() => router.push("/lab")} onReset={startOver} />
       <TrackDoor
+        next={next}
         run={regression}
         onOpen={() => router.push(regOpen ? "/classical/regression" : "/classical")}
         onReset={resetReg}
@@ -177,10 +179,10 @@ function RecommendedPath({ next }: { next: number }) {
       <p className="text-xs font-semibold tracking-[0.14em] text-copper uppercase">Recommended path</p>
       <ol className="mt-3 space-y-2 text-sm leading-6">
         {REGRESSION_PATH_STEPS.map((step, index) => (
-          <li key={step.href} className="flex gap-2">
+          <li key={step.href} className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
             <span className="text-muted tabular-nums">{index + 1}.</span>
             <Link href={step.href} className="font-medium text-ink underline-offset-2 hover:underline">
-              {step.label}
+              {index > next ? `Skip to ${step.label.toLowerCase()}` : step.label}
             </Link>
             {index < next ? <span className="text-muted">Done</span> : null}
             {index === next ? <span className="font-semibold text-copper">Next</span> : null}
@@ -188,17 +190,57 @@ function RecommendedPath({ next }: { next: number }) {
         ))}
       </ol>
       <p className="mt-3 text-sm leading-6 text-muted">
-        Deep links still work out of order. Each unit&apos;s result also offers the next sitting when you are ready.
+        Skip links jump ahead. Each unit&apos;s result still offers the next sitting when you clear it in order.
       </p>
     </section>
   );
 }
 
+function LabDoor({
+  next,
+  sitting,
+  onOpen,
+  onReset,
+}: {
+  next: number;
+  sitting: Progress | null;
+  onOpen: () => void;
+  onReset: () => void;
+}) {
+  const open = sitting !== null;
+  const done = labFinished(sitting);
+  if (next <= 1 && !open) return null;
+  return (
+    <section className="mt-4 rounded-2xl border border-line bg-plate p-5">
+      <p className="text-xs font-semibold tracking-[0.14em] text-copper uppercase">Gradient descent</p>
+      <p className="mt-2 max-w-lg text-sm leading-6 text-muted">
+        {done
+          ? "Your lab result is still on this browser."
+          : open
+            ? "Your lab sitting is still open."
+            : "Fifteen minutes after the line: predict, experiment, debug, write the update."}
+      </p>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <button className={cta} type="button" onClick={onOpen}>
+          {open ? "Continue the lab" : next > 1 ? "Skip to the lab" : "Open the lab"}
+        </button>
+        {open ? (
+          <button className={quiet} type="button" onClick={onReset}>
+            Start over
+          </button>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
 function TrackDoor({
+  next,
   run,
   onOpen,
   onReset,
 }: {
+  next: number;
   run: RegRun | null;
   onOpen: () => void;
   onReset: () => void;
@@ -218,7 +260,7 @@ function TrackDoor({
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
         <button className={cta} type="button" onClick={onOpen}>
-          {open ? "Continue regression" : "Open the track"}
+          {open ? "Continue regression" : next > 2 ? "Skip to the track" : "Open the track"}
         </button>
         {open ? (
           <button className={quiet} type="button" onClick={onReset}>
@@ -231,10 +273,12 @@ function TrackDoor({
 }
 
 function LineDoor({
+  next,
   line,
   onOpen,
   onReset,
 }: {
+  next: number;
   line: LineRun | null;
   onOpen: () => void;
   onReset: () => void;
@@ -254,7 +298,7 @@ function LineDoor({
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
         <button className={cta} type="button" onClick={onOpen}>
-          {open ? "Continue the line" : "Begin the line"}
+          {open ? "Continue the line" : next > 0 ? "Skip to the line" : "Begin the line"}
         </button>
         {open ? (
           <button className={quiet} type="button" onClick={onReset}>
