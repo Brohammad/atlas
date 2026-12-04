@@ -22,6 +22,7 @@ import { ACCURACY_KEY, parseAccuracy } from "@/lib/accuracy";
 import { CONFUSION_KEY, parseConfusion } from "@/lib/confusion";
 import { PRECISION_KEY, parsePrecision } from "@/lib/precision";
 import { THRESHOLD_KEY, parseThreshold } from "@/lib/threshold";
+import { F1_KEY, parseF1 } from "@/lib/f1";
 import { UNSEEN_KEY, parseUnseen } from "@/lib/unseen";
 import {
   CLASSIFICATION_PATH_STEPS,
@@ -82,6 +83,7 @@ export function WebPage() {
           readCompleted(ACCURACY_KEY, parseAccuracy),
           readCompleted(PRECISION_KEY, parsePrecision),
           readCompleted(UNSEEN_KEY, parseUnseen),
+          readCompleted(F1_KEY, parseF1),
         ]
       : CLASSIFICATION_PATH_STEPS.map(() => false);
   const classNext = firstClassificationStep(classificationFinished);

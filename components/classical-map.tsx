@@ -39,6 +39,7 @@ import {
   precisionStations,
   type PrecisionRun,
 } from "@/lib/precision";
+import { F1_KEY, f1Cleared, f1Stations, parseF1, type F1Run } from "@/lib/f1";
 import { UNSEEN_KEY, parseUnseen, unseenCleared, unseenStations, type UnseenRun } from "@/lib/unseen";
 import {
   THRESHOLD_KEY,
@@ -104,6 +105,8 @@ export function ClassicalMap() {
   const unseen = pathname === "/classical" ? readUnseen() : null;
   const unseenOpen =
     unseen !== null && (unseen.answers.length > 0 || unseen.choice !== null || unseen.completedAt != null);
+  const f1 = pathname === "/classical" ? readF1() : null;
+  const f1Open = f1 !== null && (f1.answers.length > 0 || f1.choice !== null || f1.completedAt != null);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -117,7 +120,7 @@ export function ClassicalMap() {
         Implement the model. Do not call fit.
       </h1>
       <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted">
-        Regression has eight units. Five classification chapters are open below. Other modules are named, not built.
+        Regression has eight units. Six classification chapters are open below. Other modules are named, not built.
       </p>
       <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
         Fit a line and the gradient descent lab come first. They are not on this list. The eight units
@@ -290,7 +293,7 @@ export function ClassicalMap() {
         />
       </div>
       <h2 className="mt-12 text-xs font-semibold tracking-[0.14em] text-copper uppercase">Classification</h2>
-      <p className="mt-2 max-w-xl text-sm leading-6 text-muted">Chapters ship one at a time. Five are playable.</p>
+      <p className="mt-2 max-w-xl text-sm leading-6 text-muted">Chapters ship one at a time. Six are playable.</p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <UnitCard
           kicker="Chapter 1"
@@ -387,6 +390,25 @@ export function ClassicalMap() {
               : undefined
           }
         />
+        <UnitCard
+          kicker="Chapter 6"
+          title="F1 score"
+          body={
+            f1Open && f1
+              ? `${f1Cleared(f1)} of ${f1Stations.length} cleared.`
+              : "Balance precision and recall when both must hold; compare F1 at T = 2, 3, and 5."
+          }
+          action={f1Open ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/f1")}
+          onReset={
+            f1Open
+              ? () => {
+                  sessionStorage.removeItem(F1_KEY);
+                  router.push("/classical/f1");
+                }
+              : undefined
+          }
+        />
       </div>
       <h2 className="mt-12 text-xs font-semibold tracking-[0.14em] text-muted uppercase">Not open</h2>
       <ul className="mt-4 divide-y divide-line border-y border-line">
@@ -464,6 +486,14 @@ function readPrecision(): PrecisionRun | null {
 function readUnseen(): UnseenRun | null {
   try {
     return parseUnseen(sessionStorage.getItem(UNSEEN_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readF1(): F1Run | null {
+  try {
+    return parseF1(sessionStorage.getItem(F1_KEY));
   } catch {
     return null;
   }
