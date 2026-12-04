@@ -3,11 +3,15 @@ import { describe, it } from "node:test";
 import {
   SCALE_RATE,
   formatMeasure,
+  parseScale,
   partialScale,
   predictScale,
   rawPoints,
+  freshScale,
+  scaleCleared,
   scaleLoss,
   scaleQuestions,
+  scaleReply,
   scaleStep,
   scaledPoints,
 } from "./scale.ts";
@@ -58,5 +62,22 @@ describe("feature scale unit", () => {
       scaleQuestions.map((question) => question.answer),
       ["w2", "6", "rose", "x2", "both"],
     );
+    for (const question of scaleQuestions) {
+      assert.equal(question.options.some((option) => option.id === question.answer), true);
+      assert.equal(new Set(question.options.map((option) => option.id)).size, 4);
+    }
+  });
+
+  it("round-trips session storage and names misses in the reply", () => {
+    const run = freshScale();
+    run.answers = ["wrong", ...scaleQuestions.slice(1).map((question) => question.answer)];
+    run.completedAt = Date.now();
+    const raw = JSON.stringify(run);
+    const parsed = parseScale(raw);
+    assert.ok(parsed);
+    assert.equal(scaleCleared(parsed!), 4);
+    assert.match(scaleReply(parsed!), /got these wrong/);
+    assert.equal(parseScale(null), null);
+    assert.equal(parseScale("{"), null);
   });
 });
