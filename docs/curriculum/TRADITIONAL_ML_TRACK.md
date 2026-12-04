@@ -124,7 +124,23 @@ Same points and threshold rule as chapter 1. At T = 3 on training: TP = 2, TN = 
 
 Prerequisite we want: chapter 1. Outcome: the learner fills the four cells without swapping prediction and label.
 
-Chapter 3 is not written yet.
+## Classification — chapter 3 — `/classical/accuracy` — `lib/accuracy.ts`
+
+Training accuracy at T = 3 is 100%; at T = 2 it is 75%. Serve batch: nine points (1, 0) and one (4, 1). At T = 3 the batch is also 100% correct. Always predicting 0 scores 90% on the batch and misses the only positive.
+
+Prerequisite we want: chapter 2. Outcome: the learner names the hidden cost of high accuracy on imbalanced data.
+
+## Classification — chapter 4 — `/classical/precision` — `lib/precision.ts`
+
+On training at T = 2: precision 2/3, recall 1. At T = 5: precision 1, recall 1/2. Lower threshold raises recall; higher threshold can keep precision perfect while recall falls.
+
+Prerequisite we want: chapter 3. Outcome: the learner computes precision and recall from the confusion counts.
+
+## Classification — chapter 5 — `/classical/unseen` — `lib/unseen-threshold.ts`
+
+Unseen scoring table (2, 0), (3, 1), (6, 1), (7, 1). Mistakes at T = 3: 0. At T = 4: 1 on (3, 1). At T = 2: 1 false positive on (2, 0). Best threshold in {2, 3, 4, 5} is 3.
+
+Prerequisite we want: chapter 4. Outcome: the learner picks a cutoff on a table that was not the training set.
 
 ## Per-lesson templates for unbuilt modules
 
