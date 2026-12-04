@@ -18,12 +18,12 @@ Atlas has a **shippable regression learning path** (line → gradient descent �
 
 **Goal:** Single source of truth matches deployment.
 
-| ID | Work | Priority | Complexity | Acceptance |
-|---|---|---|---|---|
-| D-00 | Update `PRODUCT_ARCHITECTURE.md`, `PRODUCT_METRICS.md`, `EXECUTION_ROADMAP.md`, PRD gradient-descent row for: ML events allowlist, full regression track shipped, test count 74, retention off-run | P0 | S | No contradictory “rejects ML events” / “rate not built” / “seven-day bowl on run” |
-| D-01 | Add `docs/pilot/PILOT_ASK.md` from roadmap P-01 (URL, reply sentence, one miss question) | P0 | S | File exists; linked from roadmap |
-| T-00 | Extend `lib/events.test.ts` to assert **all** names in `route.ts` `NAMES` (GD + ML), one rejection | P0 | S | Test fails if allowlist drifts |
-| T-01 | Optional: parametrized tests for `parse*` / `*Cleared` on one module, replicate pattern | P1 | S | Prevents scoring regressions |
+| ID | Work | Priority | Complexity | Acceptance | Status |
+|---|---|---|---|---|---|
+| D-00 | Update `PRODUCT_ARCHITECTURE.md`, `PRODUCT_METRICS.md`, `EXECUTION_ROADMAP.md`, PRD gradient-descent row for: ML events allowlist, full regression track shipped, test count 80, retention off-run | P0 | S | No contradictory “rejects ML events” / “rate not built” / “seven-day bowl on run” | **Done** |
+| D-01 | Add `docs/pilot/PILOT_ASK.md` from roadmap P-01 (URL, reply sentence, one miss question) | P0 | S | File exists; linked from roadmap | **Done** |
+| T-00 | Extend `lib/events.test.ts` to assert **all** names in `route.ts` `NAMES` (GD + ML), one rejection | P0 | S | Test fails if allowlist drifts | **Done** |
+| T-01 | Optional: parametrized tests for `parse*` / `*Cleared` on one module, replicate pattern | P1 | S | Prevents scoring regressions | **Done** (all units) |
 
 **Application code:** documentation and tests only — no route deletion.
 
@@ -35,7 +35,7 @@ Atlas has a **shippable regression learning path** (line → gradient descent �
 
 | ID | Work | Priority | Depends | Complexity | Acceptance |
 |---|---|---|---|---|---|
-| P-01 | Ship pilot ask (`PILOT_ASK.md`) and send to first five engineers | P0 | D-01 | S | Five replies filed |
+| P-01 | Ship pilot ask (`PILOT_ASK.md`) and send to first five engineers | P0 | D-01 | S | Five replies filed in `PILOT_BATCH_LOG.md` (**Ready** — script + checklist) |
 | F-02 | **One path UX** without removing deep links: home copy + primary CTA favors line → lab → track; secondary links labeled “skip to …” | P1 | None | M | Fresh session can walk all ten regression steps via endings; home defaults to line (**Done**) |
 | A-02 | `/review` or a sibling **ML session summary** (read same JSONL, group `regression_*`, `line_*`, etc.) | P2 | T-00 | M | Local dev shows ML session rows (**Done** — `lib/review-log.ts`) |
 | Q-01 | Lock `lesson.ts` answer keys in `lesson.test.ts` (mirror other units) | P1 | None | S | All GD MCQ answers covered (**Done**) |
