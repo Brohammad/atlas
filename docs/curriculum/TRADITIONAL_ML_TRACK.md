@@ -112,6 +112,14 @@ Outcome: the learner treats the normal equations as the least-squares point and 
 
 Then stop the track and run the cohort. Classification is the module after a passed G4, not the reward for finishing a document.
 
+## Classification — chapter 1 — `/classical/threshold` — `lib/threshold.ts`
+
+Binary labels on a single feature x. Rule: predict 1 when x ≥ 3, else 0. Training points (1, 0), (2, 0), (4, 1), (5, 1) have zero mistakes at T = 3. Threshold 2 gives one false positive on (2, 0). Threshold 5 gives one false negative on (4, 1). Holdout (3, 1) scores correctly at T = 3.
+
+Prerequisite we want: closed form and the regression cohort gate. Outcome: the learner names a false positive and a false negative when the cutoff moves.
+
+Chapter 2 is not written yet.
+
 ## Per-lesson templates for unbuilt modules
 
 Not written. A full objective, misconception list, and activity for 130 lessons we will not teach this year would be fiction, and fiction in the curriculum is how the map grew fake lesson counts. When a module is allowed to open, its first unit gets a section of the same shape as "Next unit" before any component is created.
