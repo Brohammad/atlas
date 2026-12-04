@@ -190,6 +190,12 @@ Same w = 1.10. Per-row ∂L/∂w = (p − y)(x − 3) on unseen rows. At (3, 1) 
 
 Prerequisite we want: chapter 12. Outcome: the learner sums the log-loss gradient on unseen rows and compares it to training.
 
+## Classification — chapter 14 — `/classical/log-second` — `lib/log-second.ts`
+
+From w = 1.10, training ∂L/∂w ≈ −0.90. One more step with η = 0.1 lands near 1.19; training sum 0.71 (drop 0.07 from 0.78). Unseen (3, 1) loss stays 0.69 on the cutoff.
+
+Prerequisite we want: chapter 13. Outcome: the learner takes a second training-only descent step and notes diminishing gain plus the stuck cutoff row.
+
 ## Per-lesson templates for unbuilt modules
 
 Not written. A full objective, misconception list, and activity for 130 lessons we will not teach this year would be fiction, and fiction in the curriculum is how the map grew fake lesson counts. When a module is allowed to open, its first unit gets a section of the same shape as "Next unit" before any component is created.
