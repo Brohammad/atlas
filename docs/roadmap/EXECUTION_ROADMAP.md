@@ -2,7 +2,7 @@
 
 Milestone 0 is done. Milestone 1 analytics and linking are in the tree. Facilitated Pilot 001 is in `docs/pilot/PILOT_001_REGRESSION.md`. The open regression path ends at target leakage. The next product step is the cohort, not another unit. Dates are deliberately absent. The cohort gates in `PRODUCT_METRICS.md` are the clock.
 
-**Verification baseline (4 December 2026):** `npm test` — **74** passing tests (thirteen `lib/*.test.ts` files, including full `ALLOWED_EVENT_NAMES` coverage in `lib/events.test.ts`, the ten-step path in `lib/regression-path.test.ts`, and ML session grouping in `lib/review-log.test.ts`). Facilitated protocol: `docs/pilot/PILOT_001_REGRESSION.md` still ends at target leakage.
+**Verification baseline (4 December 2026):** `npm test` — **80** passing tests (thirteen `lib/*.test.ts` files, including full `ALLOWED_EVENT_NAMES` coverage in `lib/events.test.ts`, the ten-step path in `lib/regression-path.test.ts`, and ML session grouping in `lib/review-log.test.ts`). Facilitated protocol: `docs/pilot/PILOT_001_REGRESSION.md` still ends at target leakage.
 
 Complexity is S (a sitting or less), M (a few sittings), L (a new subsystem). Priority P0 blocks the cohort. P1 is the next learning gain. P2 waits on a gate.
 
@@ -19,7 +19,7 @@ Playable line, gradient-descent lab, bias unit with a graded step, two-input uni
 | P-01 | Product | Pilot ask script | The cohort has a script | P0 | None | S | `docs/pilot/PILOT_ASK.md` | **Done** |
 | P-02 | Product | Score G1–G3 from pasted replies | Batch review is repeatable | P0 | P-01 | M | `docs/pilot/PILOT_SCORING.md` | **Done** |
 | T-00 | Testing | Event allowlist regression | Allowlist cannot drift from tests | P0 | A-01 | S | Every `ALLOWED_EVENT_NAMES` entry returns 204 | **Done** |
-| T-01 | Testing | Answer locks green for all unit `lib` suites | A copy change cannot drift the math | P0 | A-01 | S | `npm test` passes | **Done** (74 tests) |
+| T-01 | Testing | Answer locks green for all unit `lib` suites | A copy change cannot drift the math | P0 | A-01 | S | `npm test` passes | **Done** (80 tests) |
 | T-03 | Testing | GitHub Action on `main` | Regressions are caught before deploy | P1 | T-01 | S | `ci.yml` runs test, lint, build | **Done** |
 
 Production still does not persist `data/events.jsonl` on Vercel. P-01 script is ready to send; **the pilot has not been run or validated in this repo.**
