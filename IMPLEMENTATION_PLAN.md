@@ -20,7 +20,7 @@ Atlas has a **shippable regression learning path** (line → gradient descent �
 
 | ID | Work | Priority | Complexity | Acceptance |
 |---|---|---|---|---|
-| D-00 | Update `PRODUCT_ARCHITECTURE.md`, `PRODUCT_METRICS.md`, `EXECUTION_ROADMAP.md`, PRD gradient-descent row for: ML events allowlist, full regression track shipped, test count 67, retention off-run | P0 | S | No contradictory “rejects ML events” / “rate not built” / “seven-day bowl on run” |
+| D-00 | Update `PRODUCT_ARCHITECTURE.md`, `PRODUCT_METRICS.md`, `EXECUTION_ROADMAP.md`, PRD gradient-descent row for: ML events allowlist, full regression track shipped, test count 74, retention off-run | P0 | S | No contradictory “rejects ML events” / “rate not built” / “seven-day bowl on run” |
 | D-01 | Add `docs/pilot/PILOT_ASK.md` from roadmap P-01 (URL, reply sentence, one miss question) | P0 | S | File exists; linked from roadmap |
 | T-00 | Extend `lib/events.test.ts` to assert **all** names in `route.ts` `NAMES` (GD + ML), one rejection | P0 | S | Test fails if allowlist drifts |
 | T-01 | Optional: parametrized tests for `parse*` / `*Cleared` on one module, replicate pattern | P1 | S | Prevents scoring regressions |
@@ -50,7 +50,7 @@ Atlas has a **shippable regression learning path** (line → gradient descent �
 
 | ID | Work | Priority | Trigger | Complexity | Status |
 |---|---|---|---|---|---|
-| P-02 | Score G1–G3 from pasted `*Reply()` strings after each batch of five | P0 | Phase 1 invites | M | |
+| P-02 | Score G1–G3 from pasted `*Reply()` strings after each batch of five | P0 | Phase 1 invites | M | **Done** — `docs/pilot/PILOT_SCORING.md` |
 | P-03 | **G4 transfer item:** one unseen regression MCQ **not** in client bundle — deliver via email/form after sitting | P0 | ≥6 unit-1 finishers | M | **Done** — `GET /api/transfer` |
 | P-04 | G5: ask-back only until storage survives 7 days | P1 | Optional B-02 | S |
 | C-fix | If same distractor wins in replies, rewrite that question in `lib/*` + tests | P0 | Batch review | S–M |
@@ -91,11 +91,11 @@ Each unit follows the **definition of done** in `EXECUTION_ROADMAP.md`: locked t
 
 ## Suggested execution order (next commits)
 
-1. **D-00 + T-00** — zero learner-facing risk, stops false operational beliefs.  
-2. **D-01 + P-01** — unblocks cohort clock.  
-3. **F-02 + Q-01** — path clarity and GD content test parity.  
-4. **P-02 / batch review** — decide whether C-03 is warranted.  
-5. **C-03** baseline — first new `lib` module after gates.
+1. **P-01 sends** — ship five asks; file replies using `PILOT_SCORING.md`.  
+2. **Pilot 001 cohort** — facilitated path through `/classical/leak`; optional steps 9–10 on home.  
+3. **G4 batch** — send `G4_TRANSFER.md` after sittings; score transfer separately.  
+4. **C-fix only** — rewrite a station when the same distractor wins twice.  
+5. **Classification** — gated on G4 pass; no new regression units as compensation.
 
 ---
 
