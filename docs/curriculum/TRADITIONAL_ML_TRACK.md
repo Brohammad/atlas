@@ -148,6 +148,12 @@ F1 = 2 × precision × recall ÷ (precision + recall) on training. At T = 2: F1 
 
 Prerequisite we want: chapter 5. Outcome: the learner prefers F1 over a plain average when both precision and recall must hold.
 
+## Classification — chapter 7 — `/classical/sigmoid` — `lib/sigmoid.ts`
+
+Soft model P(1 | x) = σ(x − 3) with the same center as chapter 1. σ(0) = 0.5 at x = 3. At x = 4, P ≈ 0.73; at x = 2, P ≈ 0.27. Hard x ≥ 3 and soft ≥ 0.5 still agree on label 0 at x = 2.
+
+Prerequisite we want: chapter 6. Outcome: the learner reads a probability before rounding to a class.
+
 ## Per-lesson templates for unbuilt modules
 
 Not written. A full objective, misconception list, and activity for 130 lessons we will not teach this year would be fiction, and fiction in the curriculum is how the map grew fake lesson counts. When a module is allowed to open, its first unit gets a section of the same shape as "Next unit" before any component is created.
