@@ -2,7 +2,7 @@
 
 Inspected from the repo through the closed-form unit (November 2026). Stack actually in `package.json`: Next.js 16.4.6, React 19.3, TypeScript, Tailwind 4.3. The brief's FastAPI, Postgres, NumPy, scikit-learn, Plotly, and Pyodide are not installed. Do not add them to look like the brief.
 
-**Verification baseline (4 December 2026):** `npm test` — 74 passing tests. CI runs that suite on Node 22 (`.github/workflows/ci.yml`).
+**Verification baseline (4 December 2026):** `npm test` — 80 passing tests. CI runs that suite on Node 22 (`.github/workflows/ci.yml`).
 
 ## Shape
 
