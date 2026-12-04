@@ -79,7 +79,7 @@ data/          events.jsonl (local only, gitignored)
 | `POST /api/events` | `app/api/events/route.ts` | — | Anonymous event append |
 | `GET /api/transfer` | `app/api/transfer/route.ts` | — | G4 facilitator item (no answer in JSON) |
 
-**Build output:** 19 app routes; `/review` is Partial Prerender; `/api/events` is dynamic.
+**Build output:** 20 app routes (`/api/transfer` dynamic); `/review` is Partial Prerender; `/api/events` is dynamic.
 
 ### Intended learner path (documented)
 
@@ -262,7 +262,9 @@ Restricted expression language; `checkStepSource` (behavior) + numeric check aga
 | `review-log.test.ts` | ML session grouping |
 | `regression-path.test.ts` | Ten-step path + review continue |
 
-**Count:** 74 tests (December 2026 baseline).
+| `browser-log.test.ts` | Client event POST shape |
+
+**Count:** 80 tests (December 2026 baseline).
 
 ### Missing / unverified
 
@@ -270,8 +272,8 @@ Restricted expression language; `checkStepSource` (behavior) + numeric check aga
 |---|---|
 | Browser / E2E (Playwright, etc.) | **Missing** |
 | Component tests | **Missing** |
-| `browser-log` payload tests | **Missing** |
-| Run helpers (`parse*`, `*Reply`) | **Partial** (line, baseline, scale, closed covered in tests) |
+| `browser-log` payload tests | **Implemented** — `lib/browser-log.test.ts` |
+| Run helpers (`parse*`, `*Reply`) | **Implemented** (all regression `lib` suites) |
 | Full event allowlist regression test | **Implemented** |
 | CI configuration in repo | **Implemented** — `.github/workflows/ci.yml` |
 | Accessibility audit (390px) | **Unverified** (docs claim; not measured in this audit) |
@@ -295,8 +297,8 @@ Against `TRADITIONAL_ML_TRACK.md` “Not built” and `EXECUTION_ROADMAP.md` lat
 | Auth + server progress (B-02) | **Missing** | G5 / multi-device |
 | Lesson content engine / CMS | **Missing** | Hand-built `lib` modules by design |
 | Mastery model beyond per-unit clear | **Missing** | Design standard acknowledges limit |
-| G4 delivery channel (unpublished item) | **Missing** | Product gate |
-| Pilot script artifact (P-01) | **Partial** | Pilot paragraph in roadmap, not a separate script file |
+| G4 delivery channel (unpublished item) | **Implemented** | `GET /api/transfer` + `G4_TRANSFER.md` |
+| Pilot script artifact (P-01) | **Implemented** | `PILOT_ASK.md`, send checklist, batch log |
 | Enforced prerequisites / single front door (F-02) | **Partial** | Links exist; guards and home merge incomplete |
 
 ---
@@ -307,7 +309,7 @@ Against `TRADITIONAL_ML_TRACK.md` “Not built” and `EXECUTION_ROADMAP.md` lat
 |---|---|---|
 | A-01 ML events allowlist | To do | **Implemented** |
 | F-01 unit → next links | To do | **Implemented** |
-| P-01 pilot ask script | To do | **Partial** (roadmap note only) |
+| P-01 pilot ask script | To do | **Implemented** — `PILOT_ASK.md` + send checklist |
 | T-01 tests green | To do | **Implemented** (67 passing) |
 | F-02 one path from home | To do | **Implemented** (ten-step path + forward links) |
 | D-01 retention off run | To do | **Implemented** (UI); PRD table **stale** |
