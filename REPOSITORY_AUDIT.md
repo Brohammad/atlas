@@ -146,6 +146,10 @@ type Question = {
 | Two inputs | `two.ts` | 5 | 5 | — |
 | Residuals | `resid.ts` | 5 | 5 | — |
 | Learning rate | `rate.ts` | 5 | 3 | `lines`, `unseen` → `"pass"` / numeric runs |
+| Mean baseline | `baseline.ts` | 5 | 5 | Holdout vs mean |
+| Target leakage | `leak.ts` | 5 | 5 | Cheat vs honest column |
+| Feature scale | `scale.ts` | 5 | 5 | Raw vs scaled partials |
+| Closed form | `closed.ts` | 5 | 5 | Normal equations vs one step |
 
 ### Module inventory (partial)
 
