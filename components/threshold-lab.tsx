@@ -211,7 +211,7 @@ function Result({ run, onAgain }: { run: ThresholdRun; onAgain: () => void }) {
       </h1>
       <p className="mt-3 text-sm leading-6 text-muted">
         {misses.length === 0
-          ? "A threshold turns a score into a class. Lowering or raising it trades false positives against false negatives. Chapter 2 is not built yet."
+          ? "A threshold turns a score into a class. Lowering or raising it trades false positives against false negatives. Next: name those cells in a confusion matrix."
           : `Still open: ${misses.join(", ")}.`}
       </p>
       <section className="mt-6 rounded-2xl border border-line bg-plate p-4">
@@ -222,7 +222,10 @@ function Result({ run, onAgain }: { run: ThresholdRun; onAgain: () => void }) {
         </button>
       </section>
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/classical" className={primary}>
+        <Link href={misses.length === 0 ? "/classical/confusion" : "/classical"} className={misses.length === 0 ? primary : ghost}>
+          Confusion matrix
+        </Link>
+        <Link href="/classical" className={misses.length === 0 ? ghost : primary}>
           Back to the track
         </Link>
         <button className={ghost} type="button" onClick={onAgain}>
