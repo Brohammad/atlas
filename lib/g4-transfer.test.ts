@@ -16,8 +16,12 @@ describe("G4 transfer item", () => {
   it("does not expose the answer in the public payload", () => {
     const item = publicG4TransferItem();
     assert.equal(item.id, "g4-regression-holdout-001");
+    assert.equal(item.version, 1);
     assert.equal(item.options.length, 4);
     assert.equal("answer" in item, false);
+    assert.match(item.setup ?? "", /bias unit/);
     assert.equal(item.options.some((option) => option.id === G4_TRANSFER_ANSWER), true);
+    assert.equal(JSON.stringify(item).includes("sq-1"), true);
+    assert.equal(JSON.stringify(item).includes('"answer"'), false);
   });
 });
