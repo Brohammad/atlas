@@ -178,6 +178,12 @@ After chapter 10, w ≈ 1.10. Row probabilities move toward labels: p at (4, 1) 
 
 Prerequisite we want: chapter 10. Outcome: the learner re-totals log loss at the updated weight.
 
+## Classification — chapter 12 — `/classical/unseen-logloss` — `lib/unseen-logloss.ts`
+
+At w = 1.10, score chapter 5’s unseen table with σ(w(x − 3)). At (3, 1), logit 0 keeps p = 0.5 and loss ≈ 0.69. Unseen sum 1.03 exceeds training 0.78 at the same weight.
+
+Prerequisite we want: chapter 11. Outcome: the learner totals log loss on held-out classification rows after a training update.
+
 ## Per-lesson templates for unbuilt modules
 
 Not written. A full objective, misconception list, and activity for 130 lessons we will not teach this year would be fiction, and fiction in the curriculum is how the map grew fake lesson counts. When a module is allowed to open, its first unit gets a section of the same shape as "Next unit" before any component is created.
