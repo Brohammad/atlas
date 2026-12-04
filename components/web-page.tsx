@@ -89,9 +89,14 @@ export function WebPage() {
     <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       <header className="flex items-center justify-between gap-3">
         <p className="text-xs font-semibold tracking-[0.22em] text-copper">ATLAS</p>
-        <button className={cta} type="button" onClick={begin}>
-          {beginLabel}
-        </button>
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <Link href="/review" className={`${quiet} !min-h-9 px-4 text-xs`}>
+            Pilot log
+          </Link>
+          <button className={cta} type="button" onClick={begin}>
+            {beginLabel}
+          </button>
+        </div>
       </header>
 
       <div className="mt-12 grid items-start gap-10 lg:mt-16 lg:grid-cols-[1.1fr_0.9fr]">
