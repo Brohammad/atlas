@@ -22,9 +22,11 @@ export function firstOpenStep(finished: readonly boolean[]): number {
   return index === -1 ? REGRESSION_PATH_STEPS.length : index;
 }
 
-/** Where Begin should go. A finished path stays on the last unit. */
+export const REGRESSION_PATH_REVIEW_HREF = "/review";
+
+/** Where Begin should go. A finished path opens the local pilot log. */
 export function continueHref(finished: readonly boolean[]): string {
   const index = firstOpenStep(finished);
-  const step = REGRESSION_PATH_STEPS[Math.min(index, REGRESSION_PATH_STEPS.length - 1)];
-  return step?.href ?? "/beginner";
+  if (index >= REGRESSION_PATH_STEPS.length) return REGRESSION_PATH_REVIEW_HREF;
+  return REGRESSION_PATH_STEPS[index]?.href ?? "/beginner";
 }
