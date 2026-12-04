@@ -7,9 +7,12 @@ import {
   W2,
   partialFeature,
   predictTwo,
+  freshTwo,
+  parseTwo,
   twoLoss,
   twoPoints,
   twoQuestions,
+  twoReply,
 } from "./two.ts";
 import { descend } from "./classical.ts";
 
@@ -76,5 +79,14 @@ describe("two-input regression", () => {
       assert.equal(question.options.some((option) => option.id === question.answer), true);
       assert.equal(new Set(question.options.map((option) => option.id)).size, 4);
     }
+  });
+
+  it("round-trips two-input progress for facilitator paste", () => {
+    const run = freshTwo();
+    run.answers = twoQuestions.map((question) => question.answer);
+    run.completedAt = Date.now();
+    const parsed = parseTwo(JSON.stringify(run));
+    assert.ok(parsed);
+    assert.match(twoReply(parsed!), /cleared it/);
   });
 });
