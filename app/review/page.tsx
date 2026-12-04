@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { groupGradientSessions, groupMlSessions, type LabEvent } from "@/lib/review-log";
@@ -33,7 +34,12 @@ async function PilotTable() {
       <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
         Local record of anonymous lab events. Do not put this page on a public server without a
         lock. {sessions.length} session{sessions.length === 1 ? "" : "s"}. Production does not keep
-        this file.
+        this         file. Score pasted replies with <code className="text-xs">docs/pilot/PILOT_SCORING.md</code>. G4
+        transfer lives at{" "}
+        <Link href="/api/transfer" className="text-ink underline-offset-2 hover:underline">
+          /api/transfer
+        </Link>{" "}
+        and in <code className="text-xs">docs/pilot/G4_TRANSFER.md</code>.
       </p>
       <h2 className="mt-8 text-xs font-semibold tracking-[0.14em] text-copper uppercase">Gradient descent</h2>
       <div className="mt-3 overflow-x-auto border border-line">
