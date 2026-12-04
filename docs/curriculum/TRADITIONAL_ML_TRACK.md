@@ -172,6 +172,12 @@ Model P(1 | x) = σ(w(x − 3)). Per-row ∂L/∂w = (p − y)(x − 3). At (4, 
 
 Prerequisite we want: chapter 9. Outcome: the learner takes one descent step on w using the log-loss gradient.
 
+## Classification — chapter 11 — `/classical/log-after` — `lib/log-after.ts`
+
+After chapter 10, w ≈ 1.10. Row probabilities move toward labels: p at (4, 1) is 0.75; (2, 0) loss is 0.29. Training sum 0.78 vs 0.88 at w = 1 — drop 0.10. The learner verifies that descent lowered the objective, not just the gradient.
+
+Prerequisite we want: chapter 10. Outcome: the learner re-totals log loss at the updated weight.
+
 ## Per-lesson templates for unbuilt modules
 
 Not written. A full objective, misconception list, and activity for 130 lessons we will not teach this year would be fiction, and fiction in the curriculum is how the map grew fake lesson counts. When a module is allowed to open, its first unit gets a section of the same shape as "Next unit" before any component is created.
