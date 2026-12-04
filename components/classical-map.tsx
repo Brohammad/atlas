@@ -48,6 +48,13 @@ import {
   type LogLossRun,
 } from "@/lib/log-loss";
 import {
+  LOGSTEP_KEY,
+  logStepCleared,
+  logStepStations,
+  parseLogStep,
+  type LogStepRun,
+} from "@/lib/log-step";
+import {
   TRAINLOGLOSS_KEY,
   parseTrainLogLoss,
   trainLogLossCleared,
@@ -132,6 +139,9 @@ export function ClassicalMap() {
   const trainLogLossOpen =
     trainLogLoss !== null &&
     (trainLogLoss.answers.length > 0 || trainLogLoss.choice !== null || trainLogLoss.completedAt != null);
+  const logStep = pathname === "/classical" ? readLogStep() : null;
+  const logStepOpen =
+    logStep !== null && (logStep.answers.length > 0 || logStep.choice !== null || logStep.completedAt != null);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -145,7 +155,7 @@ export function ClassicalMap() {
         Implement the model. Do not call fit.
       </h1>
       <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted">
-        Regression has eight units. Nine classification chapters are open below. Other modules are named, not built.
+        Regression has eight units. Ten classification chapters are open below. Other modules are named, not built.
       </p>
       <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
         Fit a line and the gradient descent lab come first. They are not on this list. The eight units
@@ -318,7 +328,7 @@ export function ClassicalMap() {
         />
       </div>
       <h2 className="mt-12 text-xs font-semibold tracking-[0.14em] text-copper uppercase">Classification</h2>
-      <p className="mt-2 max-w-xl text-sm leading-6 text-muted">Chapters ship one at a time. Nine are playable.</p>
+      <p className="mt-2 max-w-xl text-sm leading-6 text-muted">Chapters ship one at a time. Ten are playable.</p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <UnitCard
           kicker="Chapter 1"
@@ -491,6 +501,25 @@ export function ClassicalMap() {
               : undefined
           }
         />
+        <UnitCard
+          kicker="Chapter 10"
+          title="One log loss step"
+          body={
+            logStepOpen && logStep
+              ? `${logStepCleared(logStep)} of ${logStepStations.length} cleared.`
+              : "One descent step on w for σ(w(x − 3)); training ∂L/∂w ≈ −1.01 at w = 1."
+          }
+          action={logStepOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/log-step")}
+          onReset={
+            logStepOpen
+              ? () => {
+                  sessionStorage.removeItem(LOGSTEP_KEY);
+                  router.push("/classical/log-step");
+                }
+              : undefined
+          }
+        />
       </div>
       <h2 className="mt-12 text-xs font-semibold tracking-[0.14em] text-muted uppercase">Not open</h2>
       <ul className="mt-4 divide-y divide-line border-y border-line">
@@ -600,6 +629,14 @@ function readLogLoss(): LogLossRun | null {
 function readTrainLogLoss(): TrainLogLossRun | null {
   try {
     return parseTrainLogLoss(sessionStorage.getItem(TRAINLOGLOSS_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readLogStep(): LogStepRun | null {
+  try {
+    return parseLogStep(sessionStorage.getItem(LOGSTEP_KEY));
   } catch {
     return null;
   }
