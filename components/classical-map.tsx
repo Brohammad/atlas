@@ -19,12 +19,27 @@ import { RATE_KEY, parseRate, rateCleared, rateStations, type RateRun } from "@/
 import { RESID_KEY, parseResid, residCleared, residStations, type ResidRun } from "@/lib/resid";
 import { TWO_KEY, parseTwo, twoCleared, twoStations, type TwoRun } from "@/lib/two";
 import {
+  ACCURACY_KEY,
+  accuracyCleared,
+  accuracyStations,
+  parseAccuracy,
+  type AccuracyRun,
+} from "@/lib/accuracy";
+import {
   CONFUSION_KEY,
   confusionCleared,
   confusionStations,
   parseConfusion,
   type ConfusionRun,
 } from "@/lib/confusion";
+import {
+  PRECISION_KEY,
+  parsePrecision,
+  precisionCleared,
+  precisionStations,
+  type PrecisionRun,
+} from "@/lib/precision";
+import { UNSEEN_KEY, parseUnseen, unseenCleared, unseenStations, type UnseenRun } from "@/lib/unseen";
 import {
   THRESHOLD_KEY,
   parseThreshold,
@@ -78,6 +93,17 @@ export function ClassicalMap() {
   const confusionOpen =
     confusion !== null &&
     (confusion.answers.length > 0 || confusion.choice !== null || confusion.completedAt != null);
+  const accuracy = pathname === "/classical" ? readAccuracy() : null;
+  const accuracyOpen =
+    accuracy !== null &&
+    (accuracy.answers.length > 0 || accuracy.choice !== null || accuracy.completedAt != null);
+  const precision = pathname === "/classical" ? readPrecision() : null;
+  const precisionOpen =
+    precision !== null &&
+    (precision.answers.length > 0 || precision.choice !== null || precision.completedAt != null);
+  const unseen = pathname === "/classical" ? readUnseen() : null;
+  const unseenOpen =
+    unseen !== null && (unseen.answers.length > 0 || unseen.choice !== null || unseen.completedAt != null);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -91,7 +117,7 @@ export function ClassicalMap() {
         Implement the model. Do not call fit.
       </h1>
       <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted">
-        Regression has eight units. Classification chapter 1, a threshold rule, is open below. Other modules are named, not built.
+        Regression has eight units. Five classification chapters are open below. Other modules are named, not built.
       </p>
       <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
         Fit a line and the gradient descent lab come first. They are not on this list. The eight units
@@ -264,7 +290,7 @@ export function ClassicalMap() {
         />
       </div>
       <h2 className="mt-12 text-xs font-semibold tracking-[0.14em] text-copper uppercase">Classification</h2>
-      <p className="mt-2 max-w-xl text-sm leading-6 text-muted">Chapters ship one at a time. Two are playable.</p>
+      <p className="mt-2 max-w-xl text-sm leading-6 text-muted">Chapters ship one at a time. Five are playable.</p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <UnitCard
           kicker="Chapter 1"
@@ -300,6 +326,63 @@ export function ClassicalMap() {
               ? () => {
                   sessionStorage.removeItem(CONFUSION_KEY);
                   router.push("/classical/confusion");
+                }
+              : undefined
+          }
+        />
+        <UnitCard
+          kicker="Chapter 3"
+          title="Accuracy vs cost"
+          body={
+            accuracyOpen && accuracy
+              ? `${accuracyCleared(accuracy)} of ${accuracyStations.length} cleared.`
+              : "Percent correct on training versus a skewed serve batch and the always-zero shortcut."
+          }
+          action={accuracyOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/accuracy")}
+          onReset={
+            accuracyOpen
+              ? () => {
+                  sessionStorage.removeItem(ACCURACY_KEY);
+                  router.push("/classical/accuracy");
+                }
+              : undefined
+          }
+        />
+        <UnitCard
+          kicker="Chapter 4"
+          title="Precision and recall"
+          body={
+            precisionOpen && precision
+              ? `${precisionCleared(precision)} of ${precisionStations.length} cleared.`
+              : "TP ÷ (TP + FP) and TP ÷ (TP + FN) at T = 2 and T = 5 on training."
+          }
+          action={precisionOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/precision")}
+          onReset={
+            precisionOpen
+              ? () => {
+                  sessionStorage.removeItem(PRECISION_KEY);
+                  router.push("/classical/precision");
+                }
+              : undefined
+          }
+        />
+        <UnitCard
+          kicker="Chapter 5"
+          title="Unseen threshold"
+          body={
+            unseenOpen && unseen
+              ? `${unseenCleared(unseen)} of ${unseenStations.length} cleared.`
+              : "Pick a cutoff on a new scoring table — not the chapter 1 training points."
+          }
+          action={unseenOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/unseen")}
+          onReset={
+            unseenOpen
+              ? () => {
+                  sessionStorage.removeItem(UNSEEN_KEY);
+                  router.push("/classical/unseen");
                 }
               : undefined
           }
@@ -357,6 +440,30 @@ function UnitCard({
 function readConfusion(): ConfusionRun | null {
   try {
     return parseConfusion(sessionStorage.getItem(CONFUSION_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readAccuracy(): AccuracyRun | null {
+  try {
+    return parseAccuracy(sessionStorage.getItem(ACCURACY_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readPrecision(): PrecisionRun | null {
+  try {
+    return parsePrecision(sessionStorage.getItem(PRECISION_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readUnseen(): UnseenRun | null {
+  try {
+    return parseUnseen(sessionStorage.getItem(UNSEEN_KEY));
   } catch {
     return null;
   }
