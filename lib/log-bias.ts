@@ -9,6 +9,7 @@ export const LOGBIAS_KEY = "atlas.logbias.v1";
 export const WORKED_BIAS_W = 1;
 export const WORKED_BIAS = 1;
 
+/** z = w(x − T) + b. At x = T the weight term vanishes and z = b. */
 export function logitWithBias(x: number, weight: number = WORKED_BIAS_W, bias: number = WORKED_BIAS): number {
   return weight * (x - WORKED_THRESHOLD) + bias;
 }
