@@ -232,6 +232,18 @@ At w ≈ 1.13, b ≈ 0.94 the training sum of rounded losses is 1.00, below the 
 
 Prerequisite we want: chapter 19. Outcome: the learner sees that moving w improves training without moving the cutoff row past the bias-only result.
 
+## Classification — chapter 21 — `/classical/joint-again` — `lib/joint-again.ts`
+
+Recompute at w = 1.13, b = 0.94. Training ∂L/∂b ≈ 0.51 and ∂L/∂w ≈ −1.06. The next step lands at b ≈ 0.89 and w ≈ 1.24. Unseen (3, 1) has ∂L/∂b ≈ −0.28, so that row wants b up, but the training sum still pulls b down.
+
+Prerequisite we want: chapter 20. Outcome: the learner recomputes both gradients and sees a held-out row lose to the training sum.
+
+## Classification — chapter 22 — `/classical/joint-score` — `lib/joint-score.ts`
+
+At w ≈ 1.24, b ≈ 0.89 the training sum is 0.87 (drop 0.13 from 1.00). Unseen (3, 1) rises from 0.33 to 0.34 because b fell and the logit at x = 3 is b.
+
+Prerequisite we want: chapter 21. Outcome: the learner checks that another training step can tax the cutoff row again.
+
 ## Per-lesson templates for unbuilt modules
 
 Not written. A full objective, misconception list, and activity for 130 lessons we will not teach this year would be fiction, and fiction in the curriculum is how the map grew fake lesson counts. When a module is allowed to open, its first unit gets a section of the same shape as "Next unit" before any component is created.
