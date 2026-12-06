@@ -22,6 +22,8 @@ export const CLASSIFICATION_PATH_STEPS: ClassificationPathStep[] = [
   { href: "/classical/bias-after", label: "Loss after bias" },
   { href: "/classical/joint-step", label: "One joint step" },
   { href: "/classical/joint-after", label: "Loss after joint step" },
+  { href: "/classical/joint-again", label: "Second joint step" },
+  { href: "/classical/joint-score", label: "Score the second step" },
 ];
 
 export function firstClassificationStep(finished: readonly boolean[]): number {
