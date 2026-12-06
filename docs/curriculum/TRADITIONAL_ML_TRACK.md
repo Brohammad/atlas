@@ -202,6 +202,24 @@ Model P(1 | x) = σ(w(x − 3) + b) with w = 1 and b = 1. At (3, 1), p ≈ 0.73 
 
 Prerequisite we want: chapter 14. Outcome: the learner uses a bias to move probability at the old cutoff.
 
+## Classification — chapter 16 — `/classical/bias-grad` — `lib/bias-grad.ts`
+
+∂L/∂b = p − y because ∂z/∂b = 1. At w = 1, b = 1: (3, 1) is about −0.27, while ∂L/∂w is 0 there. (2, 0) is 0.50, so a descent step on that row alone would decrease b.
+
+Prerequisite we want: chapter 15. Outcome: the learner separates the bias partial from the slope partial.
+
+## Classification — chapter 17 — `/classical/bias-step` — `lib/bias-step.ts`
+
+Training ∂L/∂b at b = 1 is about 0.60. The y = 0 rows dominate. One step with η = 0.1 and w held at 1 lands at b ≈ 0.94.
+
+Prerequisite we want: chapter 16. Outcome: the learner updates only the bias from the training gradient.
+
+## Classification — chapter 18 — `/classical/bias-after` — `lib/bias-after.ts`
+
+Rounded training losses go from 1.18 at b = 1 to 1.16 at b = 0.94 (drop 0.02). Unseen (3, 1) rises from 0.31 to 0.33 because the lower bias lowers p at x = 3.
+
+Prerequisite we want: chapter 17. Outcome: the learner checks that a training bias step can tax a held-out positive on the old cutoff.
+
 ## Per-lesson templates for unbuilt modules
 
 Not written. A full objective, misconception list, and activity for 130 lessons we will not teach this year would be fiction, and fiction in the curriculum is how the map grew fake lesson counts. When a module is allowed to open, its first unit gets a section of the same shape as "Next unit" before any component is created.
