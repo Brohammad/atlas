@@ -196,6 +196,12 @@ From w = 1.10, training ∂L/∂w ≈ −0.90. One more step with η = 0.1 lands
 
 Prerequisite we want: chapter 13. Outcome: the learner takes a second training-only descent step and notes diminishing gain plus the stuck cutoff row.
 
+## Classification — chapter 15 — `/classical/log-bias` — `lib/log-bias.ts`
+
+Model P(1 | x) = σ(w(x − 3) + b) with w = 1 and b = 1. At (3, 1), p ≈ 0.73 and loss ≈ 0.31 (was 0.69 at b = 0). p = 0.5 moves to x = 2, where (2, 0) now pays ≈ 0.69. Bias shifts the soft cutoff; slope alone cannot.
+
+Prerequisite we want: chapter 14. Outcome: the learner uses a bias to move probability at the old cutoff.
+
 ## Per-lesson templates for unbuilt modules
 
 Not written. A full objective, misconception list, and activity for 130 lessons we will not teach this year would be fiction, and fiction in the curriculum is how the map grew fake lesson counts. When a module is allowed to open, its first unit gets a section of the same shape as "Next unit" before any component is created.
