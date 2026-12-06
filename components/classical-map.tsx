@@ -162,6 +162,27 @@ import {
   type WithStepRun,
 } from "@/lib/with-step";
 import {
+  FLIPCOUNT_KEY,
+  flipCountCleared,
+  flipCountStations,
+  parseFlipCount,
+  type FlipCountRun,
+} from "@/lib/flip-count";
+import {
+  FLIPSTEP_KEY,
+  flipStepCleared,
+  flipStepStations,
+  parseFlipStep,
+  type FlipStepRun,
+} from "@/lib/flip-step";
+import {
+  FLIPSCORE_KEY,
+  flipScoreCleared,
+  flipScoreStations,
+  parseFlipScore,
+  type FlipScoreRun,
+} from "@/lib/flip-score";
+import {
   THRESHOLD_KEY,
   parseThreshold,
   thresholdCleared,
@@ -291,6 +312,16 @@ export function ClassicalMap() {
   const withStep = pathname === "/classical" ? readWithStep() : null;
   const withStepOpen =
     withStep !== null && (withStep.answers.length > 0 || withStep.choice !== null || withStep.completedAt != null);
+  const flipCount = pathname === "/classical" ? readFlipCount() : null;
+  const flipCountOpen =
+    flipCount !== null && (flipCount.answers.length > 0 || flipCount.choice !== null || flipCount.completedAt != null);
+  const flipStep = pathname === "/classical" ? readFlipStep() : null;
+  const flipStepOpen =
+    flipStep !== null && (flipStep.answers.length > 0 || flipStep.choice !== null || flipStep.completedAt != null);
+  const flipScore = pathname === "/classical" ? readFlipScore() : null;
+  const flipScoreOpen =
+    flipScore !== null &&
+    (flipScore.answers.length > 0 || flipScore.choice !== null || flipScore.completedAt != null);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -304,7 +335,7 @@ export function ClassicalMap() {
         Implement the model. Do not call fit.
       </h1>
       <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted">
-        Regression has eight units. Twenty-four classification chapters are open below. Other modules are named, not built.
+        Regression has eight units. Twenty-seven classification chapters are open below. Other modules are named, not built.
       </p>
       <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
         Fit a line and the gradient descent lab come first. They are not on this list. The eight units
@@ -935,6 +966,63 @@ export function ClassicalMap() {
               : undefined
           }
         />
+        <UnitCard
+          kicker="Chapter 25"
+          title="Copies that flip"
+          body={
+            flipCountOpen && flipCount
+              ? `${flipCountCleared(flipCount)} of ${flipCountStations.length} cleared.`
+              : "Two copies of (3, 1) make ∂L/∂b = −0.05. One copy leaves it positive."
+          }
+          action={flipCountOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/flip-count")}
+          onReset={
+            flipCountOpen
+              ? () => {
+                  sessionStorage.removeItem(FLIPCOUNT_KEY);
+                  router.push("/classical/flip-count");
+                }
+              : undefined
+          }
+        />
+        <UnitCard
+          kicker="Chapter 26"
+          title="Step on three copies"
+          body={
+            flipStepOpen && flipStep
+              ? `${flipStepCleared(flipStep)} of ${flipStepStations.length} cleared.`
+              : "Three copies make ∂L/∂b = −0.33, so b rises from 0.94 to 0.97."
+          }
+          action={flipStepOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/flip-step")}
+          onReset={
+            flipStepOpen
+              ? () => {
+                  sessionStorage.removeItem(FLIPSTEP_KEY);
+                  router.push("/classical/flip-step");
+                }
+              : undefined
+          }
+        />
+        <UnitCard
+          kicker="Chapter 27"
+          title="Score three copies"
+          body={
+            flipScoreOpen && flipScore
+              ? `${flipScoreCleared(flipScore)} of ${flipScoreStations.length} cleared.`
+              : "Training loss rises 1.00 to 1.03. The cutoff row falls 0.33 to 0.31."
+          }
+          action={flipScoreOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/flip-score")}
+          onReset={
+            flipScoreOpen
+              ? () => {
+                  sessionStorage.removeItem(FLIPSCORE_KEY);
+                  router.push("/classical/flip-score");
+                }
+              : undefined
+          }
+        />
       </div>
       <h2 className="mt-12 text-xs font-semibold tracking-[0.14em] text-muted uppercase">Not open</h2>
       <ul className="mt-4 divide-y divide-line border-y border-line">
@@ -1164,6 +1252,30 @@ function readWithRow(): WithRowRun | null {
 function readWithStep(): WithStepRun | null {
   try {
     return parseWithStep(sessionStorage.getItem(WITHSTEP_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readFlipCount(): FlipCountRun | null {
+  try {
+    return parseFlipCount(sessionStorage.getItem(FLIPCOUNT_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readFlipStep(): FlipStepRun | null {
+  try {
+    return parseFlipStep(sessionStorage.getItem(FLIPSTEP_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readFlipScore(): FlipScoreRun | null {
+  try {
+    return parseFlipScore(sessionStorage.getItem(FLIPSCORE_KEY));
   } catch {
     return null;
   }
