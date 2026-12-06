@@ -36,6 +36,7 @@ export const ML_PREFIXES = [
   "unseenlogloss",
   "unseengrad",
   "logsecond",
+  "logbias",
 ] as const;
 
 export type MlPrefix = (typeof ML_PREFIXES)[number];
