@@ -40,6 +40,8 @@ export const ML_PREFIXES = [
   "biasgrad",
   "biasstep",
   "biasafter",
+  "jointstep",
+  "jointafter",
 ] as const;
 
 export type MlPrefix = (typeof ML_PREFIXES)[number];

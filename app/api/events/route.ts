@@ -74,6 +74,10 @@ export const ALLOWED_EVENT_NAMES = [
   "biasstep_answer",
   "biasafter_started",
   "biasafter_answer",
+  "jointstep_started",
+  "jointstep_answer",
+  "jointafter_started",
+  "jointafter_answer",
 ] as const;
 
 const NAMES = new Set<string>(ALLOWED_EVENT_NAMES);
