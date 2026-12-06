@@ -244,6 +244,18 @@ At w ≈ 1.24, b ≈ 0.89 the training sum is 0.87 (drop 0.13 from 1.00). Unseen
 
 Prerequisite we want: chapter 21. Outcome: the learner checks that another training step can tax the cutoff row again.
 
+## Classification — chapter 23 — `/classical/with-row` — `lib/with-row.ts`
+
+At w = 1.13, b = 0.94, add the cutoff row to the bias gradient. 0.51 + (−0.28) = 0.23. The total stays positive and is smaller than the training-only gradient. (3, 1) is inside the sum and still does not set the sign.
+
+Prerequisite we want: chapter 22. Outcome: the learner puts the held-out cutoff row into ∂L/∂b.
+
+## Classification — chapter 24 — `/classical/with-step` — `lib/with-step.ts`
+
+w stays 1.13. One step on the combined gradient lands at b ≈ 0.92, above the training-only 0.89. Cutoff loss stays 0.33 instead of rising to 0.34. Training loss stays 1.00 instead of falling to 0.97.
+
+Prerequisite we want: chapter 23. Outcome: the learner sees the shorter step that comes from counting the cutoff row.
+
 ## Per-lesson templates for unbuilt modules
 
 Not written. A full objective, misconception list, and activity for 130 lessons we will not teach this year would be fiction, and fiction in the curriculum is how the map grew fake lesson counts. When a module is allowed to open, its first unit gets a section of the same shape as "Next unit" before any component is created.
