@@ -120,6 +120,20 @@ import {
   type BiasAfterRun,
 } from "@/lib/bias-after";
 import {
+  JOINTSTEP_KEY,
+  jointStepCleared,
+  jointStepStations,
+  parseJointStep,
+  type JointStepRun,
+} from "@/lib/joint-step";
+import {
+  JOINTAFTER_KEY,
+  jointAfterCleared,
+  jointAfterStations,
+  parseJointAfter,
+  type JointAfterRun,
+} from "@/lib/joint-after";
+import {
   THRESHOLD_KEY,
   parseThreshold,
   thresholdCleared,
@@ -227,6 +241,14 @@ export function ClassicalMap() {
   const biasAfterOpen =
     biasAfter !== null &&
     (biasAfter.answers.length > 0 || biasAfter.choice !== null || biasAfter.completedAt != null);
+  const jointStep = pathname === "/classical" ? readJointStep() : null;
+  const jointStepOpen =
+    jointStep !== null &&
+    (jointStep.answers.length > 0 || jointStep.choice !== null || jointStep.completedAt != null);
+  const jointAfter = pathname === "/classical" ? readJointAfter() : null;
+  const jointAfterOpen =
+    jointAfter !== null &&
+    (jointAfter.answers.length > 0 || jointAfter.choice !== null || jointAfter.completedAt != null);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -240,7 +262,7 @@ export function ClassicalMap() {
         Implement the model. Do not call fit.
       </h1>
       <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted">
-        Regression has eight units. Eighteen classification chapters are open below. Other modules are named, not built.
+        Regression has eight units. Twenty classification chapters are open below. Other modules are named, not built.
       </p>
       <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
         Fit a line and the gradient descent lab come first. They are not on this list. The eight units
@@ -757,6 +779,44 @@ export function ClassicalMap() {
               : undefined
           }
         />
+        <UnitCard
+          kicker="Chapter 19"
+          title="One joint step"
+          body={
+            jointStepOpen && jointStep
+              ? `${jointStepCleared(jointStep)} of ${jointStepStations.length} cleared.`
+              : "Step w and b from the same point: ∂L/∂w ≈ −1.25, ∂L/∂b ≈ 0.60 → w = 1.13, b = 0.94."
+          }
+          action={jointStepOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/joint-step")}
+          onReset={
+            jointStepOpen
+              ? () => {
+                  sessionStorage.removeItem(JOINTSTEP_KEY);
+                  router.push("/classical/joint-step");
+                }
+              : undefined
+          }
+        />
+        <UnitCard
+          kicker="Chapter 20"
+          title="Loss after joint step"
+          body={
+            jointAfterOpen && jointAfter
+              ? `${jointAfterCleared(jointAfter)} of ${jointAfterStations.length} cleared.`
+              : "Training sum falls to 1.00. Cutoff row stays 0.33 because the logit there is b."
+          }
+          action={jointAfterOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/joint-after")}
+          onReset={
+            jointAfterOpen
+              ? () => {
+                  sessionStorage.removeItem(JOINTAFTER_KEY);
+                  router.push("/classical/joint-after");
+                }
+              : undefined
+          }
+        />
       </div>
       <h2 className="mt-12 text-xs font-semibold tracking-[0.14em] text-muted uppercase">Not open</h2>
       <ul className="mt-4 divide-y divide-line border-y border-line">
@@ -938,6 +998,22 @@ function readBiasStep(): BiasStepRun | null {
 function readBiasAfter(): BiasAfterRun | null {
   try {
     return parseBiasAfter(sessionStorage.getItem(BIASAFTER_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readJointStep(): JointStepRun | null {
+  try {
+    return parseJointStep(sessionStorage.getItem(JOINTSTEP_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readJointAfter(): JointAfterRun | null {
+  try {
+    return parseJointAfter(sessionStorage.getItem(JOINTAFTER_KEY));
   } catch {
     return null;
   }

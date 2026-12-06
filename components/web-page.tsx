@@ -26,6 +26,8 @@ import { F1_KEY, parseF1 } from "@/lib/f1";
 import { LOGLOSS_KEY, parseLogLoss } from "@/lib/log-loss";
 import { LOGAFTER_KEY, parseLogAfter } from "@/lib/log-after";
 import { BIASAFTER_KEY, parseBiasAfter } from "@/lib/bias-after";
+import { JOINTAFTER_KEY, parseJointAfter } from "@/lib/joint-after";
+import { JOINTSTEP_KEY, parseJointStep } from "@/lib/joint-step";
 import { BIASGRAD_KEY, parseBiasGrad } from "@/lib/bias-grad";
 import { BIASSTEP_KEY, parseBiasStep } from "@/lib/bias-step";
 import { LOGBIAS_KEY, parseLogBias } from "@/lib/log-bias";
@@ -108,6 +110,8 @@ export function WebPage() {
           readCompleted(BIASGRAD_KEY, parseBiasGrad),
           readCompleted(BIASSTEP_KEY, parseBiasStep),
           readCompleted(BIASAFTER_KEY, parseBiasAfter),
+          readCompleted(JOINTSTEP_KEY, parseJointStep),
+          readCompleted(JOINTAFTER_KEY, parseJointAfter),
         ]
       : CLASSIFICATION_PATH_STEPS.map(() => false);
   const classNext = firstClassificationStep(classificationFinished);
