@@ -34,6 +34,9 @@ import { WITHSTEP_KEY, parseWithStep } from "@/lib/with-step";
 import { FLIPCOUNT_KEY, parseFlipCount } from "@/lib/flip-count";
 import { FLIPSTEP_KEY, parseFlipStep } from "@/lib/flip-step";
 import { FLIPSCORE_KEY, parseFlipScore } from "@/lib/flip-score";
+import { STILLUP_KEY, parseStillUp } from "@/lib/still-up";
+import { FLATROW_KEY, parseFlatRow } from "@/lib/flat-row";
+import { CUTMOVES_KEY, parseCutMoves } from "@/lib/cut-moves";
 import { JOINTSTEP_KEY, parseJointStep } from "@/lib/joint-step";
 import { BIASGRAD_KEY, parseBiasGrad } from "@/lib/bias-grad";
 import { BIASSTEP_KEY, parseBiasStep } from "@/lib/bias-step";
@@ -126,6 +129,9 @@ export function WebPage() {
           readCompleted(FLIPCOUNT_KEY, parseFlipCount),
           readCompleted(FLIPSTEP_KEY, parseFlipStep),
           readCompleted(FLIPSCORE_KEY, parseFlipScore),
+          readCompleted(STILLUP_KEY, parseStillUp),
+          readCompleted(FLATROW_KEY, parseFlatRow),
+          readCompleted(CUTMOVES_KEY, parseCutMoves),
         ]
       : CLASSIFICATION_PATH_STEPS.map(() => false);
   const classNext = firstClassificationStep(classificationFinished);

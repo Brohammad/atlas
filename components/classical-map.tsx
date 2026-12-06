@@ -183,6 +183,27 @@ import {
   type FlipScoreRun,
 } from "@/lib/flip-score";
 import {
+  STILLUP_KEY,
+  parseStillUp,
+  stillUpCleared,
+  stillUpStations,
+  type StillUpRun,
+} from "@/lib/still-up";
+import {
+  FLATROW_KEY,
+  flatRowCleared,
+  flatRowStations,
+  parseFlatRow,
+  type FlatRowRun,
+} from "@/lib/flat-row";
+import {
+  CUTMOVES_KEY,
+  cutMovesCleared,
+  cutMovesStations,
+  parseCutMoves,
+  type CutMovesRun,
+} from "@/lib/cut-moves";
+import {
   THRESHOLD_KEY,
   parseThreshold,
   thresholdCleared,
@@ -322,6 +343,15 @@ export function ClassicalMap() {
   const flipScoreOpen =
     flipScore !== null &&
     (flipScore.answers.length > 0 || flipScore.choice !== null || flipScore.completedAt != null);
+  const stillUp = pathname === "/classical" ? readStillUp() : null;
+  const stillUpOpen =
+    stillUp !== null && (stillUp.answers.length > 0 || stillUp.choice !== null || stillUp.completedAt != null);
+  const flatRow = pathname === "/classical" ? readFlatRow() : null;
+  const flatRowOpen =
+    flatRow !== null && (flatRow.answers.length > 0 || flatRow.choice !== null || flatRow.completedAt != null);
+  const cutMoves = pathname === "/classical" ? readCutMoves() : null;
+  const cutMovesOpen =
+    cutMoves !== null && (cutMoves.answers.length > 0 || cutMoves.choice !== null || cutMoves.completedAt != null);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -335,7 +365,7 @@ export function ClassicalMap() {
         Implement the model. Do not call fit.
       </h1>
       <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted">
-        Regression has eight units. Twenty-seven classification chapters are open below. Other modules are named, not built.
+        Regression has eight units. Thirty classification chapters are open below. Other modules are named, not built.
       </p>
       <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
         Fit a line and the gradient descent lab come first. They are not on this list. The eight units
@@ -1023,6 +1053,63 @@ export function ClassicalMap() {
               : undefined
           }
         />
+        <UnitCard
+          kicker="Chapter 28"
+          title="Still raising b"
+          body={
+            stillUpOpen && stillUp
+              ? `${stillUpCleared(stillUp)} of ${stillUpStations.length} cleared.`
+              : "At b = 0.97 the three-copy gradient is still −0.30, so b rises to 1.00."
+          }
+          action={stillUpOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/still-up")}
+          onReset={
+            stillUpOpen
+              ? () => {
+                  sessionStorage.removeItem(STILLUP_KEY);
+                  router.push("/classical/still-up");
+                }
+              : undefined
+          }
+        />
+        <UnitCard
+          kicker="Chapter 29"
+          title="Cutoff stays flat"
+          body={
+            flatRowOpen && flatRow
+              ? `${flatRowCleared(flatRow)} of ${flatRowStations.length} cleared.`
+              : "Training loss rises 1.03 to 1.04. The cutoff loss stays 0.31 because p stays 0.73."
+          }
+          action={flatRowOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/flat-row")}
+          onReset={
+            flatRowOpen
+              ? () => {
+                  sessionStorage.removeItem(FLATROW_KEY);
+                  router.push("/classical/flat-row");
+                }
+              : undefined
+          }
+        />
+        <UnitCard
+          kicker="Chapter 30"
+          title="The cutoff moves"
+          body={
+            cutMovesOpen && cutMoves
+              ? `${cutMovesCleared(cutMoves)} of ${cutMovesStations.length} cleared.`
+              : "b rises to 1.03. Cutoff loss falls 0.31 to 0.30. Training loss rises 1.04 to 1.06."
+          }
+          action={cutMovesOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/cut-moves")}
+          onReset={
+            cutMovesOpen
+              ? () => {
+                  sessionStorage.removeItem(CUTMOVES_KEY);
+                  router.push("/classical/cut-moves");
+                }
+              : undefined
+          }
+        />
       </div>
       <h2 className="mt-12 text-xs font-semibold tracking-[0.14em] text-muted uppercase">Not open</h2>
       <ul className="mt-4 divide-y divide-line border-y border-line">
@@ -1276,6 +1363,30 @@ function readFlipStep(): FlipStepRun | null {
 function readFlipScore(): FlipScoreRun | null {
   try {
     return parseFlipScore(sessionStorage.getItem(FLIPSCORE_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readStillUp(): StillUpRun | null {
+  try {
+    return parseStillUp(sessionStorage.getItem(STILLUP_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readFlatRow(): FlatRowRun | null {
+  try {
+    return parseFlatRow(sessionStorage.getItem(FLATROW_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readCutMoves(): CutMovesRun | null {
+  try {
+    return parseCutMoves(sessionStorage.getItem(CUTMOVES_KEY));
   } catch {
     return null;
   }
