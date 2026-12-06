@@ -134,6 +134,20 @@ import {
   type JointAfterRun,
 } from "@/lib/joint-after";
 import {
+  JOINTAGAIN_KEY,
+  jointAgainCleared,
+  jointAgainStations,
+  parseJointAgain,
+  type JointAgainRun,
+} from "@/lib/joint-again";
+import {
+  JOINTSCORE_KEY,
+  jointScoreCleared,
+  jointScoreStations,
+  parseJointScore,
+  type JointScoreRun,
+} from "@/lib/joint-score";
+import {
   THRESHOLD_KEY,
   parseThreshold,
   thresholdCleared,
@@ -249,6 +263,14 @@ export function ClassicalMap() {
   const jointAfterOpen =
     jointAfter !== null &&
     (jointAfter.answers.length > 0 || jointAfter.choice !== null || jointAfter.completedAt != null);
+  const jointAgain = pathname === "/classical" ? readJointAgain() : null;
+  const jointAgainOpen =
+    jointAgain !== null &&
+    (jointAgain.answers.length > 0 || jointAgain.choice !== null || jointAgain.completedAt != null);
+  const jointScore = pathname === "/classical" ? readJointScore() : null;
+  const jointScoreOpen =
+    jointScore !== null &&
+    (jointScore.answers.length > 0 || jointScore.choice !== null || jointScore.completedAt != null);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -262,7 +284,7 @@ export function ClassicalMap() {
         Implement the model. Do not call fit.
       </h1>
       <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted">
-        Regression has eight units. Twenty classification chapters are open below. Other modules are named, not built.
+        Regression has eight units. Twenty-two classification chapters are open below. Other modules are named, not built.
       </p>
       <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
         Fit a line and the gradient descent lab come first. They are not on this list. The eight units
@@ -817,6 +839,44 @@ export function ClassicalMap() {
               : undefined
           }
         />
+        <UnitCard
+          kicker="Chapter 21"
+          title="Second joint step"
+          body={
+            jointAgainOpen && jointAgain
+              ? `${jointAgainCleared(jointAgain)} of ${jointAgainStations.length} cleared.`
+              : "Recompute at w = 1.13, b = 0.94. ∂L/∂b ≈ 0.51 still lowers b, even though (3, 1) wants it up."
+          }
+          action={jointAgainOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/joint-again")}
+          onReset={
+            jointAgainOpen
+              ? () => {
+                  sessionStorage.removeItem(JOINTAGAIN_KEY);
+                  router.push("/classical/joint-again");
+                }
+              : undefined
+          }
+        />
+        <UnitCard
+          kicker="Chapter 22"
+          title="Score the second step"
+          body={
+            jointScoreOpen && jointScore
+              ? `${jointScoreCleared(jointScore)} of ${jointScoreStations.length} cleared.`
+              : "Training sum 1.00 → 0.87. Cutoff row 0.33 → 0.34 because b fell again."
+          }
+          action={jointScoreOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/joint-score")}
+          onReset={
+            jointScoreOpen
+              ? () => {
+                  sessionStorage.removeItem(JOINTSCORE_KEY);
+                  router.push("/classical/joint-score");
+                }
+              : undefined
+          }
+        />
       </div>
       <h2 className="mt-12 text-xs font-semibold tracking-[0.14em] text-muted uppercase">Not open</h2>
       <ul className="mt-4 divide-y divide-line border-y border-line">
@@ -1014,6 +1074,22 @@ function readJointStep(): JointStepRun | null {
 function readJointAfter(): JointAfterRun | null {
   try {
     return parseJointAfter(sessionStorage.getItem(JOINTAFTER_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readJointAgain(): JointAgainRun | null {
+  try {
+    return parseJointAgain(sessionStorage.getItem(JOINTAGAIN_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readJointScore(): JointScoreRun | null {
+  try {
+    return parseJointScore(sessionStorage.getItem(JOINTSCORE_KEY));
   } catch {
     return null;
   }
