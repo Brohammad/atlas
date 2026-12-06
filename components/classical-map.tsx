@@ -92,6 +92,13 @@ import {
   type LogSecondRun,
 } from "@/lib/log-second";
 import {
+  LOGBIAS_KEY,
+  logBiasCleared,
+  logBiasStations,
+  parseLogBias,
+  type LogBiasRun,
+} from "@/lib/log-bias";
+import {
   THRESHOLD_KEY,
   parseThreshold,
   thresholdCleared,
@@ -186,6 +193,9 @@ export function ClassicalMap() {
   const logSecondOpen =
     logSecond !== null &&
     (logSecond.answers.length > 0 || logSecond.choice !== null || logSecond.completedAt != null);
+  const logBias = pathname === "/classical" ? readLogBias() : null;
+  const logBiasOpen =
+    logBias !== null && (logBias.answers.length > 0 || logBias.choice !== null || logBias.completedAt != null);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -199,7 +209,7 @@ export function ClassicalMap() {
         Implement the model. Do not call fit.
       </h1>
       <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted">
-        Regression has eight units. Fourteen classification chapters are open below. Other modules are named, not built.
+        Regression has eight units. Fifteen classification chapters are open below. Other modules are named, not built.
       </p>
       <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
         Fit a line and the gradient descent lab come first. They are not on this list. The eight units
@@ -640,6 +650,25 @@ export function ClassicalMap() {
               : undefined
           }
         />
+        <UnitCard
+          kicker="Chapter 15"
+          title="A bias term"
+          body={
+            logBiasOpen && logBias
+              ? `${logBiasCleared(logBias)} of ${logBiasStations.length} cleared.`
+              : "σ(w(x − 3) + b) at w = 1, b = 1 moves (3, 1) to p = 0.73 and slides p = 0.5 to x = 2."
+          }
+          action={logBiasOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/log-bias")}
+          onReset={
+            logBiasOpen
+              ? () => {
+                  sessionStorage.removeItem(LOGBIAS_KEY);
+                  router.push("/classical/log-bias");
+                }
+              : undefined
+          }
+        />
       </div>
       <h2 className="mt-12 text-xs font-semibold tracking-[0.14em] text-muted uppercase">Not open</h2>
       <ul className="mt-4 divide-y divide-line border-y border-line">
@@ -789,6 +818,14 @@ function readUnseenGrad(): UnseenGradRun | null {
 function readLogSecond(): LogSecondRun | null {
   try {
     return parseLogSecond(sessionStorage.getItem(LOGSECOND_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readLogBias(): LogBiasRun | null {
+  try {
+    return parseLogBias(sessionStorage.getItem(LOGBIAS_KEY));
   } catch {
     return null;
   }

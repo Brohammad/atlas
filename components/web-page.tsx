@@ -25,6 +25,7 @@ import { THRESHOLD_KEY, parseThreshold } from "@/lib/threshold";
 import { F1_KEY, parseF1 } from "@/lib/f1";
 import { LOGLOSS_KEY, parseLogLoss } from "@/lib/log-loss";
 import { LOGAFTER_KEY, parseLogAfter } from "@/lib/log-after";
+import { LOGBIAS_KEY, parseLogBias } from "@/lib/log-bias";
 import { LOGSECOND_KEY, parseLogSecond } from "@/lib/log-second";
 import { LOGSTEP_KEY, parseLogStep } from "@/lib/log-step";
 import { TRAINLOGLOSS_KEY, parseTrainLogLoss } from "@/lib/train-logloss";
@@ -100,6 +101,7 @@ export function WebPage() {
           readCompleted(UNSEENLOGLOSS_KEY, parseUnseenLogLoss),
           readCompleted(UNSEENGRAD_KEY, parseUnseenGrad),
           readCompleted(LOGSECOND_KEY, parseLogSecond),
+          readCompleted(LOGBIAS_KEY, parseLogBias),
         ]
       : CLASSIFICATION_PATH_STEPS.map(() => false);
   const classNext = firstClassificationStep(classificationFinished);
