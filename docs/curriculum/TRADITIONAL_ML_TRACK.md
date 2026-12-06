@@ -220,6 +220,18 @@ Rounded training losses go from 1.18 at b = 1 to 1.16 at b = 0.94 (drop 0.02). U
 
 Prerequisite we want: chapter 17. Outcome: the learner checks that a training bias step can tax a held-out positive on the old cutoff.
 
+## Classification — chapter 19 — `/classical/joint-step` — `lib/joint-step.ts`
+
+From w = 1, b = 1, take both gradients before either update. Training ∂L/∂w ≈ −1.25 and ∂L/∂b ≈ 0.60. One step with η = 0.1 lands at w ≈ 1.13 and b ≈ 0.94. b matches the bias-only step because the partials are not recomputed in between.
+
+Prerequisite we want: chapter 18. Outcome: the learner steps slope and bias from the same point.
+
+## Classification — chapter 20 — `/classical/joint-after` — `lib/joint-after.ts`
+
+At w ≈ 1.13, b ≈ 0.94 the training sum of rounded losses is 1.00, below the bias-only 1.16. Unseen (3, 1) stays at 0.33 because the logit there is b. Unseen total is 0.94.
+
+Prerequisite we want: chapter 19. Outcome: the learner sees that moving w improves training without moving the cutoff row past the bias-only result.
+
 ## Per-lesson templates for unbuilt modules
 
 Not written. A full objective, misconception list, and activity for 130 lessons we will not teach this year would be fiction, and fiction in the curriculum is how the map grew fake lesson counts. When a module is allowed to open, its first unit gets a section of the same shape as "Next unit" before any component is created.
