@@ -26,6 +26,9 @@ export const CLASSIFICATION_PATH_STEPS: ClassificationPathStep[] = [
   { href: "/classical/joint-score", label: "Score the second step" },
   { href: "/classical/with-row", label: "Count the cutoff" },
   { href: "/classical/with-step", label: "Step with the cutoff" },
+  { href: "/classical/flip-count", label: "Copies that flip" },
+  { href: "/classical/flip-step", label: "Step on three copies" },
+  { href: "/classical/flip-score", label: "Score three copies" },
 ];
 
 export function firstClassificationStep(finished: readonly boolean[]): number {
