@@ -25,6 +25,9 @@ import { THRESHOLD_KEY, parseThreshold } from "@/lib/threshold";
 import { F1_KEY, parseF1 } from "@/lib/f1";
 import { LOGLOSS_KEY, parseLogLoss } from "@/lib/log-loss";
 import { LOGAFTER_KEY, parseLogAfter } from "@/lib/log-after";
+import { BIASAFTER_KEY, parseBiasAfter } from "@/lib/bias-after";
+import { BIASGRAD_KEY, parseBiasGrad } from "@/lib/bias-grad";
+import { BIASSTEP_KEY, parseBiasStep } from "@/lib/bias-step";
 import { LOGBIAS_KEY, parseLogBias } from "@/lib/log-bias";
 import { LOGSECOND_KEY, parseLogSecond } from "@/lib/log-second";
 import { LOGSTEP_KEY, parseLogStep } from "@/lib/log-step";
@@ -102,6 +105,9 @@ export function WebPage() {
           readCompleted(UNSEENGRAD_KEY, parseUnseenGrad),
           readCompleted(LOGSECOND_KEY, parseLogSecond),
           readCompleted(LOGBIAS_KEY, parseLogBias),
+          readCompleted(BIASGRAD_KEY, parseBiasGrad),
+          readCompleted(BIASSTEP_KEY, parseBiasStep),
+          readCompleted(BIASAFTER_KEY, parseBiasAfter),
         ]
       : CLASSIFICATION_PATH_STEPS.map(() => false);
   const classNext = firstClassificationStep(classificationFinished);

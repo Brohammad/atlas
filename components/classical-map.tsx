@@ -99,6 +99,27 @@ import {
   type LogBiasRun,
 } from "@/lib/log-bias";
 import {
+  BIASGRAD_KEY,
+  biasGradCleared,
+  biasGradStations,
+  parseBiasGrad,
+  type BiasGradRun,
+} from "@/lib/bias-grad";
+import {
+  BIASSTEP_KEY,
+  biasStepCleared,
+  biasStepStations,
+  parseBiasStep,
+  type BiasStepRun,
+} from "@/lib/bias-step";
+import {
+  BIASAFTER_KEY,
+  biasAfterCleared,
+  biasAfterStations,
+  parseBiasAfter,
+  type BiasAfterRun,
+} from "@/lib/bias-after";
+import {
   THRESHOLD_KEY,
   parseThreshold,
   thresholdCleared,
@@ -196,6 +217,16 @@ export function ClassicalMap() {
   const logBias = pathname === "/classical" ? readLogBias() : null;
   const logBiasOpen =
     logBias !== null && (logBias.answers.length > 0 || logBias.choice !== null || logBias.completedAt != null);
+  const biasGrad = pathname === "/classical" ? readBiasGrad() : null;
+  const biasGradOpen =
+    biasGrad !== null && (biasGrad.answers.length > 0 || biasGrad.choice !== null || biasGrad.completedAt != null);
+  const biasStep = pathname === "/classical" ? readBiasStep() : null;
+  const biasStepOpen =
+    biasStep !== null && (biasStep.answers.length > 0 || biasStep.choice !== null || biasStep.completedAt != null);
+  const biasAfter = pathname === "/classical" ? readBiasAfter() : null;
+  const biasAfterOpen =
+    biasAfter !== null &&
+    (biasAfter.answers.length > 0 || biasAfter.choice !== null || biasAfter.completedAt != null);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -209,7 +240,7 @@ export function ClassicalMap() {
         Implement the model. Do not call fit.
       </h1>
       <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted">
-        Regression has eight units. Fifteen classification chapters are open below. Other modules are named, not built.
+        Regression has eight units. Eighteen classification chapters are open below. Other modules are named, not built.
       </p>
       <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
         Fit a line and the gradient descent lab come first. They are not on this list. The eight units
@@ -669,6 +700,63 @@ export function ClassicalMap() {
               : undefined
           }
         />
+        <UnitCard
+          kicker="Chapter 16"
+          title="Bias gradient"
+          body={
+            biasGradOpen && biasGrad
+              ? `${biasGradCleared(biasGrad)} of ${biasGradStations.length} cleared.`
+              : "∂L/∂b = p − y. At (3, 1) that is −0.27, while ∂L/∂w is 0."
+          }
+          action={biasGradOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/bias-grad")}
+          onReset={
+            biasGradOpen
+              ? () => {
+                  sessionStorage.removeItem(BIASGRAD_KEY);
+                  router.push("/classical/bias-grad");
+                }
+              : undefined
+          }
+        />
+        <UnitCard
+          kicker="Chapter 17"
+          title="One bias step"
+          body={
+            biasStepOpen && biasStep
+              ? `${biasStepCleared(biasStep)} of ${biasStepStations.length} cleared.`
+              : "Training ∂L/∂b ≈ 0.60. One step with w fixed moves b from 1 to 0.94."
+          }
+          action={biasStepOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/bias-step")}
+          onReset={
+            biasStepOpen
+              ? () => {
+                  sessionStorage.removeItem(BIASSTEP_KEY);
+                  router.push("/classical/bias-step");
+                }
+              : undefined
+          }
+        />
+        <UnitCard
+          kicker="Chapter 18"
+          title="Loss after bias"
+          body={
+            biasAfterOpen && biasAfter
+              ? `${biasAfterCleared(biasAfter)} of ${biasAfterStations.length} cleared.`
+              : "Training sum 1.18 → 1.16. Unseen (3, 1) rises from 0.31 to 0.33."
+          }
+          action={biasAfterOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/bias-after")}
+          onReset={
+            biasAfterOpen
+              ? () => {
+                  sessionStorage.removeItem(BIASAFTER_KEY);
+                  router.push("/classical/bias-after");
+                }
+              : undefined
+          }
+        />
       </div>
       <h2 className="mt-12 text-xs font-semibold tracking-[0.14em] text-muted uppercase">Not open</h2>
       <ul className="mt-4 divide-y divide-line border-y border-line">
@@ -826,6 +914,30 @@ function readLogSecond(): LogSecondRun | null {
 function readLogBias(): LogBiasRun | null {
   try {
     return parseLogBias(sessionStorage.getItem(LOGBIAS_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readBiasGrad(): BiasGradRun | null {
+  try {
+    return parseBiasGrad(sessionStorage.getItem(BIASGRAD_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readBiasStep(): BiasStepRun | null {
+  try {
+    return parseBiasStep(sessionStorage.getItem(BIASSTEP_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readBiasAfter(): BiasAfterRun | null {
+  try {
+    return parseBiasAfter(sessionStorage.getItem(BIASAFTER_KEY));
   } catch {
     return null;
   }
