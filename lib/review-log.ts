@@ -49,6 +49,9 @@ export const ML_PREFIXES = [
   "flipcount",
   "flipstep",
   "flipscore",
+  "stillup",
+  "flatrow",
+  "cutmoves",
 ] as const;
 
 export type MlPrefix = (typeof ML_PREFIXES)[number];

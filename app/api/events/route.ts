@@ -92,6 +92,12 @@ export const ALLOWED_EVENT_NAMES = [
   "flipstep_answer",
   "flipscore_started",
   "flipscore_answer",
+  "stillup_started",
+  "stillup_answer",
+  "flatrow_started",
+  "flatrow_answer",
+  "cutmoves_started",
+  "cutmoves_answer",
 ] as const;
 
 const NAMES = new Set<string>(ALLOWED_EVENT_NAMES);
