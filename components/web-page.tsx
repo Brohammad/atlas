@@ -29,6 +29,8 @@ import { BIASAFTER_KEY, parseBiasAfter } from "@/lib/bias-after";
 import { JOINTAFTER_KEY, parseJointAfter } from "@/lib/joint-after";
 import { JOINTAGAIN_KEY, parseJointAgain } from "@/lib/joint-again";
 import { JOINTSCORE_KEY, parseJointScore } from "@/lib/joint-score";
+import { WITHROW_KEY, parseWithRow } from "@/lib/with-row";
+import { WITHSTEP_KEY, parseWithStep } from "@/lib/with-step";
 import { JOINTSTEP_KEY, parseJointStep } from "@/lib/joint-step";
 import { BIASGRAD_KEY, parseBiasGrad } from "@/lib/bias-grad";
 import { BIASSTEP_KEY, parseBiasStep } from "@/lib/bias-step";
@@ -116,6 +118,8 @@ export function WebPage() {
           readCompleted(JOINTAFTER_KEY, parseJointAfter),
           readCompleted(JOINTAGAIN_KEY, parseJointAgain),
           readCompleted(JOINTSCORE_KEY, parseJointScore),
+          readCompleted(WITHROW_KEY, parseWithRow),
+          readCompleted(WITHSTEP_KEY, parseWithStep),
         ]
       : CLASSIFICATION_PATH_STEPS.map(() => false);
   const classNext = firstClassificationStep(classificationFinished);

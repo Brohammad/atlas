@@ -148,6 +148,20 @@ import {
   type JointScoreRun,
 } from "@/lib/joint-score";
 import {
+  WITHROW_KEY,
+  parseWithRow,
+  withRowCleared,
+  withRowStations,
+  type WithRowRun,
+} from "@/lib/with-row";
+import {
+  WITHSTEP_KEY,
+  parseWithStep,
+  withStepCleared,
+  withStepStations,
+  type WithStepRun,
+} from "@/lib/with-step";
+import {
   THRESHOLD_KEY,
   parseThreshold,
   thresholdCleared,
@@ -271,6 +285,12 @@ export function ClassicalMap() {
   const jointScoreOpen =
     jointScore !== null &&
     (jointScore.answers.length > 0 || jointScore.choice !== null || jointScore.completedAt != null);
+  const withRow = pathname === "/classical" ? readWithRow() : null;
+  const withRowOpen =
+    withRow !== null && (withRow.answers.length > 0 || withRow.choice !== null || withRow.completedAt != null);
+  const withStep = pathname === "/classical" ? readWithStep() : null;
+  const withStepOpen =
+    withStep !== null && (withStep.answers.length > 0 || withStep.choice !== null || withStep.completedAt != null);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -284,7 +304,7 @@ export function ClassicalMap() {
         Implement the model. Do not call fit.
       </h1>
       <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted">
-        Regression has eight units. Twenty-two classification chapters are open below. Other modules are named, not built.
+        Regression has eight units. Twenty-four classification chapters are open below. Other modules are named, not built.
       </p>
       <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
         Fit a line and the gradient descent lab come first. They are not on this list. The eight units
@@ -877,6 +897,44 @@ export function ClassicalMap() {
               : undefined
           }
         />
+        <UnitCard
+          kicker="Chapter 23"
+          title="Count the cutoff"
+          body={
+            withRowOpen && withRow
+              ? `${withRowCleared(withRow)} of ${withRowStations.length} cleared.`
+              : "Add (3, 1) to ∂L/∂b: 0.51 + (−0.28) = 0.23. Still positive, and smaller."
+          }
+          action={withRowOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/with-row")}
+          onReset={
+            withRowOpen
+              ? () => {
+                  sessionStorage.removeItem(WITHROW_KEY);
+                  router.push("/classical/with-row");
+                }
+              : undefined
+          }
+        />
+        <UnitCard
+          kicker="Chapter 24"
+          title="Step with the cutoff"
+          body={
+            withStepOpen && withStep
+              ? `${withStepCleared(withStep)} of ${withStepStations.length} cleared.`
+              : "b stops at 0.92 instead of 0.89. Cutoff loss stays 0.33. Training stays 1.00."
+          }
+          action={withStepOpen ? "Continue" : "Begin"}
+          onOpen={() => router.push("/classical/with-step")}
+          onReset={
+            withStepOpen
+              ? () => {
+                  sessionStorage.removeItem(WITHSTEP_KEY);
+                  router.push("/classical/with-step");
+                }
+              : undefined
+          }
+        />
       </div>
       <h2 className="mt-12 text-xs font-semibold tracking-[0.14em] text-muted uppercase">Not open</h2>
       <ul className="mt-4 divide-y divide-line border-y border-line">
@@ -1090,6 +1148,22 @@ function readJointAgain(): JointAgainRun | null {
 function readJointScore(): JointScoreRun | null {
   try {
     return parseJointScore(sessionStorage.getItem(JOINTSCORE_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readWithRow(): WithRowRun | null {
+  try {
+    return parseWithRow(sessionStorage.getItem(WITHROW_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function readWithStep(): WithStepRun | null {
+  try {
+    return parseWithStep(sessionStorage.getItem(WITHSTEP_KEY));
   } catch {
     return null;
   }
