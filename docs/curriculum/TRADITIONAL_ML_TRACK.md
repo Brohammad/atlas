@@ -274,6 +274,24 @@ At w = 1.13, b = 0.97 the rounded training losses sum to 1.03, above the 1.00 at
 
 Prerequisite we want: chapter 26. Outcome: the learner scores the trade of upweighting one row.
 
+## Classification — chapter 28 — `/classical/still-up` — `lib/still-up.ts`
+
+Recompute the three-copy gradient at w = 1.13, b = 0.97. The raw total is about −0.296, which rounds to −0.30. It shrank from −0.33 and stayed negative, so b rises again: 0.97 − 0.1×(−0.30) = 1.00. The step uses that raw total. Adding the already-rounded pieces 0.53 + 3×(−0.27) gives −0.28, which is a different rounding and is not the update.
+
+Prerequisite we want: chapter 27. Outcome: the learner sees that one rise does not set ∂L/∂b to zero.
+
+## Classification — chapter 29 — `/classical/flat-row` — `lib/flat-row.ts`
+
+At b = 1.00 the rounded training losses sum to 1.04. Only (2, 0) moved, from 0.62 to 0.63. σ(0.97) and σ(1.00) both round to 0.73, so the cutoff loss stays 0.31. The step raised training loss and did not move the cutoff at hundredths.
+
+Prerequisite we want: chapter 28. Outcome: the learner scores a step whose effect on the repeated row is smaller than the board's precision.
+
+## Classification — chapter 30 — `/classical/cut-moves` — `lib/cut-moves.ts`
+
+At b = 1.00 the three-copy gradient is −0.26, and 0.55 + 3×(−0.27) matches that total. The next step lands at b = 1.03. Taught p at (3, 1) becomes 0.74, so the cutoff loss falls from 0.31 to 0.30. Training loss rises from 1.04 to 1.06.
+
+Prerequisite we want: chapter 29. Outcome: the learner sees the first later step that moves the cutoff hundredths, and the training cost of that step.
+
 ## Per-lesson templates for unbuilt modules
 
 Not written. A full objective, misconception list, and activity for 130 lessons we will not teach this year would be fiction, and fiction in the curriculum is how the map grew fake lesson counts. When a module is allowed to open, its first unit gets a section of the same shape as "Next unit" before any component is created.
