@@ -82,6 +82,10 @@ export const ALLOWED_EVENT_NAMES = [
   "jointagain_answer",
   "jointscore_started",
   "jointscore_answer",
+  "withrow_started",
+  "withrow_answer",
+  "withstep_started",
+  "withstep_answer",
 ] as const;
 
 const NAMES = new Set<string>(ALLOWED_EVENT_NAMES);
