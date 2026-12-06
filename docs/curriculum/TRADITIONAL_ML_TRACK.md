@@ -256,6 +256,24 @@ w stays 1.13. One step on the combined gradient lands at b ≈ 0.92, above the t
 
 Prerequisite we want: chapter 23. Outcome: the learner sees the shorter step that comes from counting the cutoff row.
 
+## Classification — chapter 25 — `/classical/flip-count` — `lib/flip-count.ts`
+
+Stay at w = 1.13, b = 0.94. Each copy of (3, 1) adds about −0.28 to ∂L/∂b. One copy leaves +0.23. Two copies make 0.51 + 2×(−0.28) = −0.05. Two is the smallest whole count that changes the sign. A copy is the same row entered again.
+
+Prerequisite we want: chapter 24. Outcome: the learner finds how many copies of the cutoff row beat the training gradient.
+
+## Classification — chapter 26 — `/classical/flip-step` — `lib/flip-step.ts`
+
+Two copies flip the sign, and 0.1 × 0.05 = 0.005, which rounds back to b = 0.94. Three copies make ∂L/∂b ≈ −0.33. b ← 0.94 − 0.1×(−0.33) lands at 0.97. w stays 1.13. The step is about 0.03, large enough to see at hundredths. The update uses the unrounded gradient, then rounds the new b.
+
+Prerequisite we want: chapter 25. Outcome: the learner takes a step that raises b because the repeated row won.
+
+## Classification — chapter 27 — `/classical/flip-score` — `lib/flip-score.ts`
+
+At w = 1.13, b = 0.97 the rounded training losses sum to 1.03, above the 1.00 at b = 0.94. The cutoff row falls from 0.33 to 0.31. Repeating (3, 1) helped that row and spent fit on the training table.
+
+Prerequisite we want: chapter 26. Outcome: the learner scores the trade of upweighting one row.
+
 ## Per-lesson templates for unbuilt modules
 
 Not written. A full objective, misconception list, and activity for 130 lessons we will not teach this year would be fiction, and fiction in the curriculum is how the map grew fake lesson counts. When a module is allowed to open, its first unit gets a section of the same shape as "Next unit" before any component is created.
