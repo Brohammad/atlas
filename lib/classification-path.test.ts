@@ -7,19 +7,19 @@ import {
 } from "./classification-path.ts";
 
 describe("classification path", () => {
-  it("walks eighteen classification chapters", () => {
-    assert.equal(CLASSIFICATION_PATH_STEPS.length, 18);
-    const open = Array.from({ length: 18 }, () => false);
+  it("walks twenty classification chapters", () => {
+    assert.equal(CLASSIFICATION_PATH_STEPS.length, 20);
+    const open = Array.from({ length: 20 }, () => false);
     assert.equal(firstClassificationStep(open), 0);
     assert.equal(classificationContinueHref(open), "/classical/threshold");
     assert.equal(
-      classificationContinueHref(Array.from({ length: 15 }, () => true).concat(false, false, false)),
-      "/classical/bias-grad",
+      classificationContinueHref(Array.from({ length: 18 }, () => true).concat(false, false)),
+      "/classical/joint-step",
     );
     assert.equal(
-      classificationContinueHref(Array.from({ length: 17 }, () => true).concat(false)),
-      "/classical/bias-after",
+      classificationContinueHref(Array.from({ length: 19 }, () => true).concat(false)),
+      "/classical/joint-after",
     );
-    assert.equal(classificationContinueHref(Array.from({ length: 18 }, () => true)), "/classical");
+    assert.equal(classificationContinueHref(Array.from({ length: 20 }, () => true)), "/classical");
   });
 });
